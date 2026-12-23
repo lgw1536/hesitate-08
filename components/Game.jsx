@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { readSpeed, hesitation, judge, askAgain, shuffle, packDeck, unpackDeck, together } from '../lib/hesitation.js';
+import { readSpeed, fastest, hesitation, judge, askAgain, shuffle, packDeck, unpackDeck, together } from '../lib/hesitation.js';
 import { topRate } from '../lib/summarize.js';
 import { ro, un, i as iga, yeyo, sec } from '../lib/korean.js';
 import { drawCard } from '../lib/card.js';
@@ -120,7 +120,7 @@ function Play({ run, speed, onDone, onQuit }) {
 
   useEffect(() => {
     setWord(null);
-    const wait = setTimeout(() => setWord(next), practice ? 700 : at === 0 || at === run.queue.length ? 1300 : 520);
+    const wait = setTimeout(() => setWord(next), practice ? 700 : at === run.queue.length ? 1900 : at === 0 ? 1300 : 520);
     return () => clearTimeout(wait);
   }, [step, next, practice, at, run.queue.length]);
   useEffect(() => {
@@ -138,16 +138,18 @@ function Play({ run, speed, onDone, onQuit }) {
       cal.current.push({ n: next.length, t });
       if (cal.current.length === PRACTICE.length) base.current = readSpeed(cal.current);
     } else {
-      const answer = { like, t: hesitation(t, next.length, base.current) };
+      const answer = { like, t };
       if (second) res.current = res.current.map(x => (x.n === next ? { ...x, again: answer } : x));
       else res.current.push({ n: next, ...answer });
+      const now = fastest(res.current, base.current), fix = (n, a) => ({ ...a, t: hesitation(a.t, n.length, now) });
+      const done = () => res.current.map(x => ({ ...fix(x.n, x), ...(x.again ? { again: fix(x.n, x.again) } : {}) }));
       let left = run.queue.length + extra.length - at - 1;
       if (!second && left === 0) {
-        const more = shuffle(askAgain(res.current));
+        const more = shuffle(askAgain(done()));
         setExtra(more);
         left = more.length;
       }
-      if (left === 0) return onDone(res.current, base.current);
+      if (left === 0) return onDone(done(), now);
     }
     setStep(step + 1);
   }, [practice, second, next, step, at, extra, run.queue, onDone]);
@@ -163,8 +165,8 @@ function Play({ run, speed, onDone, onQuit }) {
     <div className="play">
       <p className="hint">{practice ? `연습 ${at + 1}/${PRACTICE.length}. 보자마자 누르세요` : second ? `한 번 더 물을게요 ${at - run.queue.length + 1}/${extra.length}` : `${run.food ? run.food.name + ' ' : ''}${at + 1}/${run.queue.length} 생각하지 말고 누르세요`}</p>
       <button className="btn plain quit" onClick={onQuit}>그만하기</button>
-      <div className="stage">{word ? <div className={'word' + (word.length > 6 ? ' long' : '')} aria-live="assertive">{word}</div> : <div className="dot" />}</div>
-      <div className="ans"><button {...answer(false)}>별로</button><button className="yes" {...answer(true)}>좋아</button></div>
+      <div className="stage">{word ? <div className={'word' + (word.length > 6 ? ' long' : '')} aria-live="assertive">{word}</div> : second && at === run.queue.length ? <p className="note">확인하려고 {extra.length}장만<br />한 번 더 물을게요</p> : <div className="dot" />}</div>
+      <div className="ans"><button {...answer(false)}><kbd aria-hidden="true">←</kbd>별로</button><button className="yes" {...answer(true)}>좋아<kbd aria-hidden="true">→</kbd></button></div>
     </div>
   );
 }
@@ -175,6 +177,7 @@ function Result({ foods, res, pick, choose, names, topRef, food, friend, again, 
   const chosen = !food && foods.find(f => f.name === pick);
   const B = ({ n, main, children }) => <button className={'btn' + (main ? ' main' : '')} onClick={() => choose(n)}>{children}</button>;
   const { regret: x, sure: y, second: z } = r;
+  const rest = r.likes.filter(q => ![both?.n, x?.n, y?.n, both || x ? null : z?.n].includes(q.n)).sort((a, b) => (b === r.unsure) - (a === r.unsure)); // 멈칫한 것을 맨 앞에
   const took = t => (t < 50 ? '망설임 없이 눌렀어요.' : `${sec(t)} 걸렸어요.`);
 
   let head;
@@ -198,8 +201,8 @@ function Result({ foods, res, pick, choose, names, topRef, food, friend, again, 
     <div className="stack"><B n={x.n} main>들켰네요. {ro(x.n)} 정할래요</B>{y && <B n={y.n}>아니에요. {ro(y.n)} 정할래요</B>}</div>
   </>;
   else if (y) head = <>
-    <h1 ref={topRef} tabIndex={-1}>{y.n}, 마음은 정해져 있었네요</h1>
-    <p>{y.t < 50 ? '망설임 없이' : <><b>{sec(y.t)}</b> 만에</>} 좋다고 했어요.{z && ` 다음은 ${yeyo(z.n)}. ${took(z.t)}`}</p>
+    <h1 ref={topRef} tabIndex={-1}>{r.close ? `${y.n} 아니면 ${z.n}` : `${y.n}, 가장 빨랐어요`}</h1>
+    <p>{r.close ? '둘 다 거의 같은 빠르기로 좋다고 했어요. 어느 쪽이 더 끌리는지는 직접 골라 주세요.' : <>가장 빨리 좋다고 누른 {food ? '가게예요' : '음식이에요'}.{z && <> 다음은 {yeyo(z.n)}. <b>{sec(z.t - y.t)}</b> 더 걸렸어요.</>}</>}</p>
     <div className="stack"><B n={y.n} main>{ro(y.n)} 정할래요</B>{z && <B n={z.n}>{ro(z.n)} 정할래요</B>}</div>
   </>;
   else head = <><h1 ref={topRef} tabIndex={-1}>지금은 다 별로네요</h1><p>망설인 것도 없었어요. 다시 하면 다른 {food ? '음식이' : '카드가'} 나와요.</p></>;
@@ -209,12 +212,13 @@ function Result({ foods, res, pick, choose, names, topRef, food, friend, again, 
       {head}
       {!pick && friend && !both && <p>친구와 겹치는 음식은 없었어요. 이번에는 각자 먹는 게 좋겠어요.</p>}
       {!pick && r.cleared && <p><b>{un(r.cleared.n)}</b> 처음에 {sec(r.cleared.t)} 걸렸지만, 다시 물으니 바로 별로라고 했어요. 끌린 게 아니었네요.</p>}
-      {!pick && r.unsure && <p><b>{un(r.unsure.n)}</b> 좋다고 했지만 {sec(r.unsure.t)} 망설였어요. 확신은 없었던 것 같아요.</p>}
+      {!pick && r.unsure && <p><b>{un(r.unsure.n)}</b> 좋다고 하면서도 {sec(r.unsure.t)} 멈췄어요. 가격이나 배달이 걸렸다면, 진짜 먹고 싶은 건 이쪽일 수도 있어요.</p>}
+      {!pick && rest.length > 0 && <div><h3>좋다고 한 다른 {food ? '가게' : '음식'}</h3><div className="chips">{rest.map(q => <button className="chip" key={q.n} onClick={() => choose(q.n)}>{q.n}</button>)}</div></div>}
       <h3>내가 망설인 시간</h3>
       <Bars rows={r.all} hit={x?.n} />
       {food ? <ShopVsAi food={food} name={pick || (both || x || y || r.all[0]).n} /> : <FoodVsAi foods={foods} all={r.all} />}
       <div className="stack"><button className="btn" onClick={again}>{food ? '음식부터 다시 하기' : friend ? '같은 카드로 다시 하기' : '다른 음식으로 다시 하기'}</button><button className="btn" onClick={home}>처음으로</button></div>
-      <p><small>재미로 보는 결과예요. 읽는 데 걸린 시간은 연습 카드로 잰 만큼 뺐고, 별로라면서 오래 걸린 카드는 한 번 더 물었어요.</small></p>
+      <p><small>재미로 보는 결과예요. 읽고 누르는 데 걸리는 시간은 연습 카드와 가장 빨리 누른 카드로 재서 뺐고, 별로라면서 오래 걸린 카드는 한 번 더 물었어요.</small></p>
     </>
   );
 }

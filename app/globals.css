@@ -53,3 +53,8 @@ a{color:inherit;text-underline-offset:3px}
 @keyframes grow{from{width:4px}}@keyframes show{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.live i,.live span{animation:none}}
 body[data-view=result] .about{display:none}
+.chips button{font:600 17px/1.35 var(--text);min-height:48px;padding:10px 16px;border:2px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.note{font-family:var(--big);font-size:clamp(24px,7vw,34px);line-height:1.35;margin:0}
+.ans kbd{font:600 .6em var(--text);opacity:.7;margin:0 .5em}
+@media not all and (hover:hover) and (pointer:fine){.ans kbd{display:none}}
+h1:focus{outline:none}
