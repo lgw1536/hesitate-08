@@ -146,7 +146,16 @@ function Play({ run, speed, onDone, onQuit }) {
         setExtra(more);
         left = more.length;
       }
-      if (left === 0) return onDone(done(), now);
+      if (left === 0) {
+        const end = () => onDone(done(), now);
+        if (e?.type !== 'pointerdown') return end();
+        // 손가락을 떼기 전에 결과로 바꾸면, 같은 터치가 결과 화면의 버튼까지 누른다. 떼고 나서 잠깐 뒤에 바꾼다.
+        let once = false;
+        const up = () => { if (once) return; once = true; removeEventListener('pointerup', up); removeEventListener('pointercancel', up); setTimeout(end, 120); };
+        addEventListener('pointerup', up); addEventListener('pointercancel', up); setTimeout(up, 2000);
+        setWord(null);
+        return;
+      }
     }
     setStep(step + 1);
   }, [practice, second, next, step, at, extra, run.queue, onDone]);
@@ -211,6 +220,7 @@ function Result({ foods, res, pick, choose, names, topRef, food, friend, again, 
       {head}
       {!pick && friend && !both && <p>친구와 겹치는 음식은 없었어요. 이번에는 각자 먹는 게 좋겠어요.</p>}
       {!pick && r.cleared && <p><b>{un(r.cleared.n)}</b> 처음에 {sec(r.cleared.t)} 걸렸지만, 다시 물으니 바로 별로라고 했어요. 끌린 게 아니었네요.</p>}
+      {!pick && !x && !both && r.unsure && <><h2 className="stop">{r.unsure.n} 앞에서 멈칫했어요</h2><Held t={r.unsure.t} /></>}
       {!pick && r.unsure && <p><b>{un(r.unsure.n)}</b> 좋다고 하면서도 {sec(r.unsure.t)} 멈췄어요. 가격이나 배달이 걸렸다면, 진짜 먹고 싶은 건 이쪽일 수도 있어요.</p>}
       {!pick && rest.length > 0 && <div><h3>좋다고 한 다른 {food ? '가게' : '음식'}</h3><div className="chips">{rest.map(q => <button className="chip" key={q.n} onClick={() => choose(q.n)}>{q.n}</button>)}</div></div>}
       <h3>내가 망설인 시간</h3>
