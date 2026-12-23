@@ -8,7 +8,7 @@ import Bars from './Bars.jsx';
 import Source from './Source.jsx';
 import Held from './Held.jsx';
 import Diary from './Diary.jsx';
-import { recent } from '../lib/diary.js';
+import { recent, rate } from '../lib/diary.js';
 
 const PRACTICE = ['주말', '과제', '용돈', '월요일 아침'];
 const DECK = 8;
@@ -68,7 +68,7 @@ export default function Game({ foods }) {
   if (view === 'result') return (
     <Result {...{ foods, res, pick, choose, names }} topRef={top} food={run.food} friend={run.food ? null : friend} again={() => start(run.food ? null : undefined)} home={home} shop={start} />
   );
-  const diary = <Diary {...{ log, names, week }} rate={(at, ok) => { const next = readLog().map(x => (x.at === at ? { ...x, ok } : x)); writeLog(next); setLog(next); }} wipe={() => { try { localStorage.removeItem(KEY); } catch { /* 이미 비어 있음 */ } setLog([]); }} />;
+  const diary = <Diary {...{ log, names, week }} rate={(at, ok) => { const next = rate(readLog(), at, ok); writeLog(next); setLog(next); }} wipe={() => { try { localStorage.removeItem(KEY); } catch { /* 이미 비어 있음 */ } setLog([]); }} />;
   return (
     <>
       <h1>망설임 0.8초</h1>

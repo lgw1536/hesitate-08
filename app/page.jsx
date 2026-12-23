@@ -25,7 +25,7 @@ export default async function Home() {
         <p>같은 AI에게 4주 동안 {L.foods.map(f => f.name).join(', ')} 맛집을 똑같이 {A.same ? `${A.asked}번씩` : '여러 번'} 물었어요. AI들이 댄 가게 이름 {A.pairs}개 중 <b>{A.once}개는 딱 한 번만 나왔어요.</b> 물을 때마다 나온 가게는 {A.every}개뿐이에요.</p>
         <Wall again={A} />
         <p><small>네모 하나가 AI 하나가 말한 가게 하나예요. 채운 네모는 물을 때마다 나온 가게예요. 표기가 다른 같은 가게는 합쳐서 셌어요.</small></p>
-        <p>반대로 {steadyFood.name} 가게는 {steadyFood.again.pairs}개 중 {steadyFood.again.once}개만 한 번 나왔어요. 이 앱도 망설인 음식은 한 번 더 물어요. 사람 마음도 한 번 물어서는 알기 어렵기 때문이에요.</p>
+        <p>반대로 {steadyFood.name} 가게는 {steadyFood.again.asked}번까지 물었는데도 {steadyFood.again.pairs}개 중 {steadyFood.again.once}개만 한 번 나왔어요. 이 앱도 망설인 음식은 한 번 더 물어요. 사람 마음도 한 번 물어서는 알기 어렵기 때문이에요.</p>
         <h3>물을 때마다 나온 가게</h3>
         <Spread foods={L.foods} />
       </section>

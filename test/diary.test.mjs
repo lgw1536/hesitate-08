@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { daysAgo, toAsk, recent } from '../lib/diary.js';
+import { daysAgo, toAsk, recent, rate } from '../lib/diary.js';
 
 const now = new Date(2026, 11, 24, 18, 0).getTime(), H = 3600000;
 
@@ -15,4 +15,12 @@ test('어제와 오늘 고른 음식만 카드에서 뺀다', () => {
   const log = [{ n: '피자', at: now - 50 * H }, { n: '치킨', at: now - 40 * H }, { n: '교촌치킨', at: now - 2 * H }, { n: '국밥' }];
   assert.equal(daysAgo(now - 40 * H, now), 1);
   assert.deepEqual(recent(log, ['치킨', '피자', '국밥'], now), ['치킨']);
+});
+
+test('음식과 가게를 이어 골랐으면 한 번만 묻고, 여러 번 골라도 카드가 8장 남는다', () => {
+  const log = rate([{ n: '치킨', at: now - 22 * H }, { n: '교촌치킨', at: now - 22 * H + 60000 }], now - 22 * H + 60000, true);
+  assert.equal(toAsk(log, now), null);
+  assert.equal(log.filter(x => x.ok !== undefined && !x.same).length, 1);
+  const names = Array.from({ length: 14 }, (_, k) => '음식' + k);
+  assert.deepEqual(recent(names.slice(0, 9).map((n, k) => ({ n, at: now - (10 - k) * 60000 })), names, now), ['음식8', '음식7', '음식6', '음식5']);
 });

@@ -5,7 +5,7 @@ import { daysAgo, toAsk, recent } from '../lib/diary.js';
 const ago = at => { const d = daysAgo(at); return d <= 0 ? '아까' : d === 1 ? '어제' : `${d}일 전에`; };
 
 export default function Diary({ log, names, week, rate, wipe }) {
-  const ask = toAsk(log), skip = recent(log, names), done = log.filter(x => x.ok !== undefined), good = done.filter(x => x.ok).length;
+  const ask = toAsk(log), skip = recent(log, names), done = log.filter(x => x.ok !== undefined && !x.same), good = done.filter(x => x.ok).length;
   const count = {};
   for (const x of log) if (!x.like) count[x.n] = (count[x.n] || 0) + 1;
   const [name, n] = Object.entries(count).sort((a, b) => b[1] - a[1])[0] || [];
