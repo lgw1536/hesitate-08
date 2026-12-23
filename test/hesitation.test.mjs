@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readSpeed, hesitation, judge, askAgain, packDeck, unpackDeck, together } from '../lib/hesitation.js';
+import { readSpeed, hesitation, judge, askAgain, packDeck, unpackDeck, together, travel } from '../lib/hesitation.js';
 
 const card = (n, like, t) => ({ n, like, t });
 
@@ -47,4 +47,11 @@ test('둘 다 끌리는 음식만 함께 고른다', () => {
   assert.equal(together(mine, [f('치킨', true, 500), f('피자', false, 100), f('국밥', false, 200)]).n, '치킨');
   assert.equal(together(mine, [f('치킨', false, 500), f('피자', false, 1500, true), f('국밥', true, 200)]).n, '피자');
   assert.equal(together(mine, [f('치킨', false, 500), f('피자', false, 100), f('국밥', true, 200)]), null);
+});
+
+test('마우스가 반대쪽 버튼까지 간 시간만 뺀다', () => {
+  assert.equal(travel([], null), 0);                                   // 터치나 키보드
+  assert.equal(travel([100, 116, 900, 950, 1000, 1050], 1000), 150);  // 멈춰서 생각한 시간은 빼지 않는다
+  assert.equal(travel([900, 950, 1000], null), 0);                     // 같은 버튼 안에서 움직인 것
+  assert.equal(travel(Array.from({ length: 40 }, (_, k) => k * 50), 1000), 500);
 });

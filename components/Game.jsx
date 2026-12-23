@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { readSpeed, fastest, hesitation, judge, askAgain, shuffle, packDeck, unpackDeck, together } from '../lib/hesitation.js';
+import { readSpeed, fastest, hesitation, travel, EARLY, judge, askAgain, shuffle, packDeck, unpackDeck, together } from '../lib/hesitation.js';
 import { topRate } from '../lib/summarize.js';
 import { ro, un, i as iga, yeyo, sec } from '../lib/korean.js';
 import { drawCard } from '../lib/card.js';
@@ -112,7 +112,7 @@ function Play({ run, speed, onDone, onQuit }) {
   const [extra, setExtra] = useState([]); // 한 번 더 묻는 카드
   const [step, setStep] = useState(0);
   const [word, setWord] = useState(null);
-  const open = useRef(false), shownAt = useRef(0), cal = useRef([]), res = useRef([]), base = useRef(speed);
+  const open = useRef(false), shownAt = useRef(0), cal = useRef([]), res = useRef([]), base = useRef(speed), mouse = useRef({ moves: [], crossed: null });
   const practice = run.practice && step < PRACTICE.length;
   const at = practice ? step : step - (run.practice ? PRACTICE.length : 0);
   const second = !practice && at >= run.queue.length;
@@ -120,19 +120,20 @@ function Play({ run, speed, onDone, onQuit }) {
 
   useEffect(() => {
     setWord(null);
-    const wait = setTimeout(() => setWord(next), practice ? 700 : at === run.queue.length ? 1900 : at === 0 ? 1300 : 520);
+    const wait = setTimeout(() => setWord(next), practice ? 700 : at === run.queue.length || at === 0 ? 1900 : 520);
     return () => clearTimeout(wait);
   }, [step, next, practice, at, run.queue.length]);
   useEffect(() => {
     if (!word) return;
-    const f = requestAnimationFrame(() => { shownAt.current = performance.now(); open.current = true; });
+    const f = requestAnimationFrame(() => { shownAt.current = performance.now(); mouse.current = { moves: [], crossed: null }; open.current = true; });
     return () => cancelAnimationFrame(f);
   }, [word]);
 
   const hit = useCallback((like, e) => {
     if (!open.current) return;
-    const now = e?.timeStamp > shownAt.current ? e.timeStamp : performance.now(), t = Math.max(0, now - shownAt.current);
-    if (t < 120) return; // 카드를 보고 누른 것이 아니다.
+    const now = e?.timeStamp > shownAt.current ? e.timeStamp : performance.now(), wait = now - shownAt.current;
+    if (wait < EARLY) return;
+    const t = e?.pointerType === 'mouse' ? Math.max(EARLY, wait - travel(mouse.current.moves, mouse.current.crossed)) : wait;
     open.current = false;
     if (practice) {
       cal.current.push({ n: next.length, t });
@@ -160,12 +161,12 @@ function Play({ run, speed, onDone, onQuit }) {
     return () => removeEventListener('keydown', key);
   }, [hit, onQuit]);
 
-  const answer = like => ({ onPointerDown: e => { e.preventDefault(); hit(like, e.nativeEvent); }, onClick: e => { if (!e.detail) hit(like, e.nativeEvent); } });
+  const answer = like => ({ onPointerDown: e => { e.preventDefault(); hit(like, e.nativeEvent); }, onClick: e => { if (!e.detail) hit(like, e.nativeEvent); }, onPointerEnter: e => { mouse.current.crossed = e.timeStamp; } });
   return (
-    <div className="play">
+    <div className="play" onPointerMove={e => { if (e.pointerType === 'mouse') mouse.current.moves.push(e.timeStamp); }}>
       <p className="hint">{practice ? `연습 ${at + 1}/${PRACTICE.length}. 보자마자 누르세요` : second ? `한 번 더 물을게요 ${at - run.queue.length + 1}/${extra.length}` : `${run.food ? run.food.name + ' ' : ''}${at + 1}/${run.queue.length} 생각하지 말고 누르세요`}</p>
       <button className="btn plain quit" onClick={onQuit}>그만하기</button>
-      <div className="stage">{word ? <div className={'word' + (word.length > 6 ? ' long' : '')} aria-live="assertive">{word}</div> : second && at === run.queue.length ? <p className="note">확인하려고 {extra.length}장만<br />한 번 더 물을게요</p> : <div className="dot" />}</div>
+      <div className="stage">{word ? <div className={'word' + (word.length > 6 ? ' long' : '')} aria-live="assertive">{word}</div> : second && at === run.queue.length ? <p className="note">확인하려고 {extra.length}장만<br />한 번 더 물을게요</p> : !practice && at === 0 ? <p className="note">{run.practice ? <>연습 끝<br /></> : ''}이제 {run.food ? `${run.food.name} 가게` : '음식'} {run.queue.length}장이에요</p> : <div className="dot" />}</div>
       <div className="ans"><button {...answer(false)}><kbd aria-hidden="true">←</kbd>별로</button><button className="yes" {...answer(true)}>좋아<kbd aria-hidden="true">→</kbd></button></div>
     </div>
   );
@@ -201,10 +202,11 @@ function Result({ foods, res, pick, choose, names, topRef, food, friend, again, 
     <div className="stack"><B n={x.n} main>들켰네요. {ro(x.n)} 정할래요</B>{y && <B n={y.n}>아니에요. {ro(y.n)} 정할래요</B>}</div>
   </>;
   else if (y) head = <>
-    <h1 ref={topRef} tabIndex={-1}>{r.close ? `${y.n} 아니면 ${z.n}` : `${y.n}, 가장 빨랐어요`}</h1>
-    <p>{r.close ? '둘 다 거의 같은 빠르기로 좋다고 했어요. 어느 쪽이 더 끌리는지는 직접 골라 주세요.' : <>가장 빨리 좋다고 누른 {food ? '가게예요' : '음식이에요'}.{z && <> 다음은 {yeyo(z.n)}. <b>{sec(z.t - y.t)}</b> 더 걸렸어요.</>}</>}</p>
+    <h1 ref={topRef} tabIndex={-1}>{r.close ? `${y.n} 아니면 ${z.n}` : z ? `${y.n}, 가장 빨랐어요` : `오늘은 ${y.n}뿐이네요`}</h1>
+    <p>{r.close ? '둘 다 거의 같은 빠르기로 좋다고 했어요. 어느 쪽이 더 끌리는지는 직접 골라 주세요.' : !z ? `좋다고 누른 ${food ? '가게가' : '음식이'} 하나예요.` : <>가장 빨리 좋다고 누른 {food ? '가게예요' : '음식이에요'}.{z && <> 다음은 {yeyo(z.n)}. <b>{sec(z.t - y.t)}</b> 더 걸렸어요.</>}</>}</p>
     <div className="stack"><B n={y.n} main>{ro(y.n)} 정할래요</B>{z && <B n={z.n}>{ro(z.n)} 정할래요</B>}</div>
   </>;
+  else if (r.all.every(q => q.away)) head = <><h1 ref={topRef} tabIndex={-1}>잠깐 자리를 비웠나요?</h1><p>8초를 넘긴 카드는 빼는데, 이번에는 모두 넘겨서 결과를 내지 못했어요. 다시 해 보세요.</p></>;
   else head = <><h1 ref={topRef} tabIndex={-1}>지금은 다 별로네요</h1><p>망설인 것도 없었어요. 다시 하면 다른 {food ? '음식이' : '카드가'} 나와요.</p></>;
 
   return (
