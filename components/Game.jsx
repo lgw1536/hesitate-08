@@ -3,6 +3,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { readSpeed, hesitation, judge, askAgain, shuffle, packDeck, unpackDeck, together } from '../lib/hesitation.js';
 import { topRate } from '../lib/summarize.js';
 import { ro, un, i as iga, yeyo, sec } from '../lib/korean.js';
+import { drawCard } from '../lib/card.js';
+import Bars from './Bars.jsx';
+import Source from './Source.jsx';
 
 const PRACTICE = ['주말', '과제', '용돈', '월요일 아침'];
 const DECK = 8;
@@ -32,6 +35,8 @@ export default function Game({ foods }) {
   useEffect(() => { readUrl(); setLog(readLog()); addEventListener('hashchange', readUrl); return () => removeEventListener('hashchange', readUrl); }, [readUrl]);
   useEffect(() => { if (view !== 'play') { scrollTo(0, 0); if (view === 'result') top.current?.focus({ preventScroll: true }); } }, [view, pick]);
 
+  useEffect(() => { document.body.dataset.view = view; }, [view]);
+
   const start = food => {
     const queue = food ? shuffle(food.shops.map(s => s.name)) : friend ? shuffle(friend.map(x => x.n)) : shuffle(names).slice(0, DECK);
     setPick(null);
@@ -60,18 +65,28 @@ export default function Game({ foods }) {
         <p>AI가 많이 말한 {shopFood.name} 가게 {shopFood.shops.length}곳이 한 장씩 나와요. 생각하지 말고 누르면, 진짜 끌리는 가게를 알려 드려요.</p>
         <div className="stack"><button className="btn main go" onClick={() => start(shopFood)}>{shopFood.name} 가게 고르기</button><button className="btn plain" onClick={home}>음식부터 고를래요</button></div>
       </> : <>
-        <p>뭐 먹을지 모르겠을 때, 생각하지 말고 누르세요. 손가락이 망설인 시간을 재서 진짜 끌리는 음식을 알려 드려요.</p>
+        <p className="lead">저녁 6시, 배달 앱만 10분째 넘기고 있나요?</p>
+        <p>음식 8장을 보고 생각하지 말고 누르세요. 30초면 손가락이 망설인 시간으로 진짜 끌리는 메뉴를 찾아 드려요.</p>
         <div className="stack"><button className="btn main go" onClick={() => start()}>오늘 뭐 먹지? 시작하기</button></div>
-        <div className="demo" aria-label="결과 예시">
-          <div className="rows">
-            <div className="row"><b>떡볶이</b><div className="track"><i style={{ width: '12%' }} /><span>0.3초, 별로</span></div></div>
-            <div className="row hit"><b>햄버거</b><div className="track"><i style={{ width: '50%' }} /><span>1.8초, 별로</span></div></div>
-          </div>
-          <p><b>별로라면서 1.8초나 망설였어요.</b> 사실 햄버거 아니에요?</p>
-        </div>
+        <Example foods={foods} />
       </>}
       <Log log={log} wipe={() => { try { localStorage.removeItem(KEY); } catch { /* 이미 비어 있음 */ } setLog([]); }} />
     </>
+  );
+}
+
+// 만든 사람이 2026년 12월 23일에 휴대폰으로 고른 실제 기록(시연 영상과 같다). 횟수는 GenRank 자료에서 읽는다.
+const REAL = [['BBQ', 2100, false], ['처갓집양념치킨', 1000, false], ['굽네치킨', 300, false], ['bhc', 0, true], ['교촌치킨', 0, true]];
+
+function Example({ foods }) {
+  const food = foods.find(f => f.slug === 'chicken'), shop = food?.shops.find(x => x.name === 'BBQ');
+  return (
+    <div className="demo">
+      <h2>별로라면서 2.1초 망설였다</h2>
+      <p>만든 사람이 저녁에 치킨 가게를 고른 실제 기록이에요. BBQ를 별로라고 했지만, 한 번 더 물으니 좋다고 바꿨어요.</p>
+      <Bars rows={REAL.map(([n, t, like]) => ({ n, t, like }))} hit="BBQ" />
+      {shop && <p>AI는 치킨 가게를 {food.trials}번 물었을 때 BBQ를 {shop.count}번 말했어요. <Source href={food.source}>GenRank 질문 보기</Source></p>}
+    </div>
   );
 }
 
@@ -167,7 +182,7 @@ function Result({ foods, res, pick, choose, names, topRef, food, friend, again, 
       {chosen && !chosen.local && <button className="btn main" onClick={() => shop(chosen)}>{chosen.name} 가게도 골라 보기</button>}
       <a className={'btn' + (chosen && !chosen.local ? '' : ' main')} href={map(pick)} target="_blank" rel="noopener">{food ? `${pick} 지도에서 찾기` : `근처 ${pick} 찾기`}</a>
       {chosen?.local && <button className="btn" onClick={() => shop(chosen)}>AI가 말한 {chosen.name} 가게로 골라 보기</button>}
-      <Share {...{ pick, res, names, food }} />
+      <Share {...{ pick, res, names, food, all: r.all, hit: x?.n }} />
     </div>
   </>;
   else if (both) head = <>
@@ -187,7 +202,6 @@ function Result({ foods, res, pick, choose, names, topRef, food, friend, again, 
   </>;
   else head = <><h1 ref={topRef} tabIndex={-1}>지금은 다 별로네요</h1><p>망설인 것도 없었어요. 다시 하면 다른 {food ? '음식이' : '카드가'} 나와요.</p></>;
 
-  const longest = Math.max(1000, ...r.all.filter(q => !q.away).map(q => q.t));
   return (
     <>
       {head}
@@ -195,9 +209,7 @@ function Result({ foods, res, pick, choose, names, topRef, food, friend, again, 
       {!pick && r.cleared && <p><b>{un(r.cleared.n)}</b> 처음에 {sec(r.cleared.t)} 걸렸지만, 다시 물으니 바로 별로라고 했어요. 끌린 게 아니었네요.</p>}
       {!pick && r.unsure && <p><b>{un(r.unsure.n)}</b> 좋다고 했지만 {sec(r.unsure.t)} 망설였어요. 확신은 없었던 것 같아요.</p>}
       <h3>내가 망설인 시간</h3>
-      <div className="rows">{r.all.map(q => (
-        <div className={'row' + (x && q.n === x.n ? ' hit' : '')} key={q.n}><b>{q.n}</b><div className="track"><i style={{ width: `${q.away ? 2 : Math.max(2, Math.round(42 * q.t / longest))}%` }} /><span>{q.away ? '잠깐 쉬었어요' : `${sec(q.t)}, ${q.like ? '좋아' : '별로'}`}</span></div></div>
-      ))}</div>
+      <Bars rows={r.all} hit={x?.n} />
       {food ? <ShopVsAi food={food} name={pick || (both || x || y || r.all[0]).n} /> : <FoodVsAi foods={foods} all={r.all} />}
       <div className="stack"><button className="btn" onClick={again}>{food ? '음식부터 다시 하기' : friend ? '같은 카드로 다시 하기' : '다른 음식으로 다시 하기'}</button><button className="btn" onClick={home}>처음으로</button></div>
       <p><small>재미로 보는 결과예요. 읽는 데 걸린 시간은 연습 카드로 잰 만큼 뺐고, 별로라면서 오래 걸린 카드는 한 번 더 물었어요.</small></p>
@@ -219,26 +231,28 @@ function FoodVsAi({ foods, all }) {
         ? <p>나와 AI 모두 <b>{ai.name}</b> 앞에서 가장 망설였어요. AI에게 {line(ai)}</p>
         : <><p>같은 카드 중에서 나는 <b>{me.n}</b>, AI는 <b>{ai.name}</b> 앞에서 가장 망설였어요. AI에게 {ai.name} 가게를 {line(ai)}</p><p>내가 망설인 {me.n} 가게는 AI에게 {line(mine, false)}</p></>}
       <p><a href={`/food/${ai.slug}`}>AI가 {ai.name} 앞에서 뭐라고 했는지 보기</a></p>
-      <p><small>출처: <a href={ai.source} target="_blank" rel="noopener">GenRank.com</a></small></p>
+      <p><Source href={ai.source}>출처: GenRank.com, {ai.name} 질문</Source>{ai.name !== me.n && <> <Source href={mine.source}>{me.n} 질문</Source></>}</p>
     </>
   );
 }
 
 function ShopVsAi({ food, name }) {
-  const shop = food.shops.find(s => s.name === name), same = food.ais.filter(a => a.first === name), least = food.shops.at(-1);
+  const shop = food.shops.find(s => s.name === name), first = food.ais.filter(a => a.first === name).map(a => a.name), said = food.ais.filter(a => a.first).length;
+  if (!shop) return null;
+  const n = shop.by.length;
   return (
     <>
-      <h3>AI는 {name}, 바로 말했을까요?</h3>
-      {shop && <p>{food.trials}번 중 <b>{shop.count}번</b> 나왔어요.{shop.count === food.trials ? ' AI는 전혀 망설이지 않았어요.' : shop === least ? ' 이 중에서 AI가 가장 덜 말한 곳이에요.' : ''}</p>}
-      {shop && <div className="dots" style={{ '--n': food.trials }} role="img" aria-label={`${food.trials}번 중 ${shop.count}번`}>{Array.from({ length: food.trials }, (_, k) => <i key={k} className={k < shop.count ? 'on' : ''} />)}</div>}
-      <p>{same.length ? `이번 주에 ${same.map(a => a.name).join(', ')}도 이곳을 맨 먼저 말했어요.` : '이번 주에 이곳을 맨 먼저 말한 AI는 없어요. AI와는 다른 취향이네요.'}</p>
+      <h3>AI는 {name}, 얼마나 말했을까요?</h3>
+      <p>{food.trials}번 중 <b>{shop.count}번</b> 나왔어요.{shop.count === food.trials ? ' AI는 전혀 망설이지 않았어요.' : ''}</p>
+      <div className="dots" style={{ '--n': food.trials }} role="img" aria-label={`${food.trials}번 중 ${shop.count}번`}>{Array.from({ length: food.trials }, (_, k) => <i key={k} className={k < shop.count ? 'on' : ''} />)}</div>
+      <p>{n === 0 ? '이번 주에는 어느 AI도 말하지 않은 곳이에요.' : n === 1 ? `이번 주에는 ${shop.by[0]}만 말한 곳이에요. 다른 AI에게 물었다면 못 봤을 가게예요.` : n === said ? `이번 주에 가게를 말한 AI ${said}개가 모두 말한 곳이에요.` : `이번 주에는 AI ${said}개 중 ${n}개가 말한 곳이에요.`}{first.length > 0 && ` 맨 먼저 말한 건 ${first.join(', ')}.`}</p>
       <p><a href={`/food/${food.slug}`}>AI들의 {food.name} 답 모두 보기</a></p>
-      <p><small>출처: <a href={food.source} target="_blank" rel="noopener">GenRank.com</a></small></p>
+      <p><Source href={food.source}>출처: GenRank.com, {food.name} 질문</Source>{shop.url && <> <Source href={shop.url}>{name} 자료</Source></>}</p>
     </>
   );
 }
 
-function Share({ pick, res, names, food }) {
+function Share({ pick, res, names, food, all, hit }) {
   const [msg, setMsg] = useState('');
   const x = res.find(r => r.n === pick);
   const send = async () => {
@@ -249,5 +263,19 @@ function Share({ pick, res, names, food }) {
     }
     try { await navigator.clipboard.writeText(`${text}\n${url}`); setMsg('복사했어요. 친구에게 붙여 넣으세요.'); } catch { setMsg(`${text} ${url}`); }
   };
-  return <><button className="btn" onClick={send}>{food ? '친구에게 보내기' : '친구와 둘 다 끌리는 음식 찾기'}</button>{msg && <p role="status">{msg}</p>}</>;
+  const picture = async () => {
+    try {
+      const rows = all.filter(q => !q.away).map(q => ({ n: q.n, t: q.t, label: `${sec(q.t)} ${q.like ? '좋아' : '별로'}` }));
+      const blob = await drawCard({ title: hit ? `별로라면서\n${sec(all.find(q => q.n === hit).t)} 망설였다` : `오늘은\n${pick}`, rows, hit });
+      const file = new File([blob], '망설임.png', { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer:coarse)').matches) {
+        try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      setMsg('그림을 저장했어요.');
+    } catch { setMsg('이 브라우저에서는 그림을 만들지 못했어요. 화면을 캡처해 주세요.'); }
+  };
+  return <><button className="btn" onClick={send}>{food ? '친구에게 보내기' : '친구와 둘 다 끌리는 음식 찾기'}</button><button className="btn" onClick={picture}>결과 그림 저장하기</button>{msg && <p role="status">{msg}</p>}</>;
 }

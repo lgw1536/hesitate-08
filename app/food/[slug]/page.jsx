@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Foot from '../../../components/Foot.jsx';
+import Notice from '../../../components/Notice.jsx';
+import Source from '../../../components/Source.jsx';
 import { getFoods } from '../../../lib/genrank.js';
 import { FOODS, findFood } from '../../../lib/foods.js';
 import { byHesitation } from '../../../lib/summarize.js';
@@ -27,11 +29,13 @@ export default async function Food({ params }) {
   const top = f.shops[0], back = f.ais.filter(a => a.askedBack), rank = byHesitation(foods).findIndex(x => x.slug === slug) + 1;
   return (
     <main className="wrap">
+      <Notice live={live} week={f.week} />
       <nav className="nav"><Link href="/">망설임 0.8초</Link><Link href="/foods">다른 음식</Link></nav>
       <h1>{f.name} 앞에서 {back.length ? `AI ${back.length}개는 되물었어요` : rank > 9 ? 'AI는 바로 골랐어요' : 'AI는 조금 망설였어요'}</h1>
       <p>최근 4주 동안 AI {f.ais.length}개에 &ldquo;{f.question}&rdquo;라고 {f.trials}번 물었어요. {top.count === f.trials ? <><b>{un(top.name)}</b> 한 번도 빠지지 않고 나왔어요.</> : <>가장 많이 나온 <b>{top.name}</b>도 {f.trials}번 중 {top.count}번이에요.</>}{f.named > 20 && ` 이름은 모두 ${f.named}개가 나왔어요.`}</p>
       <Dots n={top.count} of={f.trials} />
-      <p>음식 {foods.length}가지 중 AI가 {rank}번째로 못 고르는 음식이에요.</p>
+      <p><Source href={f.source}>출처: GenRank.com, {f.question}</Source></p>
+      <p>음식 {foods.length}가지 중 AI가 {rank}번째로 못 고르는 음식이에요. 이번 주에 나온 가게 {f.week1.total}곳 중 <b>{f.week1.total - f.week1.shared}곳은 AI 하나만 말했어요.</b></p>
       <div className="stack">
         <a className="btn main" href={`/?shop=${slug}`}>나는 어떤 {f.name} 가게에 끌릴까?</a>
         <a className="btn" href={`https://map.naver.com/p/search/${encodeURIComponent(f.name)}`} target="_blank" rel="noopener">근처 {f.name} 찾기</a>
@@ -42,8 +46,9 @@ export default async function Food({ params }) {
       ))}</ul>
       <h3>AI 답에 많이 나온 가게</h3>
       <ul className="rows">{f.shops.map(s => (
-        <li className="row" key={s.name}><b>{s.name}</b><div className="track"><i style={{ width: `${Math.round(50 * s.count / f.trials)}%` }} /><span>{s.count}번</span></div></li>
+        <li className="row" key={s.name}><b>{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : s.name}</b><div className="track"><i style={{ width: `${Math.round(38 * s.count / f.trials)}%` }} /><span>{s.count}번</span></div></li>
       ))}</ul>
+      <p><small>가게 이름을 누르면 GenRank의 가게 자료가 열려요.</small></p>
       {f.local && <p>동네를 말하지 않고 물은 답이에요. 집 근처 가게는 위의 지도 검색이 더 빨라요.</p>}
       <Foot week={f.week} live={live} source={f.source} />
     </main>

@@ -40,3 +40,16 @@ a{color:inherit;text-underline-offset:3px}
 .ans button{min-height:min(36dvh,280px);border:0;border-radius:0;text-align:center;font-family:var(--big);font-weight:400;font-size:clamp(28px,8vw,44px);background:var(--soft);color:var(--ink);user-select:none;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
 .ans .yes{background:var(--pop);color:var(--popink)}
 @media(min-width:800px){.ans{max-width:760px;width:100%;margin:0 auto 32px;gap:12px}.ans button{min-height:170px;border-radius:14px}.wrap{padding-top:44px}}
+.lead{font-family:var(--big);font-size:clamp(21px,6vw,28px);line-height:1.3;margin:16px 0 6px;text-wrap:balance}
+.src{font-size:13.5px;line-height:1.5;display:inline-block;padding:4px 0;margin-right:10px}
+.notice{border:2px solid var(--ink);border-radius:10px;padding:12px 14px;margin:0 0 20px;font-size:15px}
+.under{grid-column:1/-1;margin-top:-12px}
+.demo{margin:48px 0 0}
+.spread{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:22px}
+.spread li>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px}.spread li>div a{font-family:var(--big);font-size:23px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px}.cells i{width:15px;height:15px;border:1.5px solid var(--ink);border-radius:4px}.cells i.on{background:var(--pop);border-color:var(--pop)}
+/* 결과 막대는 망설인 시간만큼 실제 속도로 자란다. */
+.live i{animation:grow var(--t) linear both}.live span{animation:show .15s var(--t) both}
+@keyframes grow{from{width:4px}}@keyframes show{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.live i,.live span{animation:none}}
+body[data-view=result] .about{display:none}

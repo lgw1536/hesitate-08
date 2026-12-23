@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import Foot from '../../components/Foot.jsx';
+import Notice from '../../components/Notice.jsx';
+import Source from '../../components/Source.jsx';
 import { getFoods } from '../../lib/genrank.js';
 import { byHesitation, topRate } from '../../lib/summarize.js';
 
@@ -15,12 +17,14 @@ export default async function Foods() {
   const { foods, live } = await getFoods(), order = byHesitation(foods);
   return (
     <main className="wrap">
+      <Notice live={live} week={order[0].week} />
       <nav className="nav"><Link href="/">망설임 0.8초</Link></nav>
       <h1>AI가 가장 못 고르는 음식</h1>
       <p>AI들이 가장 자주 말한 가게가 몇 번 나왔는지 셌어요. 적게 나올수록 답이 갈린 음식이에요.</p>
       <ul className="rows">{order.map((f, k) => (
         <li className={'row' + (k === 0 ? ' hit' : '')} key={f.slug}><b><Link prefetch={false} href={`/food/${f.slug}`}>{f.name}</Link></b>
-          <div className="track"><i style={{ width: `${Math.round(55 * topRate(f))}%` }} /><span>{f.trials}번 중 {f.shops[0].count}번</span></div></li>
+          <div className="track"><i style={{ width: `${Math.round(55 * topRate(f))}%` }} /><span>{f.trials}번 중 {f.shops[0].count}번</span></div>
+          <div className="under"><Source href={f.source}>GenRank 질문 보기: {f.question}</Source></div></li>
       ))}</ul>
       <p><small>질문이 최근 4주 안에 새로 생긴 음식은 물은 횟수가 적어서 비율로 순서를 정했어요. 순서는 이 사이트가 정한 것이고 GenRank의 순위가 아니에요.</small></p>
       <div className="stack"><Link className="btn main" href="/">나는 어떤 음식에서 망설일까?</Link></div>
