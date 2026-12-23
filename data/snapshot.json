@@ -20,7 +20,12 @@
      "Naver AI Tab",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8"
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "bhc",
@@ -33,7 +38,12 @@
      "Naver AI Tab",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/bhc"
+    "url": "https://www.genrank.com/ko-kr/e/bhc",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "BBQ",
@@ -46,7 +56,12 @@
      "Naver AI Tab",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/bbq"
+    "url": "https://www.genrank.com/ko-kr/e/bbq",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "굽네치킨",
@@ -58,7 +73,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%BD%EB%84%A4%EC%B9%98%ED%82%A8"
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%BD%EB%84%A4%EC%B9%98%ED%82%A8",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "처갓집양념치킨",
@@ -69,7 +89,12 @@
      "GPT-6 Luna",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%B2%98%EA%B0%93%EC%A7%91%EC%96%91%EB%85%90%EC%B9%98%ED%82%A8"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B2%98%EA%B0%93%EC%A7%91%EC%96%91%EB%85%90%EC%B9%98%ED%82%A8",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "노랑통닭",
@@ -80,7 +105,126 @@
      "GPT-6 Luna",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%9E%91%ED%86%B5%EB%8B%AD"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%9E%91%ED%86%B5%EB%8B%AD",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
+   }
+  ],
+  "again": {
+   "asked": 4,
+   "pairs": 75,
+   "once": 15,
+   "every": 34
+  },
+  "steady": [
+   {
+    "name": "교촌치킨",
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Tab",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "BBQ",
+    "url": "https://www.genrank.com/ko-kr/e/bbq",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Tab",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "bhc",
+    "url": "https://www.genrank.com/ko-kr/e/bhc",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Tab",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "굽네치킨",
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%BD%EB%84%A4%EC%B9%98%ED%82%A8",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "처갓집양념치킨",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B2%98%EA%B0%93%EC%A7%91%EC%96%91%EB%85%90%EC%B9%98%ED%82%A8",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "노랑통닭",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%9E%91%ED%86%B5%EB%8B%AD",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna"
+    ]
+   },
+   {
+    "name": "60계치킨",
+    "url": "https://www.genrank.com/ko-kr/e/60%EA%B3%84%EC%B9%98%ED%82%A8",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "가마치통닭",
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%80%EB%A7%88%EC%B9%98%ED%86%B5%EB%8B%AD",
+    "ais": [
+     "GPT-6 Luna"
+    ]
+   },
+   {
+    "name": "네네치킨",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%84%A4%EB%84%A4%EC%B9%98%ED%82%A8",
+    "ais": [
+     "GPT-6 Luna"
+    ]
+   },
+   {
+    "name": "자담치킨",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9E%90%EB%8B%B4%EC%B9%98%ED%82%A8",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "페리카나",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8E%98%EB%A6%AC%EC%B9%B4%EB%82%98",
+    "ais": [
+     "GPT-6 Luna"
+    ]
+   },
+   {
+    "name": "푸라닭",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%91%B8%EB%9D%BC%EB%8B%AD",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
    }
   ],
   "week1": {
@@ -149,7 +293,12 @@
      "Naver AI Tab",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B2%84%EA%B1%B0%ED%82%B9"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B2%84%EA%B1%B0%ED%82%B9",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "맘스터치",
@@ -162,7 +311,12 @@
      "Naver AI Tab",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%98%EC%8A%A4%ED%84%B0%EC%B9%98"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%98%EC%8A%A4%ED%84%B0%EC%B9%98",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "맥도날드",
@@ -175,7 +329,12 @@
      "Naver AI Tab",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "롯데리아",
@@ -187,7 +346,12 @@
      "Naver AI Tab",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "파이브가이즈",
@@ -198,7 +362,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%8C%8C%EC%9D%B4%EB%B8%8C%EA%B0%80%EC%9D%B4%EC%A6%88"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8C%8C%EC%9D%B4%EB%B8%8C%EA%B0%80%EC%9D%B4%EC%A6%88",
+    "best": {
+     "ai": "Google AI Overviews",
+     "n": 3,
+     "of": 4
+    }
    },
    {
     "name": "프랭크버거",
@@ -206,7 +375,67 @@
     "by": [
      "Gemini 3.5 Flash-Lite"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%94%84%EB%9E%AD%ED%81%AC%EB%B2%84%EA%B1%B0"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%84%EB%9E%AD%ED%81%AC%EB%B2%84%EA%B1%B0",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
+   }
+  ],
+  "again": {
+   "asked": 4,
+   "pairs": 45,
+   "once": 7,
+   "every": 17
+  },
+  "steady": [
+   {
+    "name": "버거킹",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B2%84%EA%B1%B0%ED%82%B9",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Tab",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "맘스터치",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%98%EC%8A%A4%ED%84%B0%EC%B9%98",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "맥도날드",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "롯데리아",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "프랭크버거",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%84%EB%9E%AD%ED%81%AC%EB%B2%84%EA%B1%B0",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
    }
   ],
   "week1": {
@@ -274,7 +503,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%EB%8C%80%EB%AC%B8-%EC%97%BD%EA%B8%B0%EB%96%A1%EB%B3%B6%EC%9D%B4"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%EB%8C%80%EB%AC%B8-%EC%97%BD%EA%B8%B0%EB%96%A1%EB%B3%B6%EC%9D%B4",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "신전떡볶이",
@@ -286,7 +520,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%8B%A0%EC%A0%84%EB%96%A1%EB%B3%B6%EC%9D%B4"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8B%A0%EC%A0%84%EB%96%A1%EB%B3%B6%EC%9D%B4",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "청년다방",
@@ -296,7 +535,12 @@
      "Gemini 3.5 Flash-Lite",
      "GPT-6 Luna"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%B2%AD%EB%85%84%EB%8B%A4%EB%B0%A9-%EB%96%A1%EB%B3%B6%EC%9D%B4-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B2%AD%EB%85%84%EB%8B%A4%EB%B0%A9-%EB%96%A1%EB%B3%B6%EC%9D%B4-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "배떡",
@@ -306,7 +550,12 @@
      "GPT-6 Luna",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%B0%EB%96%A1"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%B0%EB%96%A1",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "우리할매떡볶이",
@@ -316,7 +565,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EB%A6%AC%ED%95%A0%EB%A7%A4%EB%96%A1%EB%B3%B6%EC%9D%B4"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EB%A6%AC%ED%95%A0%EB%A7%A4%EB%96%A1%EB%B3%B6%EC%9D%B4",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "두끼",
@@ -324,7 +578,67 @@
     "by": [
      "Claude Haiku 5.5"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%91%90%EB%81%BC"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%91%90%EB%81%BC",
+    "best": {
+     "ai": "GPT-6 Luna",
+     "n": 3,
+     "of": 4
+    }
+   }
+  ],
+  "again": {
+   "asked": 4,
+   "pairs": 54,
+   "once": 21,
+   "every": 17
+  },
+  "steady": [
+   {
+    "name": "동대문 엽기떡볶이",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%EB%8C%80%EB%AC%B8-%EC%97%BD%EA%B8%B0%EB%96%A1%EB%B3%B6%EC%9D%B4",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "신전떡볶이",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8B%A0%EC%A0%84%EB%96%A1%EB%B3%B6%EC%9D%B4",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "청년다방",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B2%AD%EB%85%84%EB%8B%A4%EB%B0%A9-%EB%96%A1%EB%B3%B6%EC%9D%B4-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna"
+    ]
+   },
+   {
+    "name": "배떡",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%B0%EB%96%A1",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "우리할매떡볶이",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EB%A6%AC%ED%95%A0%EB%A7%A4%EB%96%A1%EB%B3%B6%EC%9D%B4",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Naver AI Briefing"
+    ]
    }
   ],
   "week1": {
@@ -393,7 +707,12 @@
      "Naver AI Tab",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%8C%8C%ED%8C%8C%EC%A1%B4%EC%8A%A4"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8C%8C%ED%8C%8C%EC%A1%B4%EC%8A%A4",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "도미노피자",
@@ -406,7 +725,12 @@
      "Naver AI Tab",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%84%EB%AF%B8%EB%85%B8%ED%94%BC%EC%9E%90"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%84%EB%AF%B8%EB%85%B8%ED%94%BC%EC%9E%90",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "피자스쿨",
@@ -417,7 +741,12 @@
      "GPT-6 Luna",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%EC%8A%A4%EC%BF%A8"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%EC%8A%A4%EC%BF%A8",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "반올림피자",
@@ -429,7 +758,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%98%EC%98%AC%EB%A6%BC%ED%94%BC%EC%9E%90"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%98%EC%98%AC%EB%A6%BC%ED%94%BC%EC%9E%90",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 4
+    }
    },
    {
     "name": "피자헛",
@@ -439,7 +773,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%ED%97%9B"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%ED%97%9B",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "노모어피자",
@@ -449,7 +788,80 @@
      "Naver AI Tab",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%AA%A8%EC%96%B4%ED%94%BC%EC%9E%90"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%AA%A8%EC%96%B4%ED%94%BC%EC%9E%90",
+    "best": {
+     "ai": "Naver AI Briefing",
+     "n": 4,
+     "of": 4
+    }
+   }
+  ],
+  "again": {
+   "asked": 4,
+   "pairs": 69,
+   "once": 34,
+   "every": 18
+  },
+  "steady": [
+   {
+    "name": "도미노피자",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%84%EB%AF%B8%EB%85%B8%ED%94%BC%EC%9E%90",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "파파존스",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8C%8C%ED%8C%8C%EC%A1%B4%EC%8A%A4",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "피자스쿨",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%EC%8A%A4%EC%BF%A8",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "노모어피자",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%AA%A8%EC%96%B4%ED%94%BC%EC%9E%90",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "청년피자",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B2%AD%EB%85%84%ED%94%BC%EC%9E%90",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "피자마루",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%EB%A7%88%EB%A3%A8",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "피자헛",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%ED%97%9B",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
    }
   ],
   "week1": {
@@ -517,7 +929,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%83%95%ED%99%94%EC%BF%B5%ED%91%B8%EB%A7%88%EB%9D%BC%ED%83%95"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%83%95%ED%99%94%EC%BF%B5%ED%91%B8%EB%A7%88%EB%9D%BC%ED%83%95",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "라화쿵푸",
@@ -527,7 +944,12 @@
      "GPT-6 Luna",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%ED%99%94%EC%BF%B5%ED%91%B8"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%ED%99%94%EC%BF%B5%ED%91%B8",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "라홍방마라탕",
@@ -537,7 +959,12 @@
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%ED%99%8D%EB%B0%A9%EB%A7%88%EB%9D%BC%ED%83%95"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%ED%99%8D%EB%B0%A9%EB%A7%88%EB%9D%BC%ED%83%95",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "마라공방",
@@ -547,7 +974,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EB%9D%BC%EA%B3%B5%EB%B0%A9"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EB%9D%BC%EA%B3%B5%EB%B0%A9",
+    "best": {
+     "ai": "Naver AI Briefing",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "춘리마라탕",
@@ -558,7 +990,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%B6%98%EB%A6%AC%EB%A7%88%EB%9D%BC%ED%83%95"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B6%98%EB%A6%AC%EB%A7%88%EB%9D%BC%ED%83%95",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 4
+    }
    },
    {
     "name": "소림마라",
@@ -567,7 +1004,59 @@
      "Claude Haiku 5.5",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%86%8C%EB%A6%BC%EB%A7%88%EB%9D%BC"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%86%8C%EB%A6%BC%EB%A7%88%EB%9D%BC",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 4
+    }
+   }
+  ],
+  "again": {
+   "asked": 4,
+   "pairs": 41,
+   "once": 13,
+   "every": 9
+  },
+  "steady": [
+   {
+    "name": "탕화쿵푸마라탕",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%83%95%ED%99%94%EC%BF%B5%ED%91%B8%EB%A7%88%EB%9D%BC%ED%83%95",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "라화쿵푸",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%ED%99%94%EC%BF%B5%ED%91%B8",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "라홍방마라탕",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%ED%99%8D%EB%B0%A9%EB%A7%88%EB%9D%BC%ED%83%95",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "마라공방",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EB%9D%BC%EA%B3%B5%EB%B0%A9",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "삼미마라탕",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%82%BC%EB%AF%B8%EB%A7%88%EB%9D%BC%ED%83%95",
+    "ais": [
+     "Naver AI Tab"
+    ]
    }
   ],
   "week1": {
@@ -634,7 +1123,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%80%EC%9E%A5%EB%A7%9B%EC%9E%88%EB%8A%94%EC%A1%B1%EB%B0%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%80%EC%9E%A5%EB%A7%9B%EC%9E%88%EB%8A%94%EC%A1%B1%EB%B0%9C",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "마왕족발",
@@ -645,7 +1139,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EC%99%95%EC%A1%B1%EB%B0%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EC%99%95%EC%A1%B1%EB%B0%9C",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "원할머니 보쌈족발",
@@ -654,7 +1153,12 @@
      "GPT-6 Luna",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9B%90%ED%95%A0%EB%A8%B8%EB%8B%88-%EB%B3%B4%EC%8C%88%EC%A1%B1%EB%B0%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9B%90%ED%95%A0%EB%A8%B8%EB%8B%88-%EB%B3%B4%EC%8C%88%EC%A1%B1%EB%B0%9C",
+    "best": {
+     "ai": "GPT-6 Luna",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "귀한족발",
@@ -665,7 +1169,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B7%80%ED%95%9C%EC%A1%B1%EB%B0%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B7%80%ED%95%9C%EC%A1%B1%EB%B0%9C",
+    "best": {
+     "ai": "Google AI Overviews",
+     "n": 3,
+     "of": 4
+    }
    },
    {
     "name": "더맛있는족발보쌈",
@@ -674,7 +1183,12 @@
      "Claude Haiku 5.5",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%8D%94%EB%A7%9B%EC%9E%88%EB%8A%94%EC%A1%B1%EB%B0%9C%EB%B3%B4%EC%8C%88"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8D%94%EB%A7%9B%EC%9E%88%EB%8A%94%EC%A1%B1%EB%B0%9C%EB%B3%B4%EC%8C%88",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "족발야시장",
@@ -683,7 +1197,65 @@
      "Gemini 3.5 Flash-Lite",
      "GPT-6 Luna"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%A1%B1%EB%B0%9C%EC%95%BC%EC%8B%9C%EC%9E%A5"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A1%B1%EB%B0%9C%EC%95%BC%EC%8B%9C%EC%9E%A5",
+    "best": {
+     "ai": "GPT-6 Luna",
+     "n": 4,
+     "of": 4
+    }
+   }
+  ],
+  "again": {
+   "asked": 4,
+   "pairs": 61,
+   "once": 32,
+   "every": 9
+  },
+  "steady": [
+   {
+    "name": "가장맛있는족발",
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%80%EC%9E%A5%EB%A7%9B%EC%9E%88%EB%8A%94%EC%A1%B1%EB%B0%9C",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "더맛있는족발보쌈",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8D%94%EB%A7%9B%EC%9E%88%EB%8A%94%EC%A1%B1%EB%B0%9C%EB%B3%B4%EC%8C%88",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "놀부보쌈족발",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%86%80%EB%B6%80%EB%B3%B4%EC%8C%88%EC%A1%B1%EB%B0%9C",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "마왕족발",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EC%99%95%EC%A1%B1%EB%B0%9C",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "원할머니 보쌈족발",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9B%90%ED%95%A0%EB%A8%B8%EB%8B%88-%EB%B3%B4%EC%8C%88%EC%A1%B1%EB%B0%9C",
+    "ais": [
+     "GPT-6 Luna"
+    ]
+   },
+   {
+    "name": "족발야시장",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A1%B1%EB%B0%9C%EC%95%BC%EC%8B%9C%EC%9E%A5",
+    "ais": [
+     "GPT-6 Luna"
+    ]
    }
   ],
   "week1": {
@@ -751,7 +1323,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%83%90%EB%9F%AC%EB%94%94"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%83%90%EB%9F%AC%EB%94%94",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "슬로우캘리",
@@ -760,7 +1337,12 @@
      "Gemini 3.5 Flash-Lite",
      "GPT-6 Luna"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%AC%EB%A1%9C%EC%9A%B0%EC%BA%98%EB%A6%AC"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%AC%EB%A1%9C%EC%9A%B0%EC%BA%98%EB%A6%AC",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "포케올데이",
@@ -770,7 +1352,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%8F%AC%EC%BC%80%EC%98%AC%EB%8D%B0%EC%9D%B4"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8F%AC%EC%BC%80%EC%98%AC%EB%8D%B0%EC%9D%B4",
+    "best": {
+     "ai": "GPT-6 Luna",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "프레퍼스 다이어트 푸드",
@@ -779,7 +1366,12 @@
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%94%84%EB%A0%88%ED%8D%BC%EC%8A%A4-%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8-%ED%91%B8%EB%93%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%84%EB%A0%88%ED%8D%BC%EC%8A%A4-%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8-%ED%91%B8%EB%93%9C",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "써브웨이",
@@ -787,7 +1379,12 @@
     "by": [
      "Gemini 3.5 Flash-Lite"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%8D%A8%EB%B8%8C%EC%9B%A8%EC%9D%B4"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8D%A8%EB%B8%8C%EC%9B%A8%EC%9D%B4",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
    },
    {
     "name": "샐러리아",
@@ -796,7 +1393,67 @@
      "Claude Haiku 5.5",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%83%90%EB%9F%AC%EB%A6%AC%EC%95%84"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%83%90%EB%9F%AC%EB%A6%AC%EC%95%84",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 4
+    }
+   }
+  ],
+  "again": {
+   "asked": 4,
+   "pairs": 49,
+   "once": 23,
+   "every": 11
+  },
+  "steady": [
+   {
+    "name": "샐러디",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%83%90%EB%9F%AC%EB%94%94",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "프레퍼스 다이어트 푸드",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%84%EB%A0%88%ED%8D%BC%EC%8A%A4-%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8-%ED%91%B8%EB%93%9C",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "슬로우캘리",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%AC%EB%A1%9C%EC%9A%B0%EC%BA%98%EB%A6%AC",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "써브웨이",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8D%A8%EB%B8%8C%EC%9B%A8%EC%9D%B4",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "포케올데이",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8F%AC%EC%BC%80%EC%98%AC%EB%8D%B0%EC%9D%B4",
+    "ais": [
+     "GPT-6 Luna"
+    ]
+   },
+   {
+    "name": "훅트포켓",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%9B%85%ED%8A%B8%ED%8F%AC%EC%BC%93",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
    }
   ],
   "week1": {
@@ -864,7 +1521,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%A4%EC%8B%9C%EB%A1%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%A4%EC%8B%9C%EB%A1%9C",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "쿠라스시",
@@ -873,7 +1535,12 @@
      "Claude Haiku 5.5",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%BF%A0%EB%9D%BC%EC%8A%A4%EC%8B%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%BF%A0%EB%9D%BC%EC%8A%A4%EC%8B%9C",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "갓덴스시",
@@ -884,7 +1551,12 @@
      "GPT-6 Luna",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%93%EB%8D%B4%EC%8A%A4%EC%8B%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%93%EB%8D%B4%EC%8A%A4%EC%8B%9C",
+    "best": {
+     "ai": "GPT-6 Luna",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "하마스시",
@@ -892,7 +1564,12 @@
     "by": [
      "Claude Haiku 5.5"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EB%A7%88%EC%8A%A4%EC%8B%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EB%A7%88%EC%8A%A4%EC%8B%9C",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "미카도스시",
@@ -900,7 +1577,12 @@
     "by": [
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%AF%B8%EC%B9%B4%EB%8F%84%EC%8A%A4%EC%8B%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%AF%B8%EC%B9%B4%EB%8F%84%EC%8A%A4%EC%8B%9C",
+    "best": {
+     "ai": "GPT-6 Luna",
+     "n": 2,
+     "of": 3
+    }
    },
    {
     "name": "우오베이",
@@ -909,7 +1591,74 @@
      "Claude Haiku 5.5",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EC%98%A4%EB%B2%A0%EC%9D%B4"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EC%98%A4%EB%B2%A0%EC%9D%B4",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 3
+    }
+   }
+  ],
+  "again": {
+   "asked": 3,
+   "pairs": 51,
+   "once": 26,
+   "every": 12
+  },
+  "steady": [
+   {
+    "name": "스시로",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%A4%EC%8B%9C%EB%A1%9C",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "쿠라스시",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%BF%A0%EB%9D%BC%EC%8A%A4%EC%8B%9C",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "갓덴스시",
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%93%EB%8D%B4%EC%8A%A4%EC%8B%9C",
+    "ais": [
+     "GPT-6 Luna"
+    ]
+   },
+   {
+    "name": "스시마이우",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%A4%EC%8B%9C%EB%A7%88%EC%9D%B4%EC%9A%B0",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "우오베이",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EC%98%A4%EB%B2%A0%EC%9D%B4",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "하마스시",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EB%A7%88%EC%8A%A4%EC%8B%9C",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "하츠노스시",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EC%B8%A0%EB%85%B8%EC%8A%A4%EC%8B%9C",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
    }
   ],
   "week1": {
@@ -974,7 +1723,12 @@
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%86%8D%EB%AF%BC%EB%B0%B1%EC%95%94%EC%88%9C%EB%8C%80-%EB%B3%B8%EC%A0%90"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%86%8D%EB%AF%BC%EB%B0%B1%EC%95%94%EC%88%9C%EB%8C%80-%EB%B3%B8%EC%A0%90",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "옥동식",
@@ -984,7 +1738,12 @@
      "Gemini 3.5 Flash-Lite",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A5%EB%8F%99%EC%8B%9D"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A5%EB%8F%99%EC%8B%9D",
+    "best": {
+     "ai": "Naver AI Briefing",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "광화문국밥",
@@ -994,7 +1753,12 @@
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B4%91%ED%99%94%EB%AC%B8%EA%B5%AD%EB%B0%A5"
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B4%91%ED%99%94%EB%AC%B8%EA%B5%AD%EB%B0%A5",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 2,
+     "of": 3
+    }
    },
    {
     "name": "국일따로국밥",
@@ -1002,7 +1766,12 @@
     "by": [
      "Claude Haiku 5.5"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%AD%EC%9D%BC%EB%94%B0%EB%A1%9C%EA%B5%AD%EB%B0%A5"
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%AD%EC%9D%BC%EB%94%B0%EB%A1%9C%EA%B5%AD%EB%B0%A5",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 2,
+     "of": 3
+    }
    },
    {
     "name": "동원집",
@@ -1010,7 +1779,12 @@
     "by": [
      "Claude Haiku 5.5"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%EC%9B%90%EC%A7%91"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%EC%9B%90%EC%A7%91",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 2,
+     "of": 3
+    }
    },
    {
     "name": "70년전통할매국밥",
@@ -1018,7 +1792,70 @@
     "by": [
      "Claude Haiku 5.5"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/70%EB%85%84%EC%A0%84%ED%86%B5%ED%95%A0%EB%A7%A4%EA%B5%AD%EB%B0%A5"
+    "url": "https://www.genrank.com/ko-kr/e/70%EB%85%84%EC%A0%84%ED%86%B5%ED%95%A0%EB%A7%A4%EA%B5%AD%EB%B0%A5",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 3
+    }
+   }
+  ],
+  "again": {
+   "asked": 3,
+   "pairs": 82,
+   "once": 53,
+   "every": 8
+  },
+  "steady": [
+   {
+    "name": "농민백암순대 본점",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%86%8D%EB%AF%BC%EB%B0%B1%EC%95%94%EC%88%9C%EB%8C%80-%EB%B3%B8%EC%A0%90",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "1953형제돼지국밥",
+    "url": "https://www.genrank.com/ko-kr/e/1953%ED%98%95%EC%A0%9C%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "70년전통할매국밥",
+    "url": "https://www.genrank.com/ko-kr/e/70%EB%85%84%EC%A0%84%ED%86%B5%ED%95%A0%EB%A7%A4%EA%B5%AD%EB%B0%A5",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "서진섭돼지국밥",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%A7%84%EC%84%AD%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "옥동식 본점",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A5%EB%8F%99%EC%8B%9D-%EB%B3%B8%EC%A0%90",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "원조태평소국밥 본관",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9B%90%EC%A1%B0%ED%83%9C%ED%8F%89%EC%86%8C%EA%B5%AD%EB%B0%A5-%EB%B3%B8%EA%B4%80",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "제일식당",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A0%9C%EC%9D%BC%EC%8B%9D%EB%8B%B9-%EC%88%9C%EC%B2%9C",
+    "ais": [
+     "Naver AI Briefing"
+    ]
    }
   ],
   "week1": {
@@ -1082,7 +1919,12 @@
     "by": [
      "Claude Haiku 5.5"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%99%8D%EB%A6%89%EA%B0%81"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%99%8D%EB%A6%89%EA%B0%81",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "다림원",
@@ -1091,7 +1933,12 @@
      "Claude Haiku 5.5",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%8B%A4%EB%A6%BC%EC%9B%90"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8B%A4%EB%A6%BC%EC%9B%90",
+    "best": {
+     "ai": "Naver AI Briefing",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "동해루",
@@ -1100,7 +1947,12 @@
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%ED%95%B4%EB%A3%A8"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%ED%95%B4%EB%A3%A8",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "중국성",
@@ -1109,13 +1961,23 @@
      "Claude Haiku 5.5",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%A4%91%EA%B5%AD%EC%84%B1"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A4%91%EA%B5%AD%EC%84%B1",
+    "best": {
+     "ai": "Naver AI Briefing",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "금문도",
     "count": 3,
     "by": [],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B8%88%EB%AC%B8%EB%8F%84"
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B8%88%EB%AC%B8%EB%8F%84",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 2,
+     "of": 3
+    }
    },
    {
     "name": "동네반점",
@@ -1123,7 +1985,90 @@
     "by": [
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%EB%84%A4%EB%B0%98%EC%A0%90"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%EB%84%A4%EB%B0%98%EC%A0%90",
+    "best": {
+     "ai": "Naver AI Briefing",
+     "n": 3,
+     "of": 3
+    }
+   }
+  ],
+  "again": {
+   "asked": 3,
+   "pairs": 78,
+   "once": 56,
+   "every": 10
+  },
+  "steady": [
+   {
+    "name": "다림원",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8B%A4%EB%A6%BC%EC%9B%90",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "동네반점",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%EB%84%A4%EB%B0%98%EC%A0%90",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "동해루",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%ED%95%B4%EB%A3%A8",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "삼선",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%82%BC%EC%84%A0",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "오형제 짜장",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%ED%98%95%EC%A0%9C-%EC%A7%9C%EC%9E%A5",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "용문각",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%A9%EB%AC%B8%EA%B0%81",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "의천각",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9D%98%EC%B2%9C%EA%B0%81",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "중국성",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A4%91%EA%B5%AD%EC%84%B1",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "중화요리 팔공",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A4%91%ED%99%94%EC%9A%94%EB%A6%AC-%ED%8C%94%EA%B3%B5",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "홍릉각",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%99%8D%EB%A6%89%EA%B0%81",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
    }
   ],
   "week1": {
@@ -1189,7 +2134,12 @@
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%97%A4%ED%82%A4"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%97%A4%ED%82%A4",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "최강금돈까스",
@@ -1198,7 +2148,12 @@
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%B5%9C%EA%B0%95%EA%B8%88%EB%8F%88%EA%B9%8C%EC%8A%A4"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B5%9C%EA%B0%95%EA%B8%88%EB%8F%88%EA%B9%8C%EC%8A%A4",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "카츠바이콘반",
@@ -1207,7 +2162,12 @@
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%B9%B4%EC%B8%A0%EB%B0%94%EC%9D%B4%EC%BD%98%EB%B0%98"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B9%B4%EC%B8%A0%EB%B0%94%EC%9D%B4%EC%BD%98%EB%B0%98",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 2,
+     "of": 3
+    }
    },
    {
     "name": "오제제",
@@ -1215,7 +2175,12 @@
     "by": [
      "Gemini 3.5 Flash-Lite"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%A0%9C%EC%A0%9C"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%A0%9C%EC%A0%9C",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "일월카츠",
@@ -1224,7 +2189,12 @@
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9D%BC%EC%9B%94%EC%B9%B4%EC%B8%A0"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9D%BC%EC%9B%94%EC%B9%B4%EC%B8%A0",
+    "best": {
+     "ai": "Google AI Overviews",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "정돈",
@@ -1232,7 +2202,77 @@
     "by": [
      "Gemini 3.5 Flash-Lite"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%A0%95%EB%8F%88"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A0%95%EB%8F%88",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
+   }
+  ],
+  "again": {
+   "asked": 3,
+   "pairs": 50,
+   "once": 32,
+   "every": 9
+  },
+  "steady": [
+   {
+    "name": "헤키",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%97%A4%ED%82%A4",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "분지로 한국본점",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B6%84%EC%A7%80%EB%A1%9C-%ED%95%9C%EA%B5%AD%EB%B3%B8%EC%A0%90",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "오제제",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%A0%9C%EC%A0%9C",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "이츠야",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9D%B4%EC%B8%A0%EC%95%BC",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "일월카츠",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9D%BC%EC%9B%94%EC%B9%B4%EC%B8%A0",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "정돈",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A0%95%EB%8F%88",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "최강금돈까스",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B5%9C%EA%B0%95%EA%B8%88%EB%8F%88%EA%B9%8C%EC%8A%A4",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "톤쇼우 광안점",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%86%A4%EC%87%BC%EC%9A%B0-%EA%B4%91%EC%95%88%EC%A0%90",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
    }
   ],
   "week1": {
@@ -1296,7 +2336,12 @@
     "by": [
      "Gemini 3.5 Flash-Lite"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EC%BF%A0%ED%85%90"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EC%BF%A0%ED%85%90",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "소바하우스 멘야준",
@@ -1304,7 +2349,12 @@
     "by": [
      "Gemini 3.5 Flash-Lite"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%86%8C%EB%B0%94%ED%95%98%EC%9A%B0%EC%8A%A4-%EB%A9%98%EC%95%BC%EC%A4%80"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%86%8C%EB%B0%94%ED%95%98%EC%9A%B0%EC%8A%A4-%EB%A9%98%EC%95%BC%EC%A4%80",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "라멘 시미즈",
@@ -1312,7 +2362,12 @@
     "by": [
      "Gemini 3.5 Flash-Lite"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%EB%A9%98-%EC%8B%9C%EB%AF%B8%EC%A6%88"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%EB%A9%98-%EC%8B%9C%EB%AF%B8%EC%A6%88",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 2,
+     "of": 3
+    }
    },
    {
     "name": "멘텐",
@@ -1320,7 +2375,12 @@
     "by": [
      "Claude Haiku 5.5"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%A9%98%ED%85%90"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A9%98%ED%85%90",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "사루카메",
@@ -1328,7 +2388,12 @@
     "by": [
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%82%AC%EB%A3%A8%EC%B9%B4%EB%A9%94"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%82%AC%EB%A3%A8%EC%B9%B4%EB%A9%94",
+    "best": {
+     "ai": "Naver AI Briefing",
+     "n": 2,
+     "of": 3
+    }
    },
    {
     "name": "오레노라멘",
@@ -1337,7 +2402,71 @@
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EB%A0%88%EB%85%B8%EB%9D%BC%EB%A9%98"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EB%A0%88%EB%85%B8%EB%9D%BC%EB%A9%98",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
+   }
+  ],
+  "again": {
+   "asked": 3,
+   "pairs": 53,
+   "once": 30,
+   "every": 9
+  },
+  "steady": [
+   {
+    "name": "오레노라멘 본점",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EB%A0%88%EB%85%B8%EB%9D%BC%EB%A9%98-%EB%B3%B8%EC%A0%90",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "유즈라멘 본점",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9C%A0%EC%A6%88%EB%9D%BC%EB%A9%98-%EB%B3%B8%EC%A0%90",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "멘츠루 을지로점",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A9%98%EC%B8%A0%EB%A3%A8-%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "멘텐",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A9%98%ED%85%90",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "소바하우스 멘야준",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%86%8C%EB%B0%94%ED%95%98%EC%9A%B0%EC%8A%A4-%EB%A9%98%EC%95%BC%EC%A4%80",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "잇텐고",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9E%87%ED%85%90%EA%B3%A0",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "하쿠텐",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EC%BF%A0%ED%85%90",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
    }
   ],
   "week1": {
@@ -1403,7 +2532,12 @@
      "Gemini 3.5 Flash-Lite",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%8A%A4%ED%85%8C%EB%A6%AC%EC%95%84-%EC%98%A4%EB%A5%B4%EC%A1%B0"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%8A%A4%ED%85%8C%EB%A6%AC%EC%95%84-%EC%98%A4%EB%A5%B4%EC%A1%B0",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "비아톨레도 파스타바",
@@ -1413,7 +2547,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B9%84%EC%95%84%ED%86%A8%EB%A0%88%EB%8F%84-%ED%8C%8C%EC%8A%A4%ED%83%80%EB%B0%94"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B9%84%EC%95%84%ED%86%A8%EB%A0%88%EB%8F%84-%ED%8C%8C%EC%8A%A4%ED%83%80%EB%B0%94",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "페리지",
@@ -1423,7 +2562,12 @@
      "Gemini 3.5 Flash-Lite",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%8E%98%EB%A6%AC%EC%A7%80"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8E%98%EB%A6%AC%EC%A7%80",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "PEEPS",
@@ -1432,7 +2576,12 @@
      "Gemini 3.5 Flash-Lite",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/peeps-%ED%95%8D%EC%8A%A4"
+    "url": "https://www.genrank.com/ko-kr/e/peeps-%ED%95%8D%EC%8A%A4",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "투파인드피터",
@@ -1441,7 +2590,12 @@
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%88%AC%ED%8C%8C%EC%9D%B8%EB%93%9C%ED%94%BC%ED%84%B0"
+    "url": "https://www.genrank.com/ko-kr/e/%ED%88%AC%ED%8C%8C%EC%9D%B8%EB%93%9C%ED%94%BC%ED%84%B0",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "청담 리알토",
@@ -1449,7 +2603,64 @@
     "by": [
      "Claude Haiku 5.5"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%B2%AD%EB%8B%B4-%EB%A6%AC%EC%95%8C%ED%86%A0"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B2%AD%EB%8B%B4-%EB%A6%AC%EC%95%8C%ED%86%A0",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 2,
+     "of": 3
+    }
+   }
+  ],
+  "again": {
+   "asked": 3,
+   "pairs": 72,
+   "once": 50,
+   "every": 8
+  },
+  "steady": [
+   {
+    "name": "비아톨레도 파스타바",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B9%84%EC%95%84%ED%86%A8%EB%A0%88%EB%8F%84-%ED%8C%8C%EC%8A%A4%ED%83%80%EB%B0%94",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "PEEPS",
+    "url": "https://www.genrank.com/ko-kr/e/peeps-%ED%95%8D%EC%8A%A4",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "오스테리아 오르조",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%8A%A4%ED%85%8C%EB%A6%AC%EC%95%84-%EC%98%A4%EB%A5%B4%EC%A1%B0",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "우오보 파스타 바",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EC%98%A4%EB%B3%B4-%ED%8C%8C%EC%8A%A4%ED%83%80-%EB%B0%94",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "투파인드피터",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%88%AC%ED%8C%8C%EC%9D%B8%EB%93%9C%ED%94%BC%ED%84%B0",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "페리지",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8E%98%EB%A6%AC%EC%A7%80",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
    }
   ],
   "week1": {
@@ -1515,7 +2726,12 @@
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B8%ED%94%84%EA%B0%95-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B8%ED%94%84%EA%B0%95-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "부첼리하우스",
@@ -1524,7 +2740,12 @@
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B6%80%EC%B2%BC%EB%A6%AC%ED%95%98%EC%9A%B0%EC%8A%A4"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B6%80%EC%B2%BC%EB%A6%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "저스트 스테이크",
@@ -1532,7 +2753,12 @@
     "by": [
      "Claude Haiku 5.5"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%A0%80%EC%8A%A4%ED%8A%B8-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC"
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A0%80%EC%8A%A4%ED%8A%B8-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "갤러거스 스테이크하우스",
@@ -1540,7 +2766,12 @@
     "by": [
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%A4%EB%9F%AC%EA%B1%B0%EC%8A%A4-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4"
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%A4%EB%9F%AC%EA%B1%B0%EC%8A%A4-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
+    "best": {
+     "ai": "Naver AI Briefing",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "붓처스컷",
@@ -1549,13 +2780,81 @@
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B6%93%EC%B2%98%EC%8A%A4%EC%BB%B7"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B6%93%EC%B2%98%EC%8A%A4%EC%BB%B7",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
+     "of": 3
+    }
    },
    {
     "name": "밴건디 스테이크하우스",
     "count": 3,
     "by": [],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%B4%EA%B1%B4%EB%94%94-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4"
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%B4%EA%B1%B4%EB%94%94-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 2,
+     "of": 3
+    }
+   }
+  ],
+  "again": {
+   "asked": 3,
+   "pairs": 67,
+   "once": 43,
+   "every": 8
+  },
+  "steady": [
+   {
+    "name": "울프강 스테이크하우스",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B8%ED%94%84%EA%B0%95-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "갤러거스 스테이크하우스",
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%A4%EB%9F%AC%EA%B1%B0%EC%8A%A4-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "부첼리하우스",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B6%80%EC%B2%BC%EB%A6%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "붓처스컷",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B6%93%EC%B2%98%EC%8A%A4%EC%BB%B7",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "저스트 스테이크",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A0%80%EC%8A%A4%ED%8A%B8-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "헤비스테이크 마곡점",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%97%A4%EB%B9%84%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC-%EB%A7%88%EA%B3%A1%EC%A0%90",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "BLT 스테이크",
+    "url": "https://www.genrank.com/ko-kr/e/blt-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC-%EB%8F%99%EB%8C%80%EB%AC%B8-jw-%EB%A9%94%EB%A6%AC%EC%96%B4%ED%8A%B8",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
    }
   ],
   "week1": {

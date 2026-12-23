@@ -1,15 +1,18 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { readSpeed, fastest, hesitation, travel, EARLY, judge, askAgain, shuffle, packDeck, unpackDeck, together } from '../lib/hesitation.js';
-import { topRate } from '../lib/summarize.js';
-import { ro, un, i as iga, yeyo, sec } from '../lib/korean.js';
+import { byHesitation, changed, topRate } from '../lib/summarize.js';
+import { ro, un, eul, i as iga, yeyo, sec } from '../lib/korean.js';
 import { drawCard } from '../lib/card.js';
 import Bars from './Bars.jsx';
 import Source from './Source.jsx';
+import Held from './Held.jsx';
+import Diary from './Diary.jsx';
+import { recent } from '../lib/diary.js';
 
 const PRACTICE = ['주말', '과제', '용돈', '월요일 아침'];
 const DECK = 8;
-const KEY = 'hesitate-log';
+const KEY = 'hesitate-log', WEEK = 'hesitate-week';
 const map = q => `https://map.naver.com/p/search/${encodeURIComponent(q)}`;
 
 const readLog = () => { try { const a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? a.filter(x => x && typeof x.n === 'string' && Number.isFinite(x.t)) : []; } catch { return []; } };
@@ -24,6 +27,7 @@ export default function Game({ foods }) {
   const [res, setRes] = useState([]);
   const [pick, setPick] = useState(null);
   const [log, setLog] = useState([]);
+  const [week, setWeek] = useState(null); // 지난번에 본 뒤로 새 주 자료가 나왔으면 이번 주에 가장 못 고른 음식
   const base = useRef(null);
   const top = useRef(null);
 
@@ -32,6 +36,13 @@ export default function Game({ foods }) {
     setShopFood(foods.find(f => f.slug === slug) || null);
     setFriend(unpackDeck(location.hash.replace(/^#d=/, ''), names));
   }, [foods, names]);
+  useEffect(() => {
+    try {
+      const now = foods[0].week, seen = localStorage.getItem(WEEK);
+      if (seen && seen < now) setWeek(byHesitation(foods)[0]);
+      localStorage.setItem(WEEK, now);
+    } catch { /* 저장이 막힌 브라우저에서는 알리지 않는다 */ }
+  }, [foods]);
   useEffect(() => { readUrl(); setLog(readLog()); addEventListener('hashchange', readUrl); return () => removeEventListener('hashchange', readUrl); }, [readUrl]);
   useEffect(() => { const back = () => setView('home'); addEventListener('popstate', back); return () => removeEventListener('popstate', back); }, []);
   useEffect(() => { if (view !== 'play') { scrollTo(0, 0); if (view === 'result') top.current?.focus({ preventScroll: true }); } }, [view, pick]);
@@ -39,7 +50,7 @@ export default function Game({ foods }) {
   useEffect(() => { document.body.dataset.view = view; }, [view]);
 
   const start = food => {
-    const queue = food ? shuffle(food.shops.map(s => s.name)) : friend ? shuffle(friend.map(x => x.n)) : shuffle(names).slice(0, DECK);
+    const queue = food ? shuffle(food.shops.map(s => s.name)) : friend ? shuffle(friend.map(x => x.n)) : shuffle(names.filter(n => !recent(readLog(), names).includes(n))).slice(0, DECK);
     setPick(null);
     if (view === 'home') history.pushState(null, '', location.href); // 뒤로 가기를 누르면 사이트를 나가지 않고 첫 화면으로 온다
     setRun({ queue, food, practice: base.current === null, id: Date.now() });
@@ -49,7 +60,7 @@ export default function Game({ foods }) {
   const home = () => { history.replaceState(null, '', '/'); setShopFood(null); setFriend(null); setView('home'); };
   const choose = n => {
     const x = res.find(r => r.n === n), d = new Date();
-    const next = [...readLog(), { n, like: x.like, t: x.t, d: `${d.getMonth() + 1}월 ${d.getDate()}일` }];
+    const next = [...readLog(), { n, like: x.like, t: x.t, at: d.getTime(), d: `${d.getMonth() + 1}월 ${d.getDate()}일` }];
     writeLog(next); setLog(next); setPick(n);
   };
 
@@ -57,6 +68,7 @@ export default function Game({ foods }) {
   if (view === 'result') return (
     <Result {...{ foods, res, pick, choose, names }} topRef={top} food={run.food} friend={run.food ? null : friend} again={() => start(run.food ? null : undefined)} home={home} shop={start} />
   );
+  const diary = <Diary {...{ log, names, week }} rate={(at, ok) => { const next = readLog().map(x => (x.at === at ? { ...x, ok } : x)); writeLog(next); setLog(next); }} wipe={() => { try { localStorage.removeItem(KEY); } catch { /* 이미 비어 있음 */ } setLog([]); }} />;
   return (
     <>
       <h1>망설임 0.8초</h1>
@@ -70,9 +82,8 @@ export default function Game({ foods }) {
         <p className="lead">기숙사 저녁 6시, 배달 앱만 10분째 넘기고 있나요?</p>
         <p>음식 8장을 보고 생각하지 말고 누르세요. 30초면 손가락이 망설인 시간으로 진짜 끌리는 메뉴를 찾아 드려요.</p>
         <div className="stack"><button className="btn main go" onClick={() => start()}>오늘 뭐 먹지? 시작하기</button></div>
-        <Example foods={foods} />
+        {log.length > 0 || week ? diary : <Example foods={foods} />}
       </>}
-      <Log log={log} wipe={() => { try { localStorage.removeItem(KEY); } catch { /* 이미 비어 있음 */ } setLog([]); }} />
     </>
   );
 }
@@ -88,21 +99,6 @@ function Example({ foods }) {
       <p>만든 사람이 저녁에 치킨 가게를 고른 실제 기록이에요. BBQ를 별로라고 했지만, 한 번 더 물으니 좋다고 바꿨어요.</p>
       <Bars rows={REAL.map(([n, t, like]) => ({ n, t, like }))} hit="BBQ" />
       {shop && <p>AI는 치킨 가게를 {food.trials}번 물었을 때 BBQ를 {shop.count}번 말했어요. <Source href={food.source}>GenRank 질문 보기</Source></p>}
-    </div>
-  );
-}
-
-function Log({ log, wipe }) {
-  if (!log.length) return null;
-  const count = {};
-  for (const x of log) if (!x.like) count[x.n] = (count[x.n] || 0) + 1;
-  const [name, n] = Object.entries(count).sort((a, b) => b[1] - a[1])[0] || [];
-  return (
-    <div>
-      <h3>내 망설임 기록</h3>
-      {n > 1 && <p>별로라고 해 놓고 <b>{name}</b>에 {n}번 들켰어요.</p>}
-      <div className="rows">{log.slice(-3).reverse().map((x, k) => <div className="row" key={k}><b>{x.n}</b><div className="track"><span>{x.d}, {sec(x.t)} 망설이고 {x.like ? '좋아' : '별로'}</span></div></div>)}</div>
-      <button className="btn plain" onClick={wipe}>기록 지우기</button>
     </div>
   );
 }
@@ -198,6 +194,7 @@ function Result({ foods, res, pick, choose, names, topRef, food, friend, again, 
   </>;
   else if (x) head = <>
     <h1 ref={topRef} tabIndex={-1}>사실 {x.n}, 끌리죠?</h1>
+    <Held t={x.t} />
     <p>별로라고 했지만 <b>{sec(x.t)}</b> 망설였어요. {x.again.like ? '다시 물으니 좋다고 했어요.' : `다시 물어도 ${sec(x.again.t)} 망설였어요.`}{y && ` 가장 빨리 좋다고 한 건 ${yeyo(y.n)}. ${took(y.t)}`}</p>
     <div className="stack"><B n={x.n} main>들켰네요. {ro(x.n)} 정할래요</B>{y && <B n={y.n}>아니에요. {ro(y.n)} 정할래요</B>}</div>
   </>;
@@ -238,6 +235,7 @@ function FoodVsAi({ foods, all }) {
       {ai.name === me.n
         ? <p>나와 AI 모두 <b>{ai.name}</b> 앞에서 가장 망설였어요. AI에게 {line(ai)}</p>
         : <><p>같은 카드 중에서 나는 <b>{me.n}</b>, AI는 <b>{ai.name}</b> 앞에서 가장 망설였어요. AI에게 {ai.name} 가게를 {line(ai)}</p><p>내가 망설인 {me.n} 가게는 AI에게 {line(mine, false)}</p></>}
+      <p>같은 AI에게 {mine.again.asked}번까지 다시 물으면 {mine.name} 가게 <b>{changed(mine.again)}%</b>는 한 번만 나와요. {me.again && (me.again.like === me.like ? `나는 ${eul(me.n)} 다시 물어도 답이 그대로였어요.` : `나도 ${eul(me.n)} 다시 물으니 답이 바뀌었어요.`)}</p>
       <p><a href={`/food/${ai.slug}`}>AI가 {ai.name} 앞에서 뭐라고 했는지 보기</a></p>
       <p><Source href={ai.source}>출처: GenRank.com, {ai.name} 질문</Source>{ai.name !== me.n && <> <Source href={mine.source}>{me.n} 질문</Source></>}</p>
     </>
@@ -254,6 +252,7 @@ function ShopVsAi({ food, name }) {
       <p>{food.trials}번 중 <b>{shop.count}번</b> 나왔어요.{shop.count === food.trials ? ' AI는 전혀 망설이지 않았어요.' : ''}</p>
       <div className="dots" style={{ '--n': food.trials }} role="img" aria-label={`${food.trials}번 중 ${shop.count}번`}>{Array.from({ length: food.trials }, (_, k) => <i key={k} className={k < shop.count ? 'on' : ''} />)}</div>
       <p>{n === 0 ? '이번 주에는 어느 AI도 말하지 않은 곳이에요.' : n === 1 ? `이번 주에는 ${shop.by[0]}만 말한 곳이에요. 다른 AI에게 물었다면 못 봤을 가게예요.` : n === said ? `이번 주에 가게를 말한 AI ${said}개가 모두 말한 곳이에요.` : `이번 주에는 AI ${said}개 중 ${n}개가 말한 곳이에요.`}{first.length > 0 && ` 맨 먼저 말한 건 ${first.join(', ')}.`}</p>
+      {shop.best && <p>{shop.best.n === shop.best.of ? <><b>{shop.best.ai}</b>에게 {shop.best.of}번 물었더니 {shop.best.of}번 다 나왔어요. 다시 물어도 흔들리지 않은 가게예요.</> : <>같은 AI에게 다시 물으면 빠질 때가 있는 가게예요. 가장 자주 말한 {shop.best.ai}도 {shop.best.of}번 중 {shop.best.n}번이에요.</>}</p>}
       <p><a href={`/food/${food.slug}`}>AI들의 {food.name} 답 모두 보기</a></p>
       <p><Source href={food.source}>출처: GenRank.com, {food.name} 질문</Source>{shop.url && <> <Source href={shop.url}>{name} 자료</Source></>}</p>
     </>

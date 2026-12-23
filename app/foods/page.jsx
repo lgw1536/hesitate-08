@@ -14,10 +14,10 @@ export const metadata = {
 };
 
 export default async function Foods() {
-  const { foods, live } = await getFoods(), order = byHesitation(foods);
+  const { foods, live, why } = await getFoods(), order = byHesitation(foods);
   return (
     <main className="wrap">
-      <Notice live={live} week={order[0].week} />
+      <Notice live={live} why={why} week={order[0].week} />
       <nav className="nav"><Link href="/">망설임 0.8초</Link></nav>
       <h1>AI가 가장 못 고르는 음식</h1>
       <p>AI들이 가장 자주 말한 가게가 몇 번 나왔는지 셌어요. 적게 나올수록 답이 갈린 음식이에요.</p>

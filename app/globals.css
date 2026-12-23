@@ -58,3 +58,13 @@ body[data-view=result] .about{display:none}
 .ans kbd{font:600 .6em var(--text);opacity:.7;margin:0 .5em}
 @media not all and (hover:hover) and (pointer:fine){.ans kbd{display:none}}
 h1:focus{outline:none}
+/* 망설인 순간: 화면 폭 전체를 실제 망설인 시간 동안 채운다. */
+.held{position:relative;height:84px;margin:20px calc(50% - 50vw);background:var(--soft);display:flex;align-items:center}
+.held i{position:absolute;inset:0;background:var(--pop);transform-origin:0 50%;animation:fill var(--t) linear both}
+.held b{position:relative;margin:auto;width:100%;max-width:640px;padding:0 20px;font-family:var(--big);font-weight:400;font-size:52px;line-height:1;color:var(--popink);font-variant-numeric:tabular-nums}
+@keyframes fill{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.held i{animation:none}}
+.wall{gap:3px}.wall i{width:11px;height:11px;border-width:1px;border-radius:3px}
+.spread p{margin:4px 0}
+.diary{margin-top:40px}.ask h3{font-family:var(--big);font-weight:400;font-size:24px;line-height:1.25;margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .btn{text-align:center}

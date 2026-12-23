@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { summarize, byHesitation, weekFacts, cleanName, brandKey, mergeKeys } from '../lib/summarize.js';
+import { summarize, byHesitation, weekFacts, cleanName, brandKey, mergeKeys, repeats, changed } from '../lib/summarize.js';
 import { ro, un, yeyo } from '../lib/korean.js';
 import snapshot from '../data/snapshot.json' with { type: 'json' };
 import { FOODS } from '../lib/foods.js';
@@ -55,4 +55,13 @@ test('지점과 띄어쓰기가 달라도 같은 가게로 본다', () => {
 test('이름과 조사', () => {
   assert.equal(cleanName('PEEPS(핍스)'), 'PEEPS');
   assert.deepEqual([ro('초밥'), ro('치킨'), ro('피자'), un('국밥'), yeyo('라멘')], ['초밥으로', '치킨으로', '피자로', '국밥은', '라멘이에요']);
+});
+
+test('같은 AI에게 다시 물었을 때 한 번만 나온 가게와 늘 나온 가게를 센다', () => {
+  const cell = (model_id, entity_id, mentions, trials = 3) => ({ model_id, entity_id, mentions, trials });
+  const r = { models: [{ model_id: 'a', name: 'AI A' }, { model_id: 'b', name: 'AI B' }], entities: [{ id: '1', name: '멘츠루' }, { id: '2', name: '멘츠루 성수점' }, { id: '3', name: '옥동식' }, { id: '4', name: '캐치테이블' }],
+    cells_4w: { cells: [cell('a', '1', 2), cell('a', '2', 1), cell('a', '3', 1), cell('b', '3', 0), cell('b', '1', 1, 1), cell('a', '4', 3)] } };
+  // 표기가 다른 멘츠루 두 줄은 합쳐서 세 번, 0번과 한 번만 물은 AI와 예약 앱은 뺀다
+  assert.deepEqual(repeats(r).map(p => [p.ai, p.entity.name, p.n, p.of]), [['AI A', '멘츠루', 3, 3], ['AI A', '옥동식', 1, 3]]);
+  assert.equal(changed({ pairs: 402, once: 264 }), 66);
 });

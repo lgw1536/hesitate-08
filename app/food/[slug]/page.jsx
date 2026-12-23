@@ -5,7 +5,7 @@ import Notice from '../../../components/Notice.jsx';
 import Source from '../../../components/Source.jsx';
 import { getFoods } from '../../../lib/genrank.js';
 import { FOODS, findFood } from '../../../lib/foods.js';
-import { byHesitation } from '../../../lib/summarize.js';
+import { byHesitation, changed } from '../../../lib/summarize.js';
 import { un } from '../../../lib/korean.js';
 
 export const revalidate = 3600;
@@ -24,12 +24,12 @@ export async function generateMetadata({ params }) {
 const Dots = ({ n, of }) => <div className="dots" style={{ '--n': of }} role="img" aria-label={`${of}번 중 ${n}번`}>{Array.from({ length: of }, (_, k) => <i key={k} className={k < n ? 'on' : ''} />)}</div>;
 
 export default async function Food({ params }) {
-  const { slug } = await params, { foods, live } = await getFoods(), f = foods.find(x => x.slug === slug);
+  const { slug } = await params, { foods, live, why } = await getFoods(), f = foods.find(x => x.slug === slug);
   if (!f) notFound();
   const top = f.shops[0], back = f.ais.filter(a => a.askedBack), rank = byHesitation(foods).findIndex(x => x.slug === slug) + 1;
   return (
     <main className="wrap">
-      <Notice live={live} week={f.week} />
+      <Notice live={live} why={why} week={f.week} />
       <nav className="nav"><Link href="/">망설임 0.8초</Link><Link href="/foods">다른 음식</Link></nav>
       <h1>{f.name} 앞에서 {back.length ? `AI ${back.length}개는 되물었어요` : rank > 9 ? 'AI는 바로 골랐어요' : 'AI는 조금 망설였어요'}</h1>
       <p>최근 4주 동안 AI {f.ais.length}개에 &ldquo;{f.question}&rdquo;라고 {f.trials}번 물었어요. {top.count === f.trials ? <><b>{un(top.name)}</b> 한 번도 빠지지 않고 나왔어요.</> : <>가장 많이 나온 <b>{top.name}</b>도 {f.trials}번 중 {top.count}번이에요.</>}{f.named > 20 && ` 이름은 모두 ${f.named}개가 나왔어요.`}</p>
@@ -44,6 +44,9 @@ export default async function Food({ params }) {
       <ul className="ais">{f.ais.map(a => (
         <li key={a.name}><b>{a.name}</b>{a.first ? <strong>{a.first}</strong> : a.askedBack ? <>고르지 않고 되물었어요. &ldquo;{a.quote}&rdquo;</> : '가게 이름을 말하지 않았어요.'}</li>
       ))}</ul>
+      <h3>다시 물어도 그대로였던 가게</h3>
+      <p>같은 AI에게 {f.again.asked}번까지 다시 물었더니, AI들이 댄 가게 이름 {f.again.pairs}개 중 {f.again.once}개({changed(f.again)}%)는 한 번만 나왔어요. {f.steady.length ? '아래 가게는 물을 때마다 나왔어요.' : '물을 때마다 나온 가게는 없어요.'}</p>
+      {f.steady.length > 0 && <ul className="ais">{f.steady.slice(0, 8).map(s => <li key={s.name}><strong>{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : s.name}</strong><b>{s.ais.join(', ')}</b></li>)}</ul>}
       <h3>AI 답에 많이 나온 가게</h3>
       <ul className="rows">{f.shops.map(s => (
         <li className="row" key={s.name}><b>{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : s.name}</b><div className="track"><i style={{ width: `${Math.round(38 * s.count / f.trials)}%` }} /><span>{s.count}번</span></div></li>
