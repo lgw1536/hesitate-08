@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { summarize, byHesitation, weekFacts, cleanName, brandKey } from '../lib/summarize.js';
+import { summarize, byHesitation, weekFacts, cleanName, brandKey, mergeKeys } from '../lib/summarize.js';
 import { ro, un, yeyo } from '../lib/korean.js';
 import snapshot from '../data/snapshot.json' with { type: 'json' };
 import { FOODS } from '../lib/foods.js';
@@ -44,6 +44,12 @@ test('지점과 띄어쓰기가 달라도 같은 가게로 본다', () => {
   assert.equal(brandKey('오레노라멘 본점'), brandKey('오레노라멘'));
   assert.equal(brandKey('무탄 코엑스점'), brandKey('무탄'));
   assert.notEqual(brandKey('옥동식'), brandKey('광화문국밥'));
+  const key = mergeKeys(['멘츠루성수점', '멘츠루', '옥동식', '유즈라멘', '도마 유즈라멘']);
+  assert.equal(key('멘츠루성수점'), key('멘츠루'));
+  assert.equal(key('도마 유즈라멘'), key('유즈라멘'));
+  assert.notEqual(key('옥동식'), key('멘츠루'));
+  const mala = mergeKeys(['라공방', '마라공방']);
+  assert.notEqual(mala('마라공방'), mala('라공방'));
 });
 
 test('이름과 조사', () => {

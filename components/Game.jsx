@@ -33,6 +33,7 @@ export default function Game({ foods }) {
     setFriend(unpackDeck(location.hash.replace(/^#d=/, ''), names));
   }, [foods, names]);
   useEffect(() => { readUrl(); setLog(readLog()); addEventListener('hashchange', readUrl); return () => removeEventListener('hashchange', readUrl); }, [readUrl]);
+  useEffect(() => { const back = () => setView('home'); addEventListener('popstate', back); return () => removeEventListener('popstate', back); }, []);
   useEffect(() => { if (view !== 'play') { scrollTo(0, 0); if (view === 'result') top.current?.focus({ preventScroll: true }); } }, [view, pick]);
 
   useEffect(() => { document.body.dataset.view = view; }, [view]);
@@ -40,6 +41,7 @@ export default function Game({ foods }) {
   const start = food => {
     const queue = food ? shuffle(food.shops.map(s => s.name)) : friend ? shuffle(friend.map(x => x.n)) : shuffle(names).slice(0, DECK);
     setPick(null);
+    if (view === 'home') history.pushState(null, '', location.href); // 뒤로 가기를 누르면 사이트를 나가지 않고 첫 화면으로 온다
     setRun({ queue, food, practice: base.current === null, id: Date.now() });
     setView('play');
   };
@@ -65,7 +67,7 @@ export default function Game({ foods }) {
         <p>AI가 많이 말한 {shopFood.name} 가게 {shopFood.shops.length}곳이 한 장씩 나와요. 생각하지 말고 누르면, 진짜 끌리는 가게를 알려 드려요.</p>
         <div className="stack"><button className="btn main go" onClick={() => start(shopFood)}>{shopFood.name} 가게 고르기</button><button className="btn plain" onClick={home}>음식부터 고를래요</button></div>
       </> : <>
-        <p className="lead">저녁 6시, 배달 앱만 10분째 넘기고 있나요?</p>
+        <p className="lead">기숙사 저녁 6시, 배달 앱만 10분째 넘기고 있나요?</p>
         <p>음식 8장을 보고 생각하지 말고 누르세요. 30초면 손가락이 망설인 시간으로 진짜 끌리는 메뉴를 찾아 드려요.</p>
         <div className="stack"><button className="btn main go" onClick={() => start()}>오늘 뭐 먹지? 시작하기</button></div>
         <Example foods={foods} />
