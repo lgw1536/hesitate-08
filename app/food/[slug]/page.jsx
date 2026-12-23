@@ -1,0 +1,51 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import Foot from '../../../components/Foot.jsx';
+import { getFoods } from '../../../lib/genrank.js';
+import { FOODS, findFood } from '../../../lib/foods.js';
+import { byHesitation } from '../../../lib/summarize.js';
+import { un } from '../../../lib/korean.js';
+
+export const revalidate = 3600;
+export const dynamicParams = false;
+export const generateStaticParams = () => FOODS.map(f => ({ slug: f.slug }));
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params, meta = findFood(slug);
+  if (!meta) return {};
+  const f = (await getFoods()).foods.find(x => x.slug === slug);
+  const title = `${f.name} 어디서 먹을까? AI 6개의 답과 내 망설임`;
+  const description = `"${f.question}"라고 AI에게 ${f.trials}번 물었더니 ${f.shops.slice(0, 3).map(s => s.name).join(', ')} 순으로 많이 나왔어요. 나는 ${f.name} 가게 앞에서 몇 초 망설이는지도 재 보세요.`;
+  return { title, description, alternates: { canonical: `/food/${slug}` }, openGraph: { title, description, images: [`/og/${slug}.png`] } };
+}
+
+const Dots = ({ n, of }) => <div className="dots" style={{ '--n': of }} role="img" aria-label={`${of}번 중 ${n}번`}>{Array.from({ length: of }, (_, k) => <i key={k} className={k < n ? 'on' : ''} />)}</div>;
+
+export default async function Food({ params }) {
+  const { slug } = await params, { foods, live } = await getFoods(), f = foods.find(x => x.slug === slug);
+  if (!f) notFound();
+  const top = f.shops[0], back = f.ais.filter(a => a.askedBack), rank = byHesitation(foods).findIndex(x => x.slug === slug) + 1;
+  return (
+    <main className="wrap">
+      <nav className="nav"><Link href="/">망설임 0.8초</Link><Link href="/foods">다른 음식</Link></nav>
+      <h1>{f.name} 앞에서 {back.length ? `AI ${back.length}개는 되물었어요` : rank > 9 ? 'AI는 바로 골랐어요' : 'AI는 조금 망설였어요'}</h1>
+      <p>최근 4주 동안 AI 6개에 &ldquo;{f.question}&rdquo;라고 {f.trials}번 물었어요. {top.count === f.trials ? <><b>{un(top.name)}</b> 한 번도 빠지지 않고 나왔어요.</> : <>가장 많이 나온 <b>{top.name}</b>도 {f.trials}번 중 {top.count}번이에요.</>}{f.named > 20 && ` 이름은 모두 ${f.named}개가 나왔어요.`}</p>
+      <Dots n={top.count} of={f.trials} />
+      <p>음식 {foods.length}가지 중 AI가 {rank}번째로 못 고르는 음식이에요.</p>
+      <div className="stack">
+        <a className="btn main" href={`/?shop=${slug}`}>나는 어떤 {f.name} 가게에 끌릴까?</a>
+        <a className="btn" href={`https://map.naver.com/p/search/${encodeURIComponent(f.name)}`} target="_blank" rel="noopener">근처 {f.name} 찾기</a>
+      </div>
+      <h3>이번 주 AI가 맨 먼저 말한 곳</h3>
+      <ul className="ais">{f.ais.map(a => (
+        <li key={a.name}><b>{a.name}</b>{a.first ? <strong>{a.first}</strong> : a.askedBack ? <>고르지 않고 되물었어요. &ldquo;{a.quote}&rdquo;</> : '가게 이름을 말하지 않았어요.'}</li>
+      ))}</ul>
+      <h3>AI 답에 많이 나온 가게</h3>
+      <ul className="rows">{f.shops.map(s => (
+        <li className="row" key={s.name}><b>{s.name}</b><div className="track"><i style={{ width: `${Math.round(50 * s.count / f.trials)}%` }} /><span>{s.count}번</span></div></li>
+      ))}</ul>
+      {f.local && <p>동네를 말하지 않고 물은 답이에요. 집 근처 가게는 위의 지도 검색이 더 빨라요.</p>}
+      <Foot week={f.week} live={live} source={f.source} />
+    </main>
+  );
+}

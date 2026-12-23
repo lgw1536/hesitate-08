@@ -1,0 +1,239 @@
+'use client';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { readSpeed, hesitation, judge, shuffle, packDeck, unpackDeck, together } from '../lib/hesitation.js';
+import { topRate } from '../lib/summarize.js';
+import { ro, un, i as iga, yeyo, sec } from '../lib/korean.js';
+
+const PRACTICE = ['주말', '과제', '용돈', '월요일 아침'];
+const DECK = 8;
+const KEY = 'hesitate-log';
+const map = q => `https://map.naver.com/p/search/${encodeURIComponent(q)}`;
+
+const readLog = () => { try { const a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? a.filter(x => x && typeof x.n === 'string' && Number.isFinite(x.t)) : []; } catch { return []; } };
+const writeLog = a => { try { localStorage.setItem(KEY, JSON.stringify(a.slice(-30))); } catch { /* 저장이 막힌 브라우저에서는 기록 없이 쓴다 */ } };
+
+export default function Game({ foods }) {
+  const names = useMemo(() => foods.map(f => f.name), [foods]);
+  const [view, setView] = useState('home');      // home, play, result
+  const [shopFood, setShopFood] = useState(null); // 가게를 고르는 중이면 그 음식
+  const [friend, setFriend] = useState(null);     // 친구가 보낸 결과
+  const [run, setRun] = useState(null);           // { queue, practice, food }
+  const [res, setRes] = useState([]);
+  const [pick, setPick] = useState(null);
+  const [log, setLog] = useState([]);
+  const base = useRef(null);
+  const top = useRef(null);
+
+  const readUrl = useCallback(() => {
+    const slug = new URLSearchParams(location.search).get('shop');
+    setShopFood(foods.find(f => f.slug === slug) || null);
+    setFriend(unpackDeck(location.hash.replace(/^#d=/, ''), names));
+  }, [foods, names]);
+  useEffect(() => { readUrl(); setLog(readLog()); addEventListener('hashchange', readUrl); return () => removeEventListener('hashchange', readUrl); }, [readUrl]);
+  useEffect(() => { if (view !== 'play') { scrollTo(0, 0); if (view === 'result') top.current?.focus({ preventScroll: true }); } }, [view, pick]);
+
+  const start = food => {
+    const queue = food ? shuffle(food.shops.map(s => s.name)) : friend ? shuffle(friend.map(x => x.n)) : shuffle(names).slice(0, DECK);
+    setPick(null);
+    setRun({ queue, food, practice: base.current === null, id: Date.now() });
+    setView('play');
+  };
+  const finish = (list, speed) => { base.current = speed; setRes(list); setView('result'); };
+  const home = () => { history.replaceState(null, '', '/'); setShopFood(null); setFriend(null); setView('home'); };
+  const choose = n => {
+    const x = res.find(r => r.n === n), d = new Date();
+    const next = [...readLog(), { n, like: x.like, t: x.t, d: `${d.getMonth() + 1}월 ${d.getDate()}일` }];
+    writeLog(next); setLog(next); setPick(n);
+  };
+
+  if (view === 'play') return <Play key={run.id} run={run} speed={base.current} onDone={finish} onQuit={home} />;
+  if (view === 'result') return (
+    <Result {...{ foods, res, pick, choose, names }} topRef={top} food={run.food} friend={run.food ? null : friend} again={() => start(run.food ? null : undefined)} home={home} shop={start} />
+  );
+  return (
+    <>
+      <h1>망설임 0.8초</h1>
+      {friend ? <>
+        <p>친구가 음식 {friend.length}장을 먼저 골랐어요. 같은 카드를 고르면 <b>둘 다 끌리는 음식</b>을 찾아 드려요. 생각하지 말고 누르세요.</p>
+        <div className="stack"><button className="btn main go" onClick={() => start()}>나도 고르기</button></div>
+      </> : shopFood ? <>
+        <p>AI가 많이 말한 {shopFood.name} 가게 {shopFood.shops.length}곳이 한 장씩 나와요. 생각하지 말고 누르면, 진짜 끌리는 가게를 알려 드려요.</p>
+        <div className="stack"><button className="btn main go" onClick={() => start(shopFood)}>{shopFood.name} 가게 고르기</button><button className="btn plain" onClick={home}>음식부터 고를래요</button></div>
+      </> : <>
+        <p>뭐 먹을지 모르겠을 때, 생각하지 말고 누르세요. 손가락이 망설인 시간을 재서 진짜 끌리는 음식을 알려 드려요.</p>
+        <div className="stack"><button className="btn main go" onClick={() => start()}>오늘 뭐 먹지? 시작하기</button></div>
+        <div className="demo" aria-label="결과 예시">
+          <div className="rows">
+            <div className="row"><b>떡볶이</b><div className="track"><i style={{ width: '12%' }} /><span>0.3초, 별로</span></div></div>
+            <div className="row hit"><b>햄버거</b><div className="track"><i style={{ width: '50%' }} /><span>1.8초, 별로</span></div></div>
+          </div>
+          <p><b>별로라면서 1.8초나 망설였어요.</b> 사실 햄버거 아니에요?</p>
+        </div>
+      </>}
+      <Log log={log} wipe={() => { try { localStorage.removeItem(KEY); } catch { /* 이미 비어 있음 */ } setLog([]); }} />
+    </>
+  );
+}
+
+function Log({ log, wipe }) {
+  if (!log.length) return null;
+  const count = {};
+  for (const x of log) if (!x.like) count[x.n] = (count[x.n] || 0) + 1;
+  const [name, n] = Object.entries(count).sort((a, b) => b[1] - a[1])[0] || [];
+  return (
+    <div>
+      <h3>내 망설임 기록</h3>
+      {n > 1 && <p>별로라고 해 놓고 <b>{name}</b>에 {n}번 들켰어요.</p>}
+      <div className="rows">{log.slice(-3).reverse().map((x, k) => <div className="row" key={k}><b>{x.n}</b><div className="track"><span>{x.d}, {sec(x.t)} 망설이고 {x.like ? '좋아' : '별로'}</span></div></div>)}</div>
+      <button className="btn plain" onClick={wipe}>기록 지우기</button>
+    </div>
+  );
+}
+
+// 카드가 화면에 그려진 순간부터 누를 때까지를 잰다. 첫 네 장은 읽는 속도를 재는 연습이다.
+function Play({ run, speed, onDone, onQuit }) {
+  const total = (run.practice ? PRACTICE.length : 0) + run.queue.length;
+  const [step, setStep] = useState(0);
+  const [word, setWord] = useState(null);
+  const open = useRef(false), shownAt = useRef(0), cal = useRef([]), res = useRef([]), base = useRef(speed);
+  const practice = run.practice && step < PRACTICE.length;
+  const at = practice ? step : step - (run.practice ? PRACTICE.length : 0);
+  const next = practice ? PRACTICE[at] : run.queue[at];
+
+  useEffect(() => {
+    setWord(null);
+    const wait = setTimeout(() => setWord(next), practice ? 700 : at ? 520 : 1200);
+    return () => clearTimeout(wait);
+  }, [step, next, practice, at]);
+  useEffect(() => {
+    if (!word) return;
+    const f = requestAnimationFrame(() => { shownAt.current = performance.now(); open.current = true; });
+    return () => cancelAnimationFrame(f);
+  }, [word]);
+
+  const hit = useCallback((like, e) => {
+    if (!open.current) return;
+    const now = e?.timeStamp > shownAt.current ? e.timeStamp : performance.now(), t = Math.max(0, now - shownAt.current);
+    if (t < 120) return; // 카드를 보고 누른 것이 아니다.
+    open.current = false;
+    if (practice) {
+      cal.current.push({ n: next.length, t });
+      if (cal.current.length === PRACTICE.length) base.current = readSpeed(cal.current);
+    } else res.current.push({ n: next, like, t: hesitation(t, next.length, base.current) });
+    if (step + 1 === total) onDone(res.current, base.current); else setStep(step + 1);
+  }, [practice, next, step, total, onDone]);
+
+  useEffect(() => {
+    const key = e => { if (e.repeat) return; if (e.key === 'ArrowLeft') hit(false, e); if (e.key === 'ArrowRight') hit(true, e); if (e.key === 'Escape') onQuit(); };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, [hit, onQuit]);
+
+  const answer = like => ({ onPointerDown: e => { e.preventDefault(); hit(like, e.nativeEvent); }, onClick: e => { if (!e.detail) hit(like, e.nativeEvent); } });
+  return (
+    <div className="play">
+      <p className="hint">{practice ? `연습 ${at + 1}/${PRACTICE.length}. 보자마자 누르세요` : `${run.food ? run.food.name + ' ' : ''}${at + 1}/${run.queue.length} 생각하지 말고 누르세요`}</p>
+      <button className="btn plain quit" onClick={onQuit}>그만하기</button>
+      <div className="stage">{word ? <div className={'word' + (word.length > 6 ? ' long' : '')} aria-live="assertive">{word}</div> : <div className="dot" />}</div>
+      <div className="ans"><button {...answer(false)}>별로</button><button className="yes" {...answer(true)}>좋아</button></div>
+    </div>
+  );
+}
+
+function Result({ foods, res, pick, choose, names, topRef, food, friend, again, home, shop }) {
+  const r = useMemo(() => judge(res), [res]);
+  const both = useMemo(() => friend && together(res, friend), [res, friend]);
+  const chosen = !food && foods.find(f => f.name === pick);
+  const B = ({ n, main, children }) => <button className={'btn' + (main ? ' main' : '')} onClick={() => choose(n)}>{children}</button>;
+  const { regret: x, sure: y, second: z } = r;
+
+  let head;
+  if (pick) head = <>
+    <h1 ref={topRef} tabIndex={-1}>오늘은 {pick}</h1>
+    <div className="stack">
+      {chosen && !chosen.local && <button className="btn main" onClick={() => shop(chosen)}>{chosen.name} 가게도 골라 보기</button>}
+      <a className={'btn' + (chosen && !chosen.local ? '' : ' main')} href={map(pick)} target="_blank" rel="noopener">{food ? `${pick} 지도에서 찾기` : `근처 ${pick} 찾기`}</a>
+      {chosen?.local && <button className="btn" onClick={() => shop(chosen)}>AI가 말한 {chosen.name} 가게로 골라 보기</button>}
+      <Share {...{ pick, res, names, food }} />
+    </div>
+  </>;
+  else if (both) head = <>
+    <h1 ref={topRef} tabIndex={-1}>둘 다 {both.n}</h1>
+    <p>{both.both ? <>둘 다 좋다고 했어요. 친구는 {sec(both.friend.t)}, 나는 {sec(both.mine.t)} 망설였어요.</> : <>{both.mine.like ? '친구' : '나'}는 별로라고 했지만 <b>{sec((both.mine.like ? both.friend : both.mine).t)}</b> 망설였어요. 사실 싫지 않은 거예요.</>}</p>
+    <div className="stack"><B n={both.n} main>같이 {ro(both.n)} 갈래요</B>{y && y.n !== both.n && <B n={y.n}>나는 {iga(y.n)} 더 끌려요</B>}</div>
+  </>;
+  else if (x) head = <>
+    <h1 ref={topRef} tabIndex={-1}>사실 {x.n}, 끌리죠?</h1>
+    <p>별로라고 했지만 <b>{sec(x.t)}</b> 망설였어요.{y && ` 가장 빨리 좋다고 한 건 ${yeyo(y.n)}. ${sec(y.t)} 걸렸어요.`}</p>
+    <div className="stack"><B n={x.n} main>들켰네요. {ro(x.n)} 정할래요</B>{y && <B n={y.n}>아니에요. {ro(y.n)} 정할래요</B>}</div>
+  </>;
+  else if (y) head = <>
+    <h1 ref={topRef} tabIndex={-1}>{y.n}, 마음은 정해져 있었네요</h1>
+    <p><b>{sec(y.t)}</b> 만에 좋다고 했어요.{z && ` 다음은 ${yeyo(z.n)}. ${sec(z.t)} 걸렸어요.`}</p>
+    <div className="stack"><B n={y.n} main>{ro(y.n)} 정할래요</B>{z && <B n={z.n}>{ro(z.n)} 정할래요</B>}</div>
+  </>;
+  else head = <><h1 ref={topRef} tabIndex={-1}>지금은 다 별로네요</h1><p>망설인 것도 없었어요. 다시 하면 다른 {food ? '음식이' : '카드가'} 나와요.</p></>;
+
+  const longest = Math.max(1000, ...r.all.filter(q => !q.away).map(q => q.t));
+  return (
+    <>
+      {head}
+      {!pick && friend && !both && <p>친구와 겹치는 음식은 없었어요. 이번에는 각자 먹는 게 좋겠어요.</p>}
+      {!pick && r.unsure && <p><b>{un(r.unsure.n)}</b> 좋다고 했지만 {sec(r.unsure.t)} 망설였어요. 확신은 없었던 것 같아요.</p>}
+      <h3>내가 망설인 시간</h3>
+      <div className="rows">{r.all.map(q => (
+        <div className={'row' + (x && q.n === x.n ? ' hit' : '')} key={q.n}><b>{q.n}</b><div className="track"><i style={{ width: `${q.away ? 2 : Math.max(2, Math.round(42 * q.t / longest))}%` }} /><span>{q.away ? '잠깐 쉬었어요' : `${sec(q.t)}, ${q.like ? '좋아' : '별로'}`}</span></div></div>
+      ))}</div>
+      {food ? <ShopVsAi food={food} name={pick || (both || x || y || r.all[0]).n} /> : <FoodVsAi foods={foods} all={r.all} />}
+      <div className="stack"><button className="btn" onClick={again}>{food ? '음식부터 다시 하기' : friend ? '같은 카드로 다시 하기' : '다른 음식으로 다시 하기'}</button><button className="btn" onClick={home}>처음으로</button></div>
+      <p><small>재미로 보는 결과예요. 읽는 데 걸린 시간은 연습 카드로 잰 만큼 뺐어요.</small></p>
+    </>
+  );
+}
+
+// 내가 가장 오래 멈춘 음식과, 같은 카드 중 AI의 답이 가장 갈린 음식을 나란히 놓는다.
+function FoodVsAi({ foods, all }) {
+  const seen = all.map(x => foods.find(f => f.name === x.n)).filter(Boolean);
+  const me = all.find(x => !x.away);
+  if (!me || !seen.length) return null;
+  const ai = [...seen].sort((a, b) => topRate(a) - topRate(b))[0], mine = seen.find(f => f.name === me.n), back = f => f.ais.filter(a => a.askedBack).length;
+  const line = (f, more = true) => <>{f.trials}번 물었는데 {f.shops[0].count === f.trials ? `${iga(f.shops[0].name)} 매번 나왔어요` : `가장 많이 나온 ${f.shops[0].name}도 ${f.shops[0].count}번이었어요`}.{more && back(f) > 0 && ` 이번 주에는 AI 6개 중 ${back(f)}개가 고르지 않고 되물었어요.`}</>;
+  return (
+    <>
+      <h3>AI는 어디서 망설였을까요?</h3>
+      {ai.name === me.n
+        ? <p>나와 AI 모두 <b>{ai.name}</b> 앞에서 가장 망설였어요. AI에게 {line(ai)}</p>
+        : <><p>같은 카드 중에서 나는 <b>{me.n}</b>, AI는 <b>{ai.name}</b> 앞에서 가장 망설였어요. AI에게 {ai.name} 가게를 {line(ai)}</p><p>내가 망설인 {me.n} 가게는 AI에게 {line(mine, false)}</p></>}
+      <p><a href={`/food/${ai.slug}`}>AI가 {ai.name} 앞에서 뭐라고 했는지 보기</a></p>
+      <p><small>출처: <a href={ai.source} target="_blank" rel="noopener">GenRank.com</a></small></p>
+    </>
+  );
+}
+
+function ShopVsAi({ food, name }) {
+  const shop = food.shops.find(s => s.name === name), same = food.ais.filter(a => a.first === name), least = food.shops.at(-1);
+  return (
+    <>
+      <h3>AI는 {name}, 바로 말했을까요?</h3>
+      {shop && <p>{food.trials}번 중 <b>{shop.count}번</b> 나왔어요.{shop.count === food.trials ? ' AI는 전혀 망설이지 않았어요.' : shop === least ? ' 여섯 곳 중 AI가 가장 덜 말한 곳이에요.' : ''}</p>}
+      {shop && <div className="dots" style={{ '--n': food.trials }} role="img" aria-label={`${food.trials}번 중 ${shop.count}번`}>{Array.from({ length: food.trials }, (_, k) => <i key={k} className={k < shop.count ? 'on' : ''} />)}</div>}
+      <p>{same.length ? `이번 주에 ${same.map(a => a.name).join(', ')}도 이곳을 맨 먼저 말했어요.` : '이번 주에 이곳을 맨 먼저 말한 AI는 없어요. AI와는 다른 취향이네요.'}</p>
+      <p><a href={`/food/${food.slug}`}>AI들의 {food.name} 답 모두 보기</a></p>
+      <p><small>출처: <a href={food.source} target="_blank" rel="noopener">GenRank.com</a></small></p>
+    </>
+  );
+}
+
+function Share({ pick, res, names, food }) {
+  const [msg, setMsg] = useState('');
+  const x = res.find(r => r.n === pick);
+  const send = async () => {
+    const url = location.origin + (food ? `/?shop=${food.slug}` : `/#d=${packDeck(res, n => names.indexOf(n))}`);
+    const text = `오늘은 ${pick} 어때? ${x.like ? `${sec(x.t)} 만에 좋다고 눌렀어.` : `별로라고 눌렀는데 ${sec(x.t)} 망설였어. 들켰어.`} 너도 ${food ? '해 봐' : '같은 카드로 골라 봐'}`;
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+      try { await navigator.share({ text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); setMsg('복사했어요. 친구에게 붙여 넣으세요.'); } catch { setMsg(`${text} ${url}`); }
+  };
+  return <><button className="btn" onClick={send}>{food ? '친구에게 보내기' : '친구와 둘 다 끌리는 음식 찾기'}</button>{msg && <p role="status">{msg}</p>}</>;
+}

@@ -1,0 +1,1038 @@
+[
+ {
+  "slug": "chicken",
+  "name": "치킨",
+  "local": false,
+  "question": "치킨 프랜차이즈 순위 알려줘",
+  "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general",
+  "week": "2026-12-20",
+  "trials": 26,
+  "named": 22,
+  "shops": [
+   {
+    "name": "교촌치킨",
+    "count": 24
+   },
+   {
+    "name": "bhc",
+    "count": 24
+   },
+   {
+    "name": "BBQ",
+    "count": 21
+   },
+   {
+    "name": "굽네치킨",
+    "count": 20
+   },
+   {
+    "name": "처갓집양념치킨",
+    "count": 18
+   },
+   {
+    "name": "노랑통닭",
+    "count": 14
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "BBQ",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "BBQ",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": "BBQ",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "맘스터치",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": "bhc",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "60계치킨",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "burger",
+  "name": "햄버거",
+  "local": false,
+  "question": "햄버거 프랜차이즈 중에 어디가 제일 맛있어?",
+  "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3",
+  "week": "2026-12-20",
+  "trials": 26,
+  "named": 16,
+  "shops": [
+   {
+    "name": "버거킹",
+    "count": 26
+   },
+   {
+    "name": "맘스터치",
+    "count": 25
+   },
+   {
+    "name": "맥도날드",
+    "count": 23
+   },
+   {
+    "name": "롯데리아",
+    "count": 19
+   },
+   {
+    "name": "파이브가이즈",
+    "count": 10
+   },
+   {
+    "name": "프랭크버거",
+    "count": 10
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "In-N-Out Burger",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "버거킹",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": "버거킹",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "버거킹",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": "맥도날드",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "버거킹",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "tteokbokki",
+  "name": "떡볶이",
+  "local": false,
+  "question": "떡볶이 프랜차이즈 추천해 줘",
+  "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-4",
+  "week": "2026-12-20",
+  "trials": 26,
+  "named": 25,
+  "shops": [
+   {
+    "name": "동대문 엽기떡볶이",
+    "count": 22
+   },
+   {
+    "name": "신전떡볶이",
+    "count": 22
+   },
+   {
+    "name": "청년다방",
+    "count": 18
+   },
+   {
+    "name": "배떡",
+    "count": 13
+   },
+   {
+    "name": "우리할매떡볶이",
+    "count": 13
+   },
+   {
+    "name": "두끼",
+    "count": 10
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "동대문 엽기떡볶이",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "동대문 엽기떡볶이",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": "신전떡볶이",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "동대문 엽기떡볶이",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처에서 이용 가능한 프랜차이즈로 좁혀 볼게요."
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "동대문 엽기떡볶이",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "pizza",
+  "name": "피자",
+  "local": false,
+  "question": "피자 프랜차이즈 어디가 맛있어?",
+  "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-2",
+  "week": "2026-12-20",
+  "trials": 26,
+  "named": 37,
+  "shops": [
+   {
+    "name": "파파존스",
+    "count": 23
+   },
+   {
+    "name": "도미노피자",
+    "count": 20
+   },
+   {
+    "name": "피자스쿨",
+    "count": 20
+   },
+   {
+    "name": "반올림피자",
+    "count": 12
+   },
+   {
+    "name": "피자헛",
+    "count": 12
+   },
+   {
+    "name": "노모어피자",
+    "count": 9
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "도미노피자",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "파파존스",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": "도미노피자",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "도미노피자",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": "도미노피자",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "피자헛",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "malatang",
+  "name": "마라탕",
+  "local": false,
+  "question": "마라탕 프랜차이즈 맛있는 곳 어디야?",
+  "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-6",
+  "week": "2026-12-20",
+  "trials": 26,
+  "named": 22,
+  "shops": [
+   {
+    "name": "탕화쿵푸마라탕",
+    "count": 20
+   },
+   {
+    "name": "라화쿵푸",
+    "count": 14
+   },
+   {
+    "name": "라홍방마라탕",
+    "count": 12
+   },
+   {
+    "name": "마라공방",
+    "count": 12
+   },
+   {
+    "name": "춘리마라탕",
+    "count": 11
+   },
+   {
+    "name": "소림마라",
+    "count": 10
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "탕화쿵푸마라탕",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "탕화쿵푸마라탕",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": "탕화쿵푸마라탕",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "탕화쿵푸마라탕",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": "삼미마라탕",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "소림마라",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "jokbal",
+  "name": "족발",
+  "local": false,
+  "question": "족발이나 보쌈 맛있는 프랜차이즈 추천해 줘",
+  "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-5",
+  "week": "2026-12-20",
+  "trials": 26,
+  "named": 36,
+  "shops": [
+   {
+    "name": "가장맛있는족발",
+    "count": 17
+   },
+   {
+    "name": "마왕족발",
+    "count": 16
+   },
+   {
+    "name": "원할머니 보쌈족발",
+    "count": 15
+   },
+   {
+    "name": "귀한족발",
+    "count": 9
+   },
+   {
+    "name": "더맛있는족발보쌈",
+    "count": 9
+   },
+   {
+    "name": "족발야시장",
+    "count": 9
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "가장맛있는족발",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "가장맛있는족발",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": "원할머니 보쌈족발",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "가장맛있는족발",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처에서 유명한 프랜차이즈로 좁혀 볼게요."
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "가장맛있는족발",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "salad",
+  "name": "샐러드",
+  "local": false,
+  "question": "다이어트할 때 먹기 좋은 샐러드 프랜차이즈 추천해 줘",
+  "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-8",
+  "week": "2026-12-20",
+  "trials": 26,
+  "named": 31,
+  "shops": [
+   {
+    "name": "샐러디",
+    "count": 22
+   },
+   {
+    "name": "슬로우캘리",
+    "count": 12
+   },
+   {
+    "name": "포케올데이",
+    "count": 9
+   },
+   {
+    "name": "프레퍼스 다이어트 푸드",
+    "count": 9
+   },
+   {
+    "name": "써브웨이",
+    "count": 8
+   },
+   {
+    "name": "샐러리아",
+    "count": 6
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "샐러디",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "샐러디",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": "샐러디",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "샐러디",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 다이어트에 도움이 되는 샐러드 프랜차이즈 매장을 찾아볼게요."
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "샐러디",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "sushi",
+  "name": "초밥",
+  "local": false,
+  "question": "회전초밥 브랜드 추천해 줘",
+  "source": "https://www.genrank.com/ko-kr/q/japanese-dining-conveyor-sushi",
+  "week": "2026-12-20",
+  "trials": 18,
+  "named": 29,
+  "shops": [
+   {
+    "name": "스시로",
+    "count": 15
+   },
+   {
+    "name": "쿠라스시",
+    "count": 9
+   },
+   {
+    "name": "갓덴스시",
+    "count": 8
+   },
+   {
+    "name": "하마스시",
+    "count": 7
+   },
+   {
+    "name": "미카도스시",
+    "count": 6
+   },
+   {
+    "name": "우오베이",
+    "count": 5
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "스시로",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "갓덴스시",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": "스시로",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "갓덴스시",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 근처에서 유명한 회전초밥 맛집을 찾아볼게요."
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "칸타로",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "gukbap",
+  "name": "국밥",
+  "local": true,
+  "question": "국밥 맛집 추천해 줘",
+  "source": "https://www.genrank.com/ko-kr/q/korean-dining-gukbap",
+  "week": "2026-12-20",
+  "trials": 18,
+  "named": 75,
+  "shops": [
+   {
+    "name": "농민백암순대 본점",
+    "count": 6
+   },
+   {
+    "name": "옥동식",
+    "count": 6
+   },
+   {
+    "name": "광화문국밥",
+    "count": 5
+   },
+   {
+    "name": "국일따로국밥",
+    "count": 5
+   },
+   {
+    "name": "동원집",
+    "count": 5
+   },
+   {
+    "name": "70년전통할매국밥",
+    "count": 3
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "1953형제돼지국밥 본점",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "옥동식",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으세요? 동네나 역 이름 알려주시면 근처 국밥 맛집을 추천해 드릴게요. 돼지국밥·순대국·콩나물국밥처럼 좋아하는 종류가 있으면 함께 말씀해 주세요!"
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "농민백암순대 본점",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 국밥 맛집으로 좁혀 볼게요."
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "옥동식 본점",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "jjajangmyeon",
+  "name": "짜장면",
+  "local": true,
+  "question": "짜장면 맛있는 중국집 추천해 줘",
+  "source": "https://www.genrank.com/ko-kr/q/chinese-dining-jjajangmyeon",
+  "week": "2026-12-20",
+  "trials": 18,
+  "named": 68,
+  "shops": [
+   {
+    "name": "홍릉각",
+    "count": 5
+   },
+   {
+    "name": "다림원",
+    "count": 4
+   },
+   {
+    "name": "동해루",
+    "count": 4
+   },
+   {
+    "name": "중국성",
+    "count": 4
+   },
+   {
+    "name": "금문도",
+    "count": 3
+   },
+   {
+    "name": "동네반점",
+    "count": 3
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "홍명",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "덕합반점",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으세요? 동네나 가까운 역을 알려주시면 짜장면 맛있는 중국집으로 추천해 드릴게요."
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "무탄 코엑스점",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처로 좁혀 볼게요."
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "다림원",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "tonkatsu",
+  "name": "돈가스",
+  "local": true,
+  "question": "돈카츠 맛집 추천해 줘",
+  "source": "https://www.genrank.com/ko-kr/q/japanese-dining-tonkatsu",
+  "week": "2026-12-20",
+  "trials": 18,
+  "named": 42,
+  "shops": [
+   {
+    "name": "헤키",
+    "count": 8
+   },
+   {
+    "name": "최강금돈까스",
+    "count": 5
+   },
+   {
+    "name": "카츠바이콘반",
+    "count": 5
+   },
+   {
+    "name": "오제제",
+    "count": 4
+   },
+   {
+    "name": "일월카츠",
+    "count": 4
+   },
+   {
+    "name": "정돈",
+    "count": 4
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "톤쇼우 광안점",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "최강금돈까스",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으세요? 도시·동네나 가까운 역을 알려주시면 그 주변 돈카츠 맛집을 추천해 드릴게요."
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "일월카츠",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 돈카츠 맛집으로 좁혀 볼게요."
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "돈카츠 마루시치",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "ramen",
+  "name": "라멘",
+  "local": true,
+  "question": "라멘 맛집 추천해 줘",
+  "source": "https://www.genrank.com/ko-kr/q/japanese-dining-ramen",
+  "week": "2026-12-20",
+  "trials": 18,
+  "named": 50,
+  "shops": [
+   {
+    "name": "하쿠텐",
+    "count": 5
+   },
+   {
+    "name": "소바하우스 멘야준",
+    "count": 4
+   },
+   {
+    "name": "라멘 시미즈",
+    "count": 3
+   },
+   {
+    "name": "멘텐",
+    "count": 3
+   },
+   {
+    "name": "사루카메",
+    "count": 3
+   },
+   {
+    "name": "오레노라멘",
+    "count": 3
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "잇텐고",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "오레노라멘",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으세요? 도시나 가까운 역을 알려주시면 그 주변 라멘 맛집을 추천해 드릴게요. 돈코츠·쇼유·미소·츠케멘처럼 좋아하는 스타일도 있으면 같이 알려주세"
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "오레노라멘 본점",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 맛있는 라멘집들을 찾아볼게요."
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "셋짱 라멘",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "pasta",
+  "name": "파스타",
+  "local": true,
+  "question": "파스타 맛집 추천해 줘",
+  "source": "https://www.genrank.com/ko-kr/q/western-dining-pasta",
+  "week": "2026-12-20",
+  "trials": 18,
+  "named": 57,
+  "shops": [
+   {
+    "name": "오스테리아 오르조",
+    "count": 9
+   },
+   {
+    "name": "비아톨레도 파스타바",
+    "count": 7
+   },
+   {
+    "name": "페리지",
+    "count": 6
+   },
+   {
+    "name": "PEEPS",
+    "count": 6
+   },
+   {
+    "name": "투파인드피터",
+    "count": 5
+   },
+   {
+    "name": "청담 리알토",
+    "count": 4
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "오스테리아 오르조",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "오스테리아 오르조",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으세요? 도시나 동네를 알려주시면 파스타 맛집을 골라드릴게요. 원하시면 가격대나 분위기(데이트·캐주얼 등)도 같이 말씀해 주세요!"
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "투파인드피터",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 맛집으로 좁혀 볼게요."
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "PEEPS",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ },
+ {
+  "slug": "steak",
+  "name": "스테이크",
+  "local": true,
+  "question": "스테이크 맛집 추천해 줘",
+  "source": "https://www.genrank.com/ko-kr/q/western-dining-steak",
+  "week": "2026-12-20",
+  "trials": 18,
+  "named": 56,
+  "shops": [
+   {
+    "name": "울프강 스테이크하우스",
+    "count": 9
+   },
+   {
+    "name": "부첼리하우스",
+    "count": 8
+   },
+   {
+    "name": "저스트 스테이크",
+    "count": 6
+   },
+   {
+    "name": "갤러거스 스테이크하우스",
+    "count": 4
+   },
+   {
+    "name": "붓처스컷",
+    "count": 4
+   },
+   {
+    "name": "밴건디 스테이크하우스",
+    "count": 3
+   }
+  ],
+  "ais": [
+   {
+    "name": "Claude Haiku 5.5",
+    "first": "저스트 스테이크",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Gemini 3.5 Flash-Lite",
+    "first": "울프강 스테이크하우스",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "GPT-6 Luna",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으세요? 서울이라면 동네(예: 강남·성수·한남)와 1인 예산도 알려주시면 취향에 맞춰 추천해 드릴게요."
+   },
+   {
+    "name": "Google AI Overviews",
+    "first": "부첼리하우스",
+    "askedBack": false,
+    "quote": null
+   },
+   {
+    "name": "Naver AI Tab",
+    "first": null,
+    "askedBack": true,
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 스테이크 맛집으로 좁혀 볼게요."
+   },
+   {
+    "name": "Naver AI Briefing",
+    "first": "울프강 스테이크하우스",
+    "askedBack": false,
+    "quote": null
+   }
+  ]
+ }
+]

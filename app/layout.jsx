@@ -1,0 +1,23 @@
+import { Black_Han_Sans, IBM_Plex_Sans_KR } from 'next/font/google';
+import { SITE } from '../lib/site.js';
+import './globals.css';
+
+const big = Black_Han_Sans({ weight: '400', preload: false, variable: '--f-big' });
+const text = IBM_Plex_Sans_KR({ weight: ['400', '600'], preload: false, variable: '--f-text' });
+
+const title = '망설임 0.8초: 뭐 먹을지 모를 때 진짜 끌리는 음식 찾기';
+const description = '음식을 보고 생각 없이 누르세요. 손가락이 망설인 시간을 재서 진짜 끌리는 메뉴와 가게를 알려 드려요. AI는 같은 음식 앞에서 얼마나 망설였는지도 보여 드려요.';
+
+export const metadata = {
+  metadataBase: new URL(SITE),
+  title: { default: title, template: '%s | 망설임 0.8초' },
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', locale: 'ko_KR', siteName: '망설임 0.8초', title, description, images: ['/og/home.png'] },
+  twitter: { card: 'summary_large_image' },
+};
+export const viewport = { themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ff8038' }, { media: '(prefers-color-scheme: dark)', color: '#1d0f08' }] };
+
+export default function Layout({ children }) {
+  return <html lang="ko" className={`${big.variable} ${text.variable}`}><body>{children}</body></html>;
+}
