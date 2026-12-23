@@ -1,71 +1,224 @@
-:root{color-scheme:light dark;--bg:light-dark(#ff8038,#1d0f08);--ink:light-dark(#1d0f08,#ffe9dc);--pop:light-dark(#fff,#ff8038);--popink:#1d0f08;--soft:light-dark(#ffa36d,#3a2114);--big:var(--f-big),"IBM Plex Sans KR",sans-serif;--text:var(--f-text),system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-.wrap{max-width:640px;margin:auto;padding:28px 20px 40px}
-h1,h2{font-family:var(--big);font-weight:400;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(42px,12.5vw,76px)}h2{font-size:clamp(28px,8vw,42px)}h3{font-size:18px;margin:34px 0 8px}
-.wrap>section{margin-top:56px}
-p{margin:10px 0}small{font-size:13.5px;line-height:1.55}
-a{color:inherit;text-underline-offset:3px}
-.btn{font:600 17px/1.35 var(--text);min-height:52px;padding:12px 18px;border:2px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;text-align:left;text-decoration:none;display:block;width:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.btn.main{background:var(--pop);color:var(--popink);border-color:var(--pop)}
-.btn.go{min-height:72px;font-size:21px;text-align:center}
-.btn.plain{border:0;padding-left:0;font-size:15px;text-decoration:underline;width:auto}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.stack{display:grid;gap:10px;margin:22px 0 6px}
-.nav{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:28px}.nav a{padding:10px 0}
-.rows{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px 12px;align-items:center;margin:16px 0;padding:0;list-style:none}
-.row{display:contents}
-.row b,.row b a{font-family:var(--big);font-weight:400;font-size:21px;line-height:1.2}
-.row b{max-width:44vw}
-.track{display:flex;align-items:center;gap:8px;font-size:14.5px}
-.track i{height:4px;background:var(--ink);flex:none;min-width:4px;border-radius:2px}
-.track span{flex:none;max-width:70%}
-.hit .track i{background:var(--pop);height:12px;border-radius:6px}
-.demo{margin:28px 0}
-.dots{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;margin:10px 0;max-width:520px}
-.dots i{aspect-ratio:1/2;border:1.5px solid var(--ink);border-radius:2px}.dots i.on{background:var(--ink)}
-.ais{margin:14px 0;padding:0;list-style:none}.ais li{padding:12px 0;border-top:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent)}.ais b{display:block;font-size:14px;font-weight:600}
-.ais strong{font-family:var(--big);font-weight:400;font-size:21px}
-.foot{margin-top:56px;padding-top:16px;border-top:2px solid var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}.chips a{display:block;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;text-decoration:none;font-weight:600}
-.play{position:fixed;inset:0;height:100dvh;background:var(--bg);display:flex;flex-direction:column;z-index:2}
-.stage{flex:1;display:grid;place-items:center;text-align:center;padding:64px 20px 20px}
-.word{font-family:var(--big);font-size:clamp(44px,15vw,116px);line-height:1.1}.word.long{font-size:clamp(34px,10.5vw,84px)}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--ink)}
-.hint{position:absolute;left:16px;right:96px;top:14px;margin:0}
-.quit{position:absolute;right:16px;top:6px;min-height:44px;padding:8px 0}
-.ans{display:grid;grid-template-columns:1fr 1fr}
-.ans button{min-height:min(36dvh,280px);border:0;border-radius:0;text-align:center;font-family:var(--big);font-weight:400;font-size:clamp(28px,8vw,44px);background:var(--soft);color:var(--ink);user-select:none;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
-.ans .yes{background:var(--pop);color:var(--popink)}
-@media(min-width:800px){.ans{max-width:760px;width:100%;margin:0 auto 32px;gap:12px}.ans button{min-height:170px;border-radius:14px}.wrap{padding-top:44px}}
-.lead{font-family:var(--big);font-size:clamp(21px,6vw,28px);line-height:1.3;margin:16px 0 6px;text-wrap:balance}
-.src{font-size:13.5px;line-height:1.5;display:inline-block;padding:4px 0;margin-right:10px}
-.notice{border:2px solid var(--ink);border-radius:10px;padding:12px 14px;margin:0 0 20px;font-size:15px}
-.under{grid-column:1/-1;margin-top:-12px}
-.demo{margin:48px 0 0}
-.spread{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:22px}
-.spread li>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px}.spread li>div a{font-family:var(--big);font-size:23px}
-.cells{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px}.cells i{width:15px;height:15px;border:1.5px solid var(--ink);border-radius:4px}.cells i.on{background:var(--pop);border-color:var(--pop)}
-/* 결과 막대는 망설인 시간만큼 실제 속도로 자란다. */
-.live i{animation:grow var(--t) linear both}.live span{animation:show .15s var(--t) both}
-@keyframes grow{from{width:4px}}@keyframes show{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){.live i,.live span{animation:none}}
-body[data-view=result] .about{display:none}
-.chips button{font:600 17px/1.35 var(--text);min-height:48px;padding:10px 16px;border:2px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation}
-.note{font-family:var(--big);font-size:clamp(24px,7vw,34px);line-height:1.35;margin:0}
-.ans kbd{font:600 .6em var(--text);opacity:.7;margin:0 .5em}
-@media not all and (hover:hover) and (pointer:fine){.ans kbd{display:none}}
-h1:focus{outline:none}
-/* 망설인 순간: 화면 폭 전체를 실제 망설인 시간 동안 채운다. */
-.held{position:relative;height:84px;margin:20px calc(50% - 50vw);background:var(--soft);display:flex;align-items:center}
-.held i{position:absolute;inset:0;background:var(--pop);transform-origin:0 50%;animation:fill var(--t) linear both}
-.held b{position:relative;margin:auto;width:100%;max-width:640px;padding:0 20px;font-family:var(--big);font-weight:400;font-size:52px;line-height:1;color:var(--popink);font-variant-numeric:tabular-nums}
-@keyframes fill{from{transform:scaleX(0)}}
-@media(prefers-reduced-motion:reduce){.held i{animation:none}}
-.wall{gap:3px}.wall i{width:11px;height:11px;border-width:1px;border-radius:3px}
-.spread p{margin:4px 0}
-.diary{margin-top:40px}.ask h3{font-family:var(--big);font-weight:400;font-size:24px;line-height:1.25;margin-top:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .btn{text-align:center}
-.stop{margin-top:36px}
+/*
+  휴대폰을 기준으로 쓴다. 폭 360px에서 먼저 맞추고, 컴퓨터 배치는 맨 아래 @media (min-width: 800px)에서만 더한다.
+  글자 크기는 clamp(가장 작게, 화면 폭의 몇 %, 가장 크게)로 정해서 360px과 430px 휴대폰에서 줄바꿈이 비슷하다.
+*/
+
+/* ---------- 색과 글꼴: 바탕 하나, 글자 하나, 눌러야 할 것과 들킨 음식에만 쓰는 흰색 하나 ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ff8038, #1d0f08);
+  --ink: light-dark(#1d0f08, #ffe9dc); /* 바탕과 밝기 차이 7.5:1, 어두운 화면 16:1 */
+  --pop: light-dark(#fff, #ff8038);
+  --popink: #1d0f08;
+  --soft: light-dark(#ffa36d, #3a2114);
+  --big: var(--f-big), 'IBM Plex Sans KR', sans-serif;
+  --text: var(--f-text), system-ui, sans-serif;
+}
+
+/* ---------- 바탕 ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--text);
+  overflow-x: clip;
+  word-break: keep-all; /* 한국어를 낱말 가운데에서 끊지 않는다 */
+  overflow-wrap: anywhere; /* 긴 가게 이름이 360px 화면 밖으로 나가지 않게 한다 */
+}
+.wrap { max-width: 640px; margin: auto; padding: 28px 20px 40px; }
+.wrap > section { margin-top: 56px; }
+
+/* ---------- 글 ---------- */
+h1, h2 {
+  font-family: var(--big);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(42px, 12.5vw, 76px); } /* 360px 휴대폰에서 45px */
+h1:focus { outline: none; }
+h2 { font-size: clamp(28px, 8vw, 42px); }
+h3 { font-size: 18px; margin: 34px 0 8px; }
+p { margin: 10px 0; }
+small { font-size: 13.5px; line-height: 1.55; }
+a { color: inherit; text-underline-offset: 3px; }
+.lead {
+  font-family: var(--big);
+  font-size: clamp(21px, 6vw, 28px);
+  line-height: 1.3;
+  margin: 16px 0 6px;
+  text-wrap: balance;
+}
+.src { font-size: 13.5px; line-height: 1.5; display: inline-block; padding: 4px 0; margin-right: 10px; }
+
+/* ---------- 버튼: 엄지로 누르기 좋게 높이 52px, 시작 버튼은 72px ---------- */
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 17px/1.35 var(--text);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation; /* 두 번 눌러도 화면이 확대되지 않는다 */
+  -webkit-tap-highlight-color: transparent;
+}
+.btn.main { background: var(--pop); color: var(--popink); border-color: var(--pop); }
+.btn.go { min-height: 72px; font-size: 21px; text-align: center; }
+.btn.plain { border: 0; padding-left: 0; font-size: 15px; text-decoration: underline; width: auto; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.stack { display: grid; gap: 10px; margin: 22px 0 6px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two .btn { text-align: center; }
+
+/* ---------- 고르는 화면: 한 손으로 쓴다. 아래쪽 36%가 별로와 좋아 두 칸이고, 주소창이 접혀도 100dvh로 꽉 찬다 ---------- */
+.play {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.hint { position: absolute; left: 16px; right: 96px; top: 14px; margin: 0; }
+.quit { position: absolute; right: 16px; top: 6px; min-height: 44px; padding: 8px 0; }
+.stage { flex: 1; display: grid; place-items: center; text-align: center; padding: 64px 20px 20px; }
+.word { font-family: var(--big); font-size: clamp(44px, 15vw, 116px); line-height: 1.1; }
+.word.long { font-size: clamp(34px, 10.5vw, 84px); } /* 일곱 글자가 넘는 가게 이름 */
+.note { font-family: var(--big); font-size: clamp(24px, 7vw, 34px); line-height: 1.35; margin: 0; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+.ans { display: grid; grid-template-columns: 1fr 1fr; }
+.ans button {
+  min-height: min(36dvh, 280px);
+  padding-bottom: env(safe-area-inset-bottom); /* 아래 막대가 있는 휴대폰 */
+  border: 0;
+  border-radius: 0;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: var(--big);
+  font-weight: 400;
+  font-size: clamp(28px, 8vw, 44px);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.ans .yes { background: var(--pop); color: var(--popink); }
+.ans kbd { font: 600 .6em var(--text); opacity: .7; margin: 0 .5em; }
+@media not all and (hover: hover) and (pointer: fine) {
+  .ans kbd { display: none; } /* 화살표 안내는 키보드가 있는 기기에만 */
+}
+
+/* ---------- 결과: 망설인 시간만큼 실제 속도로 차오르는 띠(화면 폭 전체)와 막대 ---------- */
+.held {
+  position: relative;
+  height: 84px;
+  margin: 20px calc(50% - 50vw);
+  background: var(--soft);
+  display: flex;
+  align-items: center;
+}
+.held i { position: absolute; inset: 0; background: var(--pop); transform-origin: 0 50%; animation: fill var(--t) linear both; }
+.held b {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: auto;
+  padding: 0 20px;
+  color: var(--popink);
+  font-family: var(--big);
+  font-weight: 400;
+  font-size: 52px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.stop { margin-top: 36px; }
+.rows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 14px 12px;
+  align-items: center;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+.row { display: contents; }
+.row b, .row b a { font-family: var(--big); font-weight: 400; font-size: 21px; line-height: 1.2; }
+.row b { max-width: 44vw; }
+.track { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
+.track i { flex: none; height: 4px; min-width: 4px; border-radius: 2px; background: var(--ink); }
+.track span { flex: none; max-width: 70%; }
+.hit .track i { height: 12px; border-radius: 6px; background: var(--pop); }
+.under { grid-column: 1 / -1; margin-top: -12px; }
+.live i { animation: grow var(--t) linear both; }
+.live span { animation: show .15s var(--t) both; }
+@keyframes fill { from { transform: scaleX(0); } }
+@keyframes grow { from { width: 4px; } }
+@keyframes show { from { opacity: 0; } }
+body[data-view='result'] .about { display: none; }
+
+/* ---------- 목록과 자료 ---------- */
+.demo { margin: 48px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; padding: 0; list-style: none; }
+.chips a, .chips button { border: 2px solid var(--ink); border-radius: 10px; }
+.chips a { display: block; padding: 10px 14px; text-decoration: none; font-weight: 600; }
+.chips button {
+  min-height: 48px;
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 17px/1.35 var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.dots { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; margin: 10px 0; max-width: 520px; }
+.dots i { aspect-ratio: 1 / 2; border: 1.5px solid var(--ink); border-radius: 2px; }
+.dots i.on { background: var(--ink); }
+.cells { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 4px; }
+.cells i { width: 15px; height: 15px; border: 1.5px solid var(--ink); border-radius: 4px; }
+.cells i.on { background: var(--pop); border-color: var(--pop); }
+.wall { gap: 3px; }
+.wall i { width: 11px; height: 11px; border-width: 1px; border-radius: 3px; }
+.ais { margin: 14px 0; padding: 0; list-style: none; }
+.ais li { padding: 12px 0; border-top: 1.5px solid color-mix(in srgb, var(--ink) 35%, transparent); }
+.ais b { display: block; font-size: 14px; font-weight: 600; }
+.ais strong { font-family: var(--big); font-weight: 400; font-size: 21px; }
+.spread { display: grid; gap: 22px; margin: 18px 0 0; padding: 0; list-style: none; }
+.spread li > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14.5px; }
+.spread li > div a { font-family: var(--big); font-size: 23px; }
+.spread p { margin: 4px 0; }
+
+.steps { margin: 18px 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 34px 1fr; align-items: center; padding: 10px 0; counter-increment: step; }
+.steps li::before { content: counter(step); font-family: var(--big); font-size: 30px; line-height: 1; }
+
+/* ---------- 알림, 기록, 위아래 ---------- */
+.notice { margin: 0 0 20px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 10px; font-size: 15px; }
+.diary { margin-top: 40px; }
+.ask h3 { margin-top: 0; font-family: var(--big); font-weight: 400; font-size: 24px; line-height: 1.25; }
+.nav { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 28px; font-size: 15px; }
+.nav a { padding: 10px 0; }
+.foot { margin-top: 56px; padding-top: 16px; border-top: 2px solid var(--ink); }
+
+/* ---------- 움직임을 줄이도록 설정한 기기: 다 찬 모습으로 바로 보여 준다 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .live i, .live span, .held i { animation: none; }
+}
+
+/* ---------- 컴퓨터: 두 버튼을 가운데로 모아 마우스가 움직이는 거리를 줄인다 ---------- */
+@media (min-width: 800px) {
+  .wrap { padding-top: 44px; }
+  .ans { width: 100%; max-width: 760px; margin: 0 auto 32px; gap: 12px; }
+  .ans button { min-height: 170px; border-radius: 14px; }
+}

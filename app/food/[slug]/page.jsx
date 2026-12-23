@@ -24,12 +24,12 @@ export async function generateMetadata({ params }) {
 const Dots = ({ n, of }) => <div className="dots" style={{ '--n': of }} role="img" aria-label={`${of}번 중 ${n}번`}>{Array.from({ length: of }, (_, k) => <i key={k} className={k < n ? 'on' : ''} />)}</div>;
 
 export default async function Food({ params }) {
-  const { slug } = await params, { foods, live, why } = await getFoods(), f = foods.find(x => x.slug === slug);
+  const { slug } = await params, { foods, live, notice } = await getFoods(), f = foods.find(x => x.slug === slug);
   if (!f) notFound();
   const top = f.shops[0], back = f.ais.filter(a => a.askedBack), rank = byHesitation(foods).findIndex(x => x.slug === slug) + 1;
   return (
     <main className="wrap">
-      <Notice live={live} why={why} week={f.week} />
+      <Notice text={notice} />
       <nav className="nav"><Link href="/">망설임 0.8초</Link><Link href="/foods">다른 음식</Link></nav>
       <h1>{f.name} 앞에서 {back.length ? `AI ${back.length}개는 되물었어요` : rank > 9 ? 'AI는 바로 골랐어요' : 'AI는 조금 망설였어요'}</h1>
       <p>최근 4주 동안 AI {f.ais.length}개에 &ldquo;{f.question}&rdquo;라고 {f.trials}번 물었어요. {top.count === f.trials ? <><b>{un(top.name)}</b> 한 번도 빠지지 않고 나왔어요.</> : <>가장 많이 나온 <b>{top.name}</b>도 {f.trials}번 중 {top.count}번이에요.</>}{f.named > 20 && ` 이름은 모두 ${f.named}개가 나왔어요.`}</p>

@@ -16,7 +16,7 @@ export const metadata = {
   openGraph: { type: 'website', locale: 'ko_KR', siteName: '망설임 0.8초', title, description, images: ['/og/home.png'] },
   twitter: { card: 'summary_large_image' },
 };
-export const viewport = { themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ff8038' }, { media: '(prefers-color-scheme: dark)', color: '#1d0f08' }] };
+export const viewport = { viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ff8038' }, { media: '(prefers-color-scheme: dark)', color: '#1d0f08' }] };
 
 export default function Layout({ children }) {
   return <html lang="ko" className={`${big.variable} ${text.variable}`}><body>{children}</body></html>;

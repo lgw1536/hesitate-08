@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readSpeed, hesitation, judge, askAgain, packDeck, unpackDeck, together, travel } from '../lib/hesitation.js';
+import { readSpeed, fastest, hesitation, judge, askAgain, packDeck, unpackDeck, packAnswer, unpackAnswer, together, travel, SLOWEST } from '../lib/hesitation.js';
 
 const card = (n, like, t) => ({ n, like, t });
 
-test('연습 속도에서 글자 읽는 시간을 뺀다', () => {
+test('손 푸는 카드로 잰 속도에서 글자 읽는 시간을 뺀다', () => {
   assert.equal(readSpeed([{ n: 2, t: 550 }, { n: 2, t: 650 }, { n: 2, t: 600 }]), 550);
   assert.equal(hesitation(1500, 3, 550), 875);
   assert.equal(hesitation(300, 3, 550), 0);
@@ -39,6 +39,21 @@ test('친구 링크는 답과 시간을 되살리고, 망가진 값은 버린다
   const back = unpackDeck(packDeck(deck, n => names.indexOf(n)), names);
   assert.deepEqual(back.map(x => [x.n, x.like, x.tell, x.t]), [['피자', true, false, 400], ['치킨', false, true, 1800], ['떡볶이', true, false, 0], ['햄버거', false, false, 9900]]);
   for (const bad of ['', null, 'zzzz', '0100', '0100010001000100', 'z100110021003100']) assert.equal(unpackDeck(bad, names), null);
+});
+
+test('아무거나 대신 보낸 답은 고른 음식까지 되살리고, 망가진 값은 버린다', () => {
+  const names = ['치킨', '햄버거', '떡볶이', '피자'], index = n => names.indexOf(n);
+  const deck = [card('피자', true, 400), { ...card('치킨', false, 2800), again: { like: true, t: 100 } }, card('떡볶이', true, 0), card('햄버거', false, 300)];
+  const a = unpackAnswer(packAnswer(deck, index, '치킨'), names);
+  assert.deepEqual([a.pick.n, a.pick.like, a.pick.tell, a.pick.t, a.deck.length], ['치킨', false, true, 2800, 4]);
+  for (const bad of ['', null, 'x', packDeck(deck, index), packDeck(deck, index) + 'z', packDeck(deck, index) + '4']) assert.equal(unpackAnswer(bad, names), null);
+});
+
+test('다시 와서 손을 풀지 않은 사람은 이번에 가장 빨리 누른 카드가 기준이 된다', () => {
+  const raw = [{ n: '치킨', t: 900 }, { n: '국밥', t: 700 }, { n: '라멘', t: 2400 }], base = fastest(raw, SLOWEST);
+  assert.equal(base, 650);
+  assert.deepEqual(raw.map(x => hesitation(x.t, x.n.length, base)), [200, 0, 1700]);
+  assert.equal(fastest([{ n: '치킨', t: 4000 }], SLOWEST), SLOWEST);
 });
 
 test('둘 다 끌리는 음식만 함께 고른다', () => {
