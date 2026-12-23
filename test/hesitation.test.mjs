@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readSpeed, hesitation, judge, packDeck, unpackDeck, together } from '../lib/hesitation.js';
+import { readSpeed, hesitation, judge, askAgain, packDeck, unpackDeck, together } from '../lib/hesitation.js';
 
 const card = (n, like, t) => ({ n, like, t });
 
@@ -10,9 +10,19 @@ test('연습 속도에서 글자 읽는 시간을 뺀다', () => {
   assert.equal(hesitation(300, 3, 550), 0);
 });
 
-test('별로라고 했지만 평소보다 오래 걸린 음식을 찾는다', () => {
-  const r = judge([card('치킨', true, 200), card('피자', false, 300), card('국밥', false, 1800), card('라멘', false, 250)]);
-  assert.equal(r.regret.n, '국밥');
+const slow = again => [card('치킨', true, 200), card('피자', false, 300), { ...card('국밥', false, 1800), again }, card('라멘', false, 250)];
+
+test('별로라면서 오래 걸린 카드를 다시 묻고, 티 나지 않게 좋아한 카드를 섞는다', () => {
+  assert.deepEqual(askAgain(slow()), ['국밥', '치킨']);
+  assert.deepEqual(askAgain([card('치킨', false, 200), card('피자', false, 300)]), []);
+});
+
+test('다시 물어도 망설이거나 답을 바꿔야 끌리는 것으로 본다', () => {
+  assert.equal(judge(slow({ like: false, t: 900 })).regret.n, '국밥');
+  assert.equal(judge(slow({ like: true, t: 100 })).regret.n, '국밥');
+  const r = judge(slow({ like: false, t: 100 }));
+  assert.equal(r.regret, null);
+  assert.equal(r.cleared.n, '국밥');
   assert.equal(r.sure.n, '치킨');
 });
 
@@ -23,18 +33,18 @@ test('모두 비슷하게 누르면 망설임이 없고, 8초를 넘으면 자�
   assert.equal(r.all[0].away, true);
 });
 
-test('친구 링크는 그대로 되돌아오고, 망가진 값은 버린다', () => {
+test('친구 링크는 답과 시간을 되살리고, 망가진 값은 버린다', () => {
   const names = ['치킨', '햄버거', '떡볶이', '피자'];
-  const deck = [card('피자', true, 400), card('치킨', false, 1800), card('떡볶이', true, 0), card('햄버거', false, 20000)];
+  const deck = [card('피자', true, 400), { ...card('치킨', false, 1800), again: { like: true, t: 100 } }, card('떡볶이', true, 0), card('햄버거', false, 20000)];
   const back = unpackDeck(packDeck(deck, n => names.indexOf(n)), names);
-  assert.deepEqual(back.slice(0, 3), deck.slice(0, 3));
-  assert.equal(back[3].t, 9900);
+  assert.deepEqual(back.map(x => [x.n, x.like, x.tell, x.t]), [['피자', true, false, 400], ['치킨', false, true, 1800], ['떡볶이', true, false, 0], ['햄버거', false, false, 9900]]);
   for (const bad of ['', null, 'zzzz', '0100', '0100010001000100', 'z100110021003100']) assert.equal(unpackDeck(bad, names), null);
 });
 
-test('둘 다 좋아한 음식을 먼저 고른다', () => {
-  const a = [card('치킨', true, 900), card('피자', true, 100), card('국밥', false, 200)];
-  const b = [card('치킨', true, 500), card('피자', false, 100), card('국밥', false, 200)];
-  assert.equal(together(a, b).n, '치킨');
-  assert.equal(together([card('치킨', false, 100)], [card('치킨', false, 100)]), null);
+test('둘 다 끌리는 음식만 함께 고른다', () => {
+  const f = (n, like, t, tell = false) => ({ n, like, t, tell });
+  const mine = [card('치킨', true, 900), card('피자', true, 100), card('국밥', false, 200)];
+  assert.equal(together(mine, [f('치킨', true, 500), f('피자', false, 100), f('국밥', false, 200)]).n, '치킨');
+  assert.equal(together(mine, [f('치킨', false, 500), f('피자', false, 1500, true), f('국밥', true, 200)]).n, '피자');
+  assert.equal(together(mine, [f('치킨', false, 500), f('피자', false, 100), f('국밥', true, 200)]), null);
 });

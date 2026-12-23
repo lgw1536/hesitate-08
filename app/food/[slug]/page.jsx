@@ -29,7 +29,7 @@ export default async function Food({ params }) {
     <main className="wrap">
       <nav className="nav"><Link href="/">망설임 0.8초</Link><Link href="/foods">다른 음식</Link></nav>
       <h1>{f.name} 앞에서 {back.length ? `AI ${back.length}개는 되물었어요` : rank > 9 ? 'AI는 바로 골랐어요' : 'AI는 조금 망설였어요'}</h1>
-      <p>최근 4주 동안 AI 6개에 &ldquo;{f.question}&rdquo;라고 {f.trials}번 물었어요. {top.count === f.trials ? <><b>{un(top.name)}</b> 한 번도 빠지지 않고 나왔어요.</> : <>가장 많이 나온 <b>{top.name}</b>도 {f.trials}번 중 {top.count}번이에요.</>}{f.named > 20 && ` 이름은 모두 ${f.named}개가 나왔어요.`}</p>
+      <p>최근 4주 동안 AI {f.ais.length}개에 &ldquo;{f.question}&rdquo;라고 {f.trials}번 물었어요. {top.count === f.trials ? <><b>{un(top.name)}</b> 한 번도 빠지지 않고 나왔어요.</> : <>가장 많이 나온 <b>{top.name}</b>도 {f.trials}번 중 {top.count}번이에요.</>}{f.named > 20 && ` 이름은 모두 ${f.named}개가 나왔어요.`}</p>
       <Dots n={top.count} of={f.trials} />
       <p>음식 {foods.length}가지 중 AI가 {rank}번째로 못 고르는 음식이에요.</p>
       <div className="stack">
