@@ -37,4 +37,5 @@ test('저장해 둔 자료로 만든 지도의 합이 맞고, 화면에 쓴 숫�
   assert.equal(map.shops.length, map.total);
   assert.deepEqual([map.total, map.count['서울'], map.count['일본'], map.count['충북'], map.unknown], [155, 95, 10, 0, 1]);
   assert.deepEqual(map.zero, ['울산', '세종', '충북']);
+  assert.deepEqual([map.home, map.metro, map.abroad], [140, 105, 15]);
 });
