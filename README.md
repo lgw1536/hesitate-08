@@ -132,6 +132,18 @@ GenRank는 같은 AI에게 같은 질문을 4주 동안 여러 번 묻고, 순�
 
 로그인은 없고 기록은 기기에만 남습니다(`lib/diary.js`, `lib/store.js`).
 
+## 따로 열리는 주소
+
+| 주소 | 열리는 화면 |
+|---|---|
+| [/](https://hesitate-08.vercel.app) | 첫 카드. 누르면 바로 시작 |
+| [/ask](https://hesitate-08.vercel.app/ask) | 친구에게 보내는 '아무거나 금지' |
+| [/food/ramen](https://hesitate-08.vercel.app/food/ramen) 등 음식 14가지 | "라멘 맛집 추천해 줘"를 물은 18번의 기록, AI마다 맨 먼저 말한 가게, 되물은 말, 근처에서 찾기 |
+| [/map](https://hesitate-08.vercel.app/map) | AI 맛집 지도와 우리 동네 |
+| [/foods](https://hesitate-08.vercel.app/foods) | AI가 못 고르는 음식 순서 |
+
+주소마다 제목과 설명이 다르고, 음식과 지도와 '아무거나 금지'에는 공유 그림도 따로 있습니다. 본문은 서버에서 그려서 첫 HTML에 들어 있고, `app/sitemap.js`가 모든 주소를 알립니다.
+
 ## 쓴 API
 
 `GET /api/v2/questions/results?language=ko&slugs=...` 한 번으로 음식 14가지 질문을 읽습니다. 음식 카드는 GenRank가 AI에게 가게를 묻는 질문에서 골랐습니다. 결과에서 내 손가락이 만드는 것은 망설인 시간뿐이고, AI의 망설임, 가게 카드, 가게마다 나온 횟수, 지역은 모두 API 응답으로 만듭니다. 코드에 적어 둔 가게 목록은 없습니다.
