@@ -60,6 +60,9 @@ a { color: inherit; text-underline-offset: 3px; }
 
 /* ---------- 첫 화면: 설명 대신 첫 카드가 놓여 있다. 제목, 한 줄, 카드, 별로와 좋아가 휴대폰 한 화면에 꼭 찬다 ---------- */
 .first { display: flex; flex-direction: column; min-height: calc(100svh - 28px); } /* 28px은 .wrap의 위 여백 */
+[data-early] .ans { opacity: .55; } /* 준비되기 전에 누른 것도 받았다고 알린다(components/Early.jsx) */
+[data-link] .first > :not(h1) { display: none; } /* 친구나 가게 링크로 왔으면 첫 카드를 보여 주지 않고 잠깐 기다린다 */
+[data-link] .first::after { content: '잠깐만요, 여는 중이에요.'; margin-top: 18px; }
 .notice + .first { min-height: calc(100svh - 168px); } /* 알림이 떠도 별로와 좋아가 첫 화면에 남는다 */
 .first .lead + p { margin: 4px 0 0; text-wrap: balance; }
 .first .stage { padding: 20px 0; }

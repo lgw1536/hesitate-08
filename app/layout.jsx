@@ -1,5 +1,6 @@
 import { Black_Han_Sans, IBM_Plex_Sans_KR } from 'next/font/google';
 import { SITE } from '../lib/site.js';
+import Early from '../components/Early.jsx';
 import css from './style.js';
 
 const big = Black_Han_Sans({ weight: '400', preload: false, variable: '--f-big' });
@@ -19,5 +20,5 @@ export const metadata = {
 export const viewport = { viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ff8038' }, { media: '(prefers-color-scheme: dark)', color: '#1d0f08' }] };
 
 export default function Layout({ children }) {
-  return <html lang="ko" className={`${big.variable} ${text.variable}`}><head><style dangerouslySetInnerHTML={{ __html: css }} /></head><body>{children}</body></html>;
+  return <html lang="ko" className={`${big.variable} ${text.variable}`} suppressHydrationWarning><head><style dangerouslySetInnerHTML={{ __html: css }} /></head><body><Early />{children}</body></html>;
 }
