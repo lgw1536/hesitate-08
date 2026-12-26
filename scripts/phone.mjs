@@ -12,6 +12,7 @@ const rows = await Promise.all(PHONES.map(async ([width, height]) => {
   let over = 0, low = Infinity, first;
   for (const path of PAGES) {
     await page.goto(site + path);
+    await page.locator('.foot').waitFor(); // 답을 불러오는 중인 화면이 아니라 다 열린 화면을 잰다
     await page.evaluate(() => document.fonts.ready);
     const m = await page.evaluate(() => {
       const box = e => e.getBoundingClientRect(), two = [...document.querySelectorAll('.first .ans button')].map(box);
