@@ -1,0 +1,46 @@
+'use client';
+import { useEffect, useState } from 'react';
+import Source from './Source.jsx';
+import { Send } from './Share.jsx';
+import { read, write } from '../lib/store.js';
+import { un, eul } from '../lib/korean.js';
+
+export const MINE = 'hesitate-place'; // 지도에서 누른 우리 동네. 결과 화면에서 다시 쓴다.
+
+// 글자 지도: 시도 이름을 실제 자리쯤에 놓고, AI가 말한 가게 수만큼 글자를 키운다. [가로 %, 세로 %]
+const AT = {
+  서울: [40, 12], 강원: [89, 10], 인천: [8, 30], 경기: [38, 32], 충남: [10, 44], 세종: [35, 45], 충북: [61, 39], 경북: [88, 40],
+  대전: [35, 56], 전북: [10, 58], 대구: [66, 53], 울산: [91, 54], 광주: [8, 71], 전남: [26, 77], 경남: [47, 68], 부산: [79, 67],
+  제주: [11, 94], 일본: [66, 86], 미국: [91, 84], 캐나다: [90, 96], '그 밖의 나라': [38, 96],
+};
+
+const FAR = ['일본', '미국', '캐나다', '그 밖의 나라']; // 우리 동네로 기억하지 않는다
+
+export default function Where({ map, sources }) {
+  const [on, setOn] = useState(null);
+  useEffect(() => { const mine = read(MINE); if (mine in AT) setOn(mine); }, []);
+  const tap = r => { setOn(r); if (!FAR.includes(r)) write(MINE, r); };
+  const n = on ? map.count[on] : 0, foods = on ? sources.map(s => ({ ...s, shops: map.shops.filter(x => x.region === on && x.food === s.name) })).filter(s => s.shops.length) : [];
+  return (
+    <>
+      <div className="map">
+        {Object.keys(AT).filter(r => map.count[r] || map.zero.includes(r)).map(r => (
+          <button key={r} className={map.count[r] ? '' : 'none'} style={{ left: AT[r][0] + '%', top: AT[r][1] + '%', '--s': Math.sqrt(map.count[r]) }} aria-pressed={on === r} aria-label={`${r} ${map.count[r]}곳`} onClick={() => tap(r)}>{r}<sup>{map.count[r]}</sup></button>
+        ))}
+      </div>
+      <div className="found" aria-live="polite">
+        {!on && <p><b>우리 동네를 눌러 보세요.</b> AI가 말한 가게가 나와요.</p>}
+        {on && n === 0 && <>
+          <h3>{on}, 한 곳도 없어요</h3>
+          <p>AI의 답 {map.answers}개를 다 읽어도 {on} 가게는 없었어요. {eul(on)} 말하지 않으면 AI는 {on}에 맛집이 없는 것처럼 답해요.</p>
+          <Send label="친구 동네는 몇 곳인지 물어보기" text={`AI한테 맛집 물어보면 ${un(on)} 0곳이래. 너희 동네는 몇 곳이야?`} path="/map" />
+        </>}
+        {n > 0 && <>
+          <h3>{on} {n}곳</h3>
+          {foods.map(f => <p key={f.name}><b>{f.name}</b> {f.shops.slice(0, 8).map(s => s.name).join(', ')}{f.shops.length > 8 && ` 외 ${f.shops.length - 8}곳`} <Source href={f.source}>GenRank 답 보기</Source></p>)}
+          <Send label="친구 동네는 몇 곳인지 물어보기" text={`AI한테 맛집 물어보면 ${un(on)} ${n}곳이래. 너희 동네는 몇 곳이야?`} path="/map" />
+        </>}
+      </div>
+    </>
+  );
+}

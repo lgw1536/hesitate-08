@@ -55,6 +55,41 @@ a { color: inherit; text-underline-offset: 3px; }
 }
 .src { font-size: 13.5px; line-height: 1.5; display: inline-block; padding: 4px 0; margin-right: 10px; }
 
+/* ---------- 첫 화면: 설명 대신 첫 카드가 놓여 있다. 제목, 한 줄, 카드, 별로와 좋아가 휴대폰 한 화면에 꼭 찬다 ---------- */
+.first { display: flex; flex-direction: column; min-height: calc(100svh - 28px); } /* 28px은 .wrap의 위 여백 */
+.notice + .first { min-height: calc(100svh - 168px); } /* 알림이 떠도 별로와 좋아가 첫 화면에 남는다 */
+.first .stage { padding: 20px 0; }
+.first .word { font-size: clamp(56px, 19vw, 116px); }
+.first .ans { margin: 0 calc(50% - 50vw); }
+.first .ans button { min-height: min(34svh, 250px); }
+.first .ask { margin-top: 18px; }
+.first .ask h2 { font-size: clamp(24px, 7vw, 32px); margin-bottom: 14px; }
+.after { margin-top: 24px; font-size: 18px; }
+
+/* ---------- 글자 지도: 상자도 색 단계도 없이 글자 크기로만 읽는다. 글자 넓이가 AI가 말한 가게 수다 ---------- */
+.map { position: relative; aspect-ratio: 8 / 9; margin: 28px 0 20px; container-type: inline-size; }
+.map button {
+  position: absolute;
+  translate: -50% -50%;
+  min-width: 40px;
+  min-height: 36px;
+  padding: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: 400 max(18px, calc(var(--s) * 3.6cqw))/1 var(--big);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.map sup { font: 600 max(13px, .28em)/1 var(--text); vertical-align: super; margin-left: .12em; }
+.map .none { padding: 4px 9px; background: var(--pop); color: var(--popink); } /* 흰색: 한 번도 안 나온 곳 */
+.map [aria-pressed='true'] { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .14em; }
+.found { min-height: 150px; }
+.found h3 { margin-top: 0; font-family: var(--big); font-weight: 400; font-size: 26px; line-height: 1.2; }
+
 /* ---------- 버튼: 엄지로 누르기 좋게 높이 52px, 시작 버튼은 72px ---------- */
 .btn {
   display: block;
@@ -219,6 +254,9 @@ body[data-view='result'] .about { display: none; }
 /* ---------- 컴퓨터: 두 버튼을 가운데로 모아 마우스가 움직이는 거리를 줄인다 ---------- */
 @media (min-width: 800px) {
   .wrap { padding-top: 44px; }
+  .first { min-height: 0; }
+  .first .stage { min-height: 230px; }
+  .first .ans { margin: 0; }
   .ans { width: 100%; max-width: 760px; margin: 0 auto 32px; gap: 12px; }
   .ans button { min-height: 170px; border-radius: 14px; }
 }

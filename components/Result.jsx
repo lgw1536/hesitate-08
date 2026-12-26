@@ -5,7 +5,7 @@ import { ro, un, i as iga, yeyo, sec } from '../lib/korean.js';
 import Bars from './Bars.jsx';
 import Held from './Held.jsx';
 import Share, { CopyName, Reply } from './Share.jsx';
-import { FoodVsAi, ShopVsAi } from './Versus.jsx';
+import { FoodVsAi, ShopVsAi, FarFromMe } from './Versus.jsx';
 
 const map = q => `https://map.naver.com/p/search/${encodeURIComponent(q)}`;
 const took = t => (t < 50 ? '망설임 없이 눌렀어요.' : `${sec(t)} 걸렸어요.`);
@@ -24,6 +24,7 @@ export default function Result({ foods, names, res, pick, choose, topRef, food, 
   let head;
   if (pick) head = <>
     {title(`${answering ? '내 답은' : '오늘은'} ${pick}`)}
+    {!answering && chosen?.places && <FarFromMe food={chosen} />}
     <div className="stack">
       {answering && <Reply {...{ pick, res, names }} />}
       {chosen && !chosen.local && <button className={'btn' + (answering ? '' : ' main')} onClick={() => shop(chosen)}>{chosen.name} 가게도 골라 보기</button>}

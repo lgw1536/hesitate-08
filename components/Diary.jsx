@@ -4,20 +4,21 @@ import { daysAgo, toAsk, recent } from '../lib/diary.js';
 
 const ago = at => { const d = daysAgo(at); return d <= 0 ? '아까' : d === 1 ? '어제' : `${d}일 전에`; };
 
-export default function Diary({ log, names, week, rate, wipe }) {
+// part="ask": 첫 화면 카드 위에 한 가지만 묻거나 알린다. 나머지 기록은 카드 아래에 보여 준다.
+export default function Diary({ part, log, names, week, rate, wipe }) {
   const ask = toAsk(log), skip = recent(log, names), done = log.filter(x => x.ok !== undefined && !x.same), good = done.filter(x => x.ok).length;
   const count = {};
   for (const x of log) if (!x.like) count[x.n] = (count[x.n] || 0) + 1;
   const [name, n] = Object.entries(count).sort((a, b) => b[1] - a[1])[0] || [];
   if (!log.length && !week) return null;
+  if (part === 'ask') return ask
+    ? <div className="ask">
+        <h2>{ago(ask.at)} 고른 {ask.n}, 잘 골랐나요?</h2>
+        <div className="two"><button className="btn" onClick={() => rate(ask.at, true)}>잘 골랐어요</button><button className="btn" onClick={() => rate(ask.at, false)}>다른 걸 먹을걸</button></div>
+      </div>
+    : <p className="lead">{skip.length > 0 ? `${un(skip.join(', '))} 최근에 골라서 오늘 카드에서 뺐어요.` : done.length > 0 ? `손가락 말을 듣고 ${done.length}번 중 ${good}번 잘 골랐어요.` : week ? 'AI의 답이 새로 나왔어요.' : '오늘 저녁도 생각하지 말고 누르세요.'}</p>;
   return (
     <div className="diary">
-      {ask && <div className="ask">
-        <h3>{ago(ask.at)} 고른 {ask.n}, 잘 골랐나요?</h3>
-        <div className="two"><button className="btn" onClick={() => rate(ask.at, true)}>잘 골랐어요</button><button className="btn" onClick={() => rate(ask.at, false)}>다른 걸 먹을걸</button></div>
-      </div>}
-      {!ask && done.length > 0 && <p>손가락 말을 듣고 <b>{done.length}번 중 {good}번</b> 잘 골랐어요.</p>}
-      {skip.length > 0 && <p>{un(skip.join(', '))} 최근에 골라서 오늘 카드에서 뺐어요.</p>}
       {week && <p>지난번에 온 뒤로 AI의 답이 새로 나왔어요. 이번 주에 AI가 가장 못 고른 음식은 <a href={`/food/${week.slug}`}>{week.name}</a>{yeyo(week.name).slice(week.name.length)}.</p>}
       {log.length > 0 && <>
         <h3>내 망설임 기록</h3>

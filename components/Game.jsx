@@ -15,6 +15,7 @@ const DECK = 8;
 // 처음 온 사람만 두 장으로 손을 푼다. 보자마자 답이 나오는 음식이라 읽고 누르는 속도를 재기 좋고, 결과에는 넣지 않는다.
 const WARM = ['민트초코', '고수', '오이', '가지', '건포도', '과메기'];
 const WARMED = 'hesitate-warm', WEEK = 'hesitate-week';
+const FIRST = '민트초코'; // 첫 화면에 놓인 카드. 누르면 바로 시작한다. 읽는 속도를 잴 수 없는 자리라 결과에는 넣지 않는다.
 
 // 제목 글꼴은 글자 조각으로 나뉘어 온다. 카드가 나오는 순간 글자 모양이 바뀌지 않게 이번에 쓸 글자를 먼저 받아 둔다.
 const FIXED = '별로좋아손풀기끝이제음식가게장이에요보자마자누르세확인하려고만한번더물을사실끌리죠오늘은뿐이네빨랐면둘다앞에서멈칫했지금잠깐를비웠나내답친구의0123456789초.,?';
@@ -50,18 +51,26 @@ export default function Game({ foods, reply = false }) {
   useEffect(() => { const back = () => setView('home'); addEventListener('popstate', back); return () => removeEventListener('popstate', back); }, []);
   useEffect(() => { if (view !== 'play') { scrollTo(0, 0); if (view === 'result') top.current?.focus({ preventScroll: true }); } }, [view, pick]);
   useEffect(() => { document.body.dataset.view = view; }, [view]);
+  const landing = view === 'home' && !reply && !answer && !friend && !shopFood, begin = useRef(null);
+  useEffect(() => {
+    if (!landing) return;
+    const key = e => { if (!e.repeat && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); begin.current(); } };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, [landing]);
 
   // food: 그 음식의 가게 카드로, partner: 친구와 같은 카드로, 둘 다 없으면 오늘 카드 8장으로 시작한다.
   const start = ({ food, partner } = {}) => {
     const skip = recent(readLog(), names);
     const queue = food ? shuffle(food.shops.map(s => s.name)) : partner ? shuffle(partner.map(x => x.n)) : shuffle(names.filter(n => !skip.includes(n))).slice(0, DECK);
-    const warm = speed.current || read(WARMED) ? [] : shuffle(WARM).slice(0, 2);
+    const warm = speed.current || read(WARMED) ? [] : shuffle(WARM.filter(n => n !== FIRST)).slice(0, 2);
     loadGlyphs([...warm, ...queue]);
     if (view === 'home') history.pushState(null, '', location.href); // 뒤로 가기를 누르면 사이트를 나가지 않고 첫 화면으로 온다
     setPick(null);
     setRun({ queue, warm, food, partner, id: Date.now() });
     setView('play');
   };
+  begin.current = () => start();
   const finish = (list, now) => { speed.current = now; write(WARMED, '1'); setRes(list); setView('result'); };
   const home = () => {
     if (reply) return location.assign('/');
@@ -104,18 +113,21 @@ export default function Game({ foods, reply = false }) {
       <div className="stack"><button className="btn main go" onClick={() => start({ food: shopFood })}>{shopFood.name} 가게 고르기</button><button className="btn plain" onClick={home}>음식부터 고를래요</button></div>
     </>
   );
+  const old = log.length > 0 || week;
   return (
     <>
-      <h1>망설임 0.8초</h1>
-      <p className="lead">기숙사 저녁 6시, 배달 앱만 10분째 넘기고 있나요?</p>
-      <p>음식 {DECK}장을 보고 생각하지 말고 누르세요. 30초면 손가락이 망설인 시간으로 진짜 끌리는 메뉴를 찾아 드려요.</p>
-      <div className="stack">
-        <button className="btn main go" onClick={() => start()}>손가락에게 물어보기</button>
-        <Send label="‘아무거나’라는 친구에게 보내기" text="아무거나 말고 이거 8장만 눌러 줘. 진짜 먹고 싶은 게 나와" path="/ask" />
+      <div className="first">
+        <h1>망설임 0.8초</h1>
+        {old
+          ? <Diary part="ask" {...{ log, names, week }} rate={(at, ok) => keep(rate(readLog(), at, ok))} />
+          : <p className="lead">기숙사 저녁 6시, 배달 앱만 10분째라면 생각하지 말고 누르세요.</p>}
+        <div className="stage"><div className="word">{FIRST}</div></div>
+        <div className="ans" role="group" aria-label={`${FIRST}, 누르면 바로 시작해요`}><button onClick={() => start()}><kbd aria-hidden="true">←</kbd>별로</button><button className="yes" onClick={() => start()}>좋아<kbd aria-hidden="true">→</kbd></button></div>
       </div>
-      {log.length > 0 || week
-        ? <Diary {...{ log, names, week }} rate={(at, ok) => keep(rate(readLog(), at, ok))} wipe={() => keep([])} />
-        : <Example foods={foods} />}
+      <p className="after">누르면 바로 시작해요. 음식 {DECK}장, 30초면 손가락이 망설인 시간으로 <b>진짜 먹고 싶은 저녁</b>을 찾아 드려요.</p>
+      <p>고른 음식은 다음 날까지 카드에서 빠져요. 내일 저녁에 다시 오면 잘 골랐는지 물어볼게요.</p>
+      <Send label="‘아무거나’라는 친구에게 보내기" text="아무거나 말고 이거 8장만 눌러 줘. 진짜 먹고 싶은 게 나와" path="/ask" />
+      {old ? <Diary {...{ log, names, week }} wipe={() => keep([])} /> : <Example foods={foods} />}
     </>
   );
 }

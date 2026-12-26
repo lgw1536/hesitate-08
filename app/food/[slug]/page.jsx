@@ -5,6 +5,7 @@ import Notice from '../../../components/Notice.jsx';
 import Source from '../../../components/Source.jsx';
 import { getFoods } from '../../../lib/genrank.js';
 import { FOODS, findFood } from '../../../lib/foods.js';
+import { mapOf } from '../../../lib/region.js';
 import { byHesitation, changed } from '../../../lib/summarize.js';
 import { un } from '../../../lib/korean.js';
 
@@ -27,6 +28,7 @@ export default async function Food({ params }) {
   const { slug } = await params, { foods, live, notice } = await getFoods(), f = foods.find(x => x.slug === slug);
   if (!f) notFound();
   const top = f.shops[0], back = f.ais.filter(a => a.askedBack), rank = byHesitation(foods).findIndex(x => x.slug === slug) + 1;
+  const spots = Object.entries(f.local ? mapOf([f]).count : {}).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
   return (
     <main className="wrap">
       <Notice text={notice} />
@@ -40,6 +42,11 @@ export default async function Food({ params }) {
         <a className="btn main" href={`/?shop=${slug}`}>나는 어떤 {f.name} 가게에 끌릴까?</a>
         <a className="btn" href={`https://map.naver.com/p/search/${encodeURIComponent(f.name)}`} target="_blank" rel="noopener">근처 {f.name} 찾기</a>
       </div>
+      {spots.length > 0 && <>
+        <h3>어느 동네 가게를 말했을까요?</h3>
+        <p>지역은 말하지 않고 물었어요. 이번 주에는 {spots.map(([r, n]) => `${r} ${n}곳`).join(', ')}이 나왔어요. 집 근처 가게는 위의 지도 검색이 더 빨라요. <Link href="/map">AI 맛집 지도 보기</Link></p>
+        <p><Source href={f.source}>GenRank에서 AI의 답 읽기</Source></p>
+      </>}
       <h3>이번 주 AI가 맨 먼저 말한 곳</h3>
       <ul className="ais">{f.ais.map(a => (
         <li key={a.name}><b>{a.name}</b>{a.first ? <strong>{a.first}</strong> : a.askedBack ? <>고르지 않고 되물었어요. &ldquo;{a.quote}&rdquo;</> : '가게 이름을 말하지 않았어요.'}</li>
@@ -52,7 +59,6 @@ export default async function Food({ params }) {
         <li className="row" key={s.name}><b>{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : s.name}</b><div className="track"><i style={{ width: `${Math.round(38 * s.count / f.trials)}%` }} /><span>{s.count}번</span></div></li>
       ))}</ul>
       <p><small>가게 이름을 누르면 GenRank의 가게 자료가 열려요.</small></p>
-      {f.local && <p>동네를 말하지 않고 물은 답이에요. 집 근처 가게는 위의 지도 검색이 더 빨라요.</p>}
       <Foot week={f.week} live={live} source={f.source} />
     </main>
   );

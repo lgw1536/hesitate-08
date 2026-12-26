@@ -1,6 +1,14 @@
 import { changed, topRate } from '../lib/summarize.js';
-import { eul, i as iga } from '../lib/korean.js';
+import { eul, un, i as iga } from '../lib/korean.js';
 import Source from './Source.jsx';
+import { MINE } from './Where.jsx';
+import { read } from '../lib/store.js';
+
+// 음식을 정한 뒤 가게는 근처 지도에서 찾게 하는 까닭: AI가 말한 가게가 어느 지역이었는지. 지도에서 누른 우리 동네가 있으면 그곳으로 센다.
+export function FarFromMe({ food }) {
+  const mine = read(MINE), total = Object.entries(food.places).reduce((n, [r, k]) => n + (r === '모름' ? 0 : k), 0), here = food.places[mine] || 0, seoul = food.places['서울'] || 0;
+  return <p>AI가 이번 주에 말한 {food.name} 가게 {total}곳 중 {mine && mine !== '서울' ? <><b>{un(mine)} {here ? `${here}곳` : '0곳'}</b>, 서울은 {seoul}곳이에요</> : <><b>{seoul}곳이 서울</b>이에요</>}. 가게는 내 근처에서 찾아보세요. <Source href={food.source}>GenRank 질문 보기</Source></p>;
+}
 
 // 내가 가장 오래 멈춘 음식과, 같은 카드 중 AI의 답이 가장 갈린 음식을 나란히 놓는다.
 export function FoodVsAi({ foods, all }) {
