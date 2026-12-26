@@ -193,8 +193,8 @@ a { color: inherit; text-underline-offset: 3px; }
 }
 .stop { margin-top: 36px; }
 .too { margin: 22px 0; } /* 내 띠 바로 아래에 놓는 AI의 망설임. 네모 하나가 AI에게 한 번 물은 것이다 */
-.too .dots i.on { background: var(--pop); border-color: var(--pop); }
 .too p { margin: 10px 0 0; }
+.too p + .dots { margin-top: 18px; }
 .rows {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -234,8 +234,8 @@ body[data-view='result'] .about { display: none; }
   touch-action: manipulation;
 }
 .dots { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; margin: 10px 0; max-width: 520px; }
-.dots i { aspect-ratio: 1 / 2; border: 1.5px solid var(--ink); border-radius: 2px; }
-.dots i.on { background: var(--ink); }
+.dots i { height: 26px; border: 1.5px solid var(--ink); border-radius: 2px; }
+.dots i.on { background: var(--pop); border-color: var(--pop); }
 .cells { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 4px; }
 .cells i { width: 15px; height: 15px; border: 1.5px solid var(--ink); border-radius: 4px; }
 .cells i.on { background: var(--pop); border-color: var(--pop); }
@@ -255,6 +255,9 @@ body[data-view='result'] .about { display: none; }
 .steps li::before { content: counter(step); font-family: var(--big); font-size: 30px; line-height: 1; }
 
 /* ---------- 알림, 기록, 위아래 ---------- */
+.mine label { display: flex; align-items: center; gap: 14px; }
+.mine select { min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--bg); color: var(--ink); font: 600 17px/1.35 var(--text); }
+.mine label b { font-family: var(--big); font-weight: 400; font-size: 26px; }
 .notice { margin: 0 0 20px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 10px; font-size: 15px; }
 .diary { margin-top: 40px; }
 .ask h3 { margin-top: 0; font-family: var(--big); font-weight: 400; font-size: 24px; line-height: 1.25; }

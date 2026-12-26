@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { summarize, byHesitation, weekFacts, cleanName, brandKey, mergeKeys, repeats, changed } from '../lib/summarize.js';
+import { summarize, byHesitation, weekFacts, cleanName, brandKey, mergeKeys, repeats, changed, steadier, quoteOf } from '../lib/summarize.js';
 import { ro, un, yeyo } from '../lib/korean.js';
 import snapshot from '../data/snapshot.json' with { type: 'json' };
 import { FOODS } from '../lib/foods.js';
@@ -64,4 +64,20 @@ test('같은 AI에게 다시 물었을 때 한 번만 나온 가게와 늘 나�
   // 표기가 다른 멘츠루 두 줄은 합쳐서 세 번, 0번과 한 번만 물은 AI와 예약 앱은 뺀다
   assert.deepEqual(repeats(r).map(p => [p.ai, p.entity.name, p.n, p.of]), [['AI A', '멘츠루', 3, 3], ['AI A', '옥동식', 1, 3]]);
   assert.equal(changed({ pairs: 402, once: 264 }), 66);
+});
+
+test('두 음식을 거의 같은 빠르기로 눌렀으면 AI가 덜 흔들린 쪽을, 가게면 더 자주 말한 쪽을 고른다', () => {
+  assert.equal(steadier(['라멘', '햄버거'], { foods: snapshot }), '햄버거');
+  assert.equal(steadier(['햄버거', '라멘'], { foods: snapshot }), '햄버거');
+  assert.equal(steadier(['라멘', '짜장면'], { foods: snapshot }), null); // 18번 중 5번으로 같다
+  const food = snapshot[0], [a, b, c] = food.shops; // 교촌치킨 24번, bhc 24번, BBQ 21번
+  assert.equal(steadier([c.name, a.name], { foods: snapshot, food }), a.name);
+  assert.equal(steadier([a.name, b.name], { foods: snapshot, food }), null);
+});
+
+test('되물은 답은 문장이 끝나는 곳에서 자른다', () => {
+  assert.equal(quoteOf('어느 **지역**에서 찾으세요?\n둘째 줄'), '어느 지역에서 찾으세요?');
+  assert.equal(quoteOf('어느 지역에서 찾으세요? ' + '역 이름을 알려 주세요. '.repeat(9)).endsWith('알려 주세요.'), true);
+  assert.equal(quoteOf('가'.repeat(120)).endsWith('…'), true);
+  for (const f of snapshot) for (const a of f.ais) if (a.quote) assert.match(a.quote, /[.?!…~]$/, `${f.name} ${a.name}`);
 });

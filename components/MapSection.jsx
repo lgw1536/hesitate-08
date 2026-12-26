@@ -1,12 +1,12 @@
 import Source, { Sources } from './Source.jsx';
 import Where from './Where.jsx';
 import { mapOf, PEOPLE } from '../lib/region.js';
-import { un, weekText } from '../lib/korean.js';
+import { stick, un, weekText } from '../lib/korean.js';
 
 // 충북부터 본다. 충북이 나온 주에는 한 곳도 안 나온 다른 시도를, 그것도 없으면 서울이 몇 곳인지 말한다.
 export function mapTitle(map) {
   const miss = map.zero.includes('충북') ? '충북' : map.zero[0], japan = map.count['일본'];
-  return miss && japan ? ['AI가 말한 맛집,', `일본은 ${japan}곳 ${un(miss)} 0곳`] : ['AI가 말한 맛집,', `${map.total}곳 중 ${map.count['서울']}곳이 서울`];
+  return miss && japan ? ['AI가 말한 맛집,', `${stick(`일본은 ${japan}곳`)} ${stick(`${un(miss)} 0곳`)}`] : ['AI가 말한 맛집,', `${stick(`${map.total}곳 중`)} ${stick(`${map.count['서울']}곳이 서울`)}`];
 }
 
 const percent = (part, all) => Math.round(100 * part / all);

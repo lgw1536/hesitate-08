@@ -1,11 +1,12 @@
 'use client';
 import { useMemo } from 'react';
 import { judge, together } from '../lib/hesitation.js';
-import { ro, un, i as iga, yeyo, sec } from '../lib/korean.js';
+import { steadier } from '../lib/summarize.js';
+import { ro, un, eul, i as iga, yeyo, sec } from '../lib/korean.js';
 import Bars from './Bars.jsx';
 import Held from './Held.jsx';
 import Share, { CopyName, Reply } from './Share.jsx';
-import { AiToo, FoodVsAi, ShopVsAi, FarFromMe } from './Versus.jsx';
+import { AiToo, TieBreak, FoodVsAi, ShopVsAi, FarFromMe } from './Versus.jsx';
 
 const map = q => `https://map.naver.com/p/search/${encodeURIComponent(q)}`;
 const took = t => (t < 50 ? '망설임 없이 눌렀어요.' : `${sec(t)} 걸렸어요.`);
@@ -16,7 +17,10 @@ export default function Result({ foods, names, res, pick, choose, topRef, food, 
   const both = useMemo(() => friend && together(res, friend), [res, friend]);
   const answering = reply && !food, chosen = !food && foods.find(f => f.name === pick);
   const { regret: x, sure: y, second: z } = r;
-  const rest = r.likes.filter(q => ![both?.n, x?.n, y?.n, both || x ? null : z?.n].includes(q.n)).sort((a, b) => (b === r.unsure) - (a === r.unsure)); // 멈칫한 것을 맨 앞에
+  const more = r.caught.filter(q => q.n !== both?.n && (both || q !== x)); // 별로라고 했지만 끌린 것이 더 있으면 함께 고를 수 있게 한다
+  const rest = [...more, ...r.likes.filter(q => ![both?.n, x?.n, y?.n, both || x ? null : z?.n].includes(q.n)).sort((a, b) => (b === r.unsure) - (a === r.unsure))]; // 멈칫한 것을 앞에
+  const tie = !both && !x && r.close ? steadier([y.n, z.n], { foods, food }) : null; // 손가락으로 못 가리면 AI가 덜 흔들린 쪽
+  const [first, next] = tie && tie === z.n ? [z, y] : [y, z];
   const go = answering ? '답할래요' : '정할래요';
   const title = text => <h1 ref={topRef} tabIndex={-1}>{text}</h1>;
   const ai = (n, mine) => <AiToo {...{ foods, food, mine }} name={n} />; // 내 망설임 바로 아래에 놓는 AI의 망설임
@@ -37,7 +41,8 @@ export default function Result({ foods, names, res, pick, choose, topRef, food, 
   </>;
   else if (both) head = <>
     {title(`둘 다 ${both.n}`)}
-    <p>{both.both ? both.friend.t + both.mine.t < 100 ? '둘 다 보자마자 좋다고 눌렀어요.' : <>둘 다 좋다고 했어요. 친구는 {sec(both.friend.t)}, 나는 {sec(both.mine.t)} 망설였어요.</> : <>{both.mine.like ? '친구' : '나'}는 별로라고 했지만 <b>{sec((both.mine.like ? both.friend : both.mine).t)}</b> 망설였어요. 사실 싫지 않은 거예요.</>}</p>
+    <p>{both.both ? both.friend.t + both.mine.t < 100 ? '둘 다 보자마자 좋다고 눌렀어요.' : `둘 다 좋다고 했어요. 친구는 ${both.friend.t < 50 ? '바로 눌렀고' : `${sec(both.friend.t)} 망설였고`}, 나는 ${both.mine.t < 50 ? '바로 눌렀어요' : `${sec(both.mine.t)} 망설였어요`}.` : <>{both.mine.like ? '친구' : '나'}는 별로라고 했지만 <b>{sec((both.mine.like ? both.friend : both.mine).t)}</b> 망설였어요. 사실 싫지 않은 거예요.</>}</p>
+    {ai(both.n)}
     <div className="stack">{button(both.n, `같이 ${ro(both.n)} 갈래요`, true)}{y && y.n !== both.n && button(y.n, `나는 ${iga(y.n)} 더 끌려요`)}</div>
   </>;
   else if (x) head = <>
@@ -49,12 +54,12 @@ export default function Result({ foods, names, res, pick, choose, topRef, food, 
   </>;
   else if (y) head = <>
     {title(r.close ? `${y.n} 아니면 ${z.n}` : z ? `${y.n}, 가장 빨랐어요` : `오늘은 ${y.n}뿐이네요`)}
-    <p>{r.close ? '둘 다 거의 같은 빠르기로 좋다고 했어요. 어느 쪽이 더 끌리는지는 직접 골라 주세요.' : !z ? `좋다고 누른 ${food ? '가게가' : '음식이'} 하나예요.` : <>가장 빨리 좋다고 누른 {food ? '가게예요' : '음식이에요'}. 다음은 {yeyo(z.n)}. <b>{sec(z.t - y.t)}</b> 더 걸렸어요.</>}</p>
-    {!r.close && ai(y.n)}
-    <div className="stack">{button(y.n, `${ro(y.n)} ${go}`, true)}{z && button(z.n, `${ro(z.n)} ${go}`)}</div>
+    <p>{r.close ? <>둘 다 거의 같은 빠르기로 좋다고 했어요. {tie ? <>손가락으로는 못 가려서, AI가 {food ? '더 자주 말한' : '덜 망설인'} <b>{eul(tie)}</b> 위에 놓았어요.</> : '어느 쪽이 더 끌리는지는 직접 골라 주세요.'}</> : !z ? `좋다고 누른 ${food ? '가게가' : '음식이'} 하나예요.` : <>가장 빨리 좋다고 누른 {food ? '가게예요' : '음식이에요'}. 다음은 {yeyo(z.n)}. <b>{sec(z.t - y.t)}</b> 더 걸렸어요.</>}</p>
+    {tie ? <TieBreak {...{ foods, food }} names={[first.n, next.n]} /> : !r.close && ai(y.n)}
+    <div className="stack">{button(first.n, `${ro(first.n)} ${go}`, true)}{next && button(next.n, `${ro(next.n)} ${go}`)}</div>
   </>;
   else if (r.all.every(q => q.away)) head = <>{title('잠깐 자리를 비웠나요?')}<p>8초를 넘긴 카드는 빼는데, 이번에는 모두 넘겨서 결과를 내지 못했어요. 다시 해 보세요.</p></>;
-  else head = <>{title('지금은 다 별로네요')}<p>망설인 것도 없었어요. 다시 하면 다른 {food ? '음식이' : '카드가'} 나와요.</p></>;
+  else head = <>{title('지금은 다\u00a0별로네요')}<p>망설인 것도 없었어요. 다시 하면 다른 {food ? '음식이' : '카드가'} 나와요.</p></>;
 
   return (
     <>
@@ -63,12 +68,13 @@ export default function Result({ foods, names, res, pick, choose, topRef, food, 
       {!pick && r.cleared && <p><b>{un(r.cleared.n)}</b> 처음에 {sec(r.cleared.t)} 걸렸지만, 다시 물으니 바로 별로라고 했어요. 끌린 게 아니었네요.</p>}
       {!pick && !x && !both && r.unsure && <><h2 className="stop">{r.unsure.n} 앞에서 멈칫했어요</h2><Held t={r.unsure.t} /></>}
       {!pick && r.unsure && <p><b>{un(r.unsure.n)}</b> 좋다고 하면서도 {sec(r.unsure.t)} 멈췄어요. 가격이나 배달이 걸렸다면, 진짜 먹고 싶은 건 이쪽일 수도 있어요.</p>}
-      {!pick && rest.length > 0 && <div><h3>좋다고 한 다른 {food ? '가게' : '음식'}</h3><div className="chips">{rest.map(q => <button className="chip" key={q.n} onClick={() => choose(q.n)}>{q.n}</button>)}</div></div>}
-      <h3>내가 망설인 시간</h3>
-      <Bars rows={r.all} hit={x?.n} />
-      {food ? <ShopVsAi food={food} name={pick || (x || y || r.all[0]).n} /> : <FoodVsAi foods={foods} all={r.all} shown={!pick && !both && (x || !r.close) ? (x || y)?.n : null} />}
+      {!pick && more.map(q => <p key={q.n}><b>{q.n}</b>도 별로라고 했지만 {sec(q.t)} 망설였어요. {q.again.like ? '다시 물으니 좋다고 했어요.' : '다시 물어도 망설였어요.'}</p>)}
+      {!pick && rest.length > 0 && <div><h3>끌린 다른 {food ? '가게' : '음식'}</h3><div className="chips">{rest.map(q => <button className="chip" key={q.n} onClick={() => choose(q.n)}>{q.n}</button>)}</div></div>}
+      {!pick && <><h3>내가 망설인 시간</h3><Bars rows={r.all} hit={x?.n} /></>}
+      {food ? <ShopVsAi food={food} name={pick || (x || first || r.all[0]).n} /> : !pick && <FoodVsAi foods={foods} all={r.all} shown={both ? [both.n] : x ? [x.n] : tie ? [y.n, z.n] : y && !r.close ? [y.n] : []} />}
+      {pick && !answering && <p>내일 다시 오면 잘 골랐는지 물어볼게요.</p>}
       <div className="stack"><button className="btn" onClick={again}>{food ? '음식부터 다시 하기' : friend ? '같은 카드로 다시 하기' : '다른 음식으로 다시 하기'}</button><button className="btn" onClick={home}>처음으로</button></div>
-      <p><small>재미로 보는 결과예요. 읽고 누르는 데 걸리는 시간은 가장 빨리 누른 카드로 재서 뺐고, 별로라면서 오래 걸린 카드는 한 번 더 물었어요.</small></p>
+      {!pick && <p><small>재미로 보는 결과예요. 읽고 누르는 데 걸리는 시간은 가장 빨리 누른 카드로 재서 뺐고, 별로라면서 오래 걸린 카드는 한 번 더 물었어요.</small></p>}
     </>
   );
 }

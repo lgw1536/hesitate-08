@@ -15,17 +15,18 @@ const AT = {
 };
 
 const FAR = ['일본', '미국', '캐나다', '그 밖의 나라']; // 우리 동네로 기억하지 않는다
+export const HOMES = Object.keys(AT).filter(r => !FAR.includes(r)); // 결과 화면에서 우리 동네를 고를 때도 쓴다
 
 // first: 우리 동네를 아직 누르지 않은 사람에게 먼저 보여 줄 곳(제목에 나온, 한 곳도 없는 시도)
 export default function Where({ map, sources, first }) {
   const [on, setOn] = useState(first || null);
   useEffect(() => { const mine = read(MINE); if (mine in AT) setOn(mine); }, []);
-  const tap = r => { setOn(r); if (!FAR.includes(r)) write(MINE, r); };
+  const tap = r => { setOn(r); if (HOMES.includes(r)) write(MINE, r); };
   const n = on ? map.count[on] : 0, foods = on ? sources.map(s => ({ ...s, shops: map.shops.filter(x => x.region === on && x.food === s.name) })).filter(s => s.shops.length) : [];
   return (
     <>
       <div className="map">
-        {Object.keys(AT).filter(r => map.count[r] || !FAR.includes(r)).map(r => (
+        {Object.keys(AT).filter(r => map.count[r] || HOMES.includes(r)).map(r => (
           <button key={r} className={map.zero.includes(r) ? 'none' : ''} style={{ left: AT[r][0] + '%', top: AT[r][1] + '%', '--s': Math.sqrt(map.count[r]) }} aria-pressed={on === r} aria-label={`${r} ${map.count[r]}곳`} onClick={() => tap(r)}>{r}<sup>{map.count[r]}</sup></button>
         ))}
       </div>

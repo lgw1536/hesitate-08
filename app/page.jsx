@@ -29,7 +29,7 @@ export default async function Home() {
         <p><Link href="/map">가게 {map.total}곳을 지역별로 모두 보기</Link></p>
       </section>
       <section className="about">
-        <h2>AI에게 {A.same ? `${A.asked}번` : '여러 번'} 물으면 동네 맛집 {changed(A)}%는 한 번만 나와요</h2>
+        <h2>AI에게 {A.same ? `${A.asked}번` : '여러 번'} 물으면 동네&nbsp;맛집 {changed(A)}%는 한&nbsp;번만 나와요</h2>
         <p>한 번 더 묻는 방법은 AI에게도 통해요. 같은 AI에게 4주 동안 {L.foods.map(f => f.name).join(', ')} 맛집을 똑같이 {A.same ? `${A.asked}번씩` : '여러 번'} 물었더니, AI들이 댄 가게 이름 {A.pairs}개 중 <b>{A.once}개는 딱 한 번만 나왔어요.</b> 물을 때마다 나온 가게는 {A.every}개뿐이에요.</p>
         <Wall again={A} />
         <p>네모 하나가 AI 하나가 말한 가게 하나예요. 물을 때마다 나온 가게만 채웠어요.</p>

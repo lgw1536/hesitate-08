@@ -24,7 +24,9 @@ export default async function MapPage() {
       <div className="stack"><Link className="btn main" href="/">나는 뭐 먹고 싶은지 고르러 가기</Link></div>
       <h3>AI가 말한 가게를 지역별로 모두 보기</h3>
       <ul className="ais">{[...SIDO, ...ABROAD].filter(r => map.count[r]).sort((a, b) => map.count[b] - map.count[a]).map(r => (
-        <li key={r}><strong>{r} {map.count[r]}곳</strong><p>{map.shops.filter(s => s.region === r).map(s => `${s.name}(${s.food})`).join(', ')}</p></li>
+        <li key={r}><strong>{r} {map.count[r]}곳</strong>{foods.map(f => [f, map.shops.filter(s => s.region === r && s.food === f.name)]).filter(([, shops]) => shops.length).map(([f, shops]) => (
+          <p key={f.slug}><b>{f.name}</b>{shops.map(s => s.name).join(', ')}</p>
+        ))}</li>
       ))}</ul>
       <Foot week={foods[0].week} live={live} />
     </main>

@@ -1,13 +1,21 @@
-import { changed, topRate } from '../lib/summarize.js';
-import { eul, un, yeyo, i as iga } from '../lib/korean.js';
+import { Fragment, useState } from 'react';
+import { topRate } from '../lib/summarize.js';
+import { eul, yeyo, i as iga } from '../lib/korean.js';
 import Source from './Source.jsx';
-import { MINE } from './Where.jsx';
-import { read } from '../lib/store.js';
+import { HOMES, MINE } from './Where.jsx';
+import { read, write } from '../lib/store.js';
 
-// 음식을 정한 뒤 가게는 근처 지도에서 찾게 하는 까닭: AI가 말한 가게가 어느 지역이었는지. 지도에서 누른 우리 동네가 있으면 그곳으로 센다.
+// 음식을 정한 뒤 가게는 근처 지도에서 찾게 하는 까닭: AI가 말한 가게 가운데 우리 동네는 몇 곳인지. 지도에서 누른 동네가 있으면 그곳부터 보여 준다.
 export function FarFromMe({ food }) {
-  const mine = read(MINE), total = Object.entries(food.places).reduce((n, [r, k]) => n + (r === '모름' ? 0 : k), 0), here = food.places[mine] || 0, seoul = food.places['서울'] || 0;
-  return <p>AI가 이번 주에 말한 {food.name} 가게 {total}곳 중 {mine && mine !== '서울' ? <><b>{un(mine)} {here ? `${here}곳` : '0곳'}</b>, 서울은 {seoul}곳이에요</> : <><b>{seoul}곳이 서울</b>이에요</>}. 가게는 내 근처에서 찾아보세요. <Source href={food.source}>GenRank 질문 보기</Source></p>;
+  const [mine, setMine] = useState(() => read(MINE) || ''), total = Object.entries(food.places).reduce((n, [r, k]) => n + (r === '모름' ? 0 : k), 0);
+  const pick = r => { write(MINE, r); setMine(r); };
+  return (
+    <div className="mine">
+      <p>AI가 이번 주에 말한 {food.name} 가게 {total}곳 중 <b>{food.places['서울'] || 0}곳이 서울</b>이에요. 우리 동네는 몇 곳일까요?</p>
+      <label><select value={mine} onChange={e => pick(e.target.value)} aria-label="우리 동네"><option value="" disabled>우리 동네 고르기</option>{HOMES.map(r => <option key={r}>{r}</option>)}</select>{mine && <b role="status">{food.places[mine] || 0}곳</b>}</label>
+      <Source href={food.source}>GenRank {food.name} 질문</Source>
+    </div>
+  );
 }
 
 const Dots = ({ n, of }) => <div className="dots" style={{ '--n': of }} role="img" aria-label={`${of}번 중 ${n}번`}>{Array.from({ length: of }, (_, k) => <i key={k} className={k < n ? 'on' : ''} />)}</div>;
@@ -22,21 +30,32 @@ export function AiToo({ foods, food, name, mine }) {
       <Dots n={count} of={of} />
       <p>{food
         ? <><b>AI는 {f.name} 가게를 물은 {of}번 중 {count}번 {eul(name)} 말했어요.</b>{rate === 1 ? ' 한 번도 망설이지 않았어요.' : ''}</>
-        : <><b>{rate === 1 ? 'AI는 망설이지 않았어요.' : rate >= .7 ? 'AI는 조금 망설였어요.' : mine ? 'AI도 망설였어요.' : 'AI는 망설였어요.'}</b> {f.name} 가게를 {of}번 물었는데 {rate === 1 ? `${of}번 모두 ${iga(shop.name)} 나왔어요.` : `가장 많이 나온 ${shop.name}도 ${count}번이에요.`}</>} <Source href={f.source}>GenRank {f.name} 질문</Source></p>
+        : rate >= .7
+          ? <><b>AI는 {rate === 1 ? '' : '거의 '}망설이지 않았어요.</b> {f.name} 가게를 {of}번 물었는데 {rate === 1 ? `${of}번 모두` : `${count}번`} {iga(shop.name)} 나왔어요.</>
+          : <><b>{mine ? 'AI도' : 'AI는'} 망설였어요.</b> {f.name} 가게를 {of}번 물었는데 가장 많이 나온 {shop.name}도 {count}번이에요.</>} <Source href={f.source}>GenRank {f.name} 질문</Source></p>
     </div>
   );
 }
 
-// 같은 카드 중에서 AI의 답이 가장 갈린 음식. shown: 위의 AiToo에서 이미 보여 준 음식이면 같은 숫자를 되풀이하지 않는다.
+// 두 음식(가게)을 거의 같은 빠르기로 눌러서 손가락으로는 못 가릴 때: AI에게 물은 기록을 나란히 놓고, 덜 흔들린 쪽을 위에 둔다.
+export function TieBreak({ foods, food, names }) {
+  return (
+    <div className="too">{names.map((n, k) => {
+      const f = food || foods.find(x => x.name === n), { count } = food ? f.shops.find(s => s.name === n) : f.shops[0];
+      return <Fragment key={n}><Dots n={count} of={f.trials} /><p><b>{n}</b> {food ? `${f.trials}번 중 ${count}번 나왔어요.` : `가게를 ${f.trials}번 물었는데 ${count}번${count === f.trials ? ' 모두' : ''} 같은 곳이 나왔어요.`} {(!food || k > 0) && <Source href={f.source}>GenRank {f.name} 질문</Source>}</p></Fragment>;
+    })}</div>
+  );
+}
+
+// 같은 카드 중에서 AI의 답이 가장 갈린 음식. shown: 위에서 이미 횟수를 보여 준 음식이면 되풀이하지 않는다.
 export function FoodVsAi({ foods, all, shown }) {
   const seen = all.map(x => foods.find(f => f.name === x.n)).filter(Boolean), me = all.find(x => !x.away);
   if (!me || !seen.length) return null;
-  const ai = [...seen].sort((a, b) => topRate(a) - topRate(b))[0], back = ai.ais.filter(a => a.askedBack).length;
+  const ai = [...seen].sort((a, b) => topRate(a) - topRate(b))[0], back = ai.ais.filter(a => a.askedBack).length, { name, count } = ai.shops[0];
   return (
     <>
       <h3>{ai.name === me.n ? `나와 AI 모두 ${ai.name} 앞에서 가장 망설였어요` : `AI가 가장 망설인 카드는 ${yeyo(ai.name)}`}</h3>
-      <p>{shown !== ai.name && `AI에게 ${ai.name} 가게를 ${ai.trials}번 물었는데 ${ai.shops[0].count === ai.trials ? `${iga(ai.shops[0].name)} 매번 나왔어요` : `가장 많이 나온 ${ai.shops[0].name}도 ${ai.shops[0].count}번이었어요`}.`}{back > 0 && ` 이번 주에는 AI ${ai.ais.length}개 중 ${back}개가 고르지 않고 되물었어요.`} 같은 AI에게 {ai.again.asked}번까지 다시 물으면 가게 <b>{changed(ai.again)}%</b>는 한 번만 나와요.</p>
-      <p><a href={`/food/${ai.slug}`}>AI가 {ai.name} 앞에서 뭐라고 했는지 보기</a></p>
+      <p>{!shown.includes(ai.name) && `${ai.name} 가게를 ${ai.trials}번 물었는데 가장 많이 나온 ${name}도 ${count}번이었어요. `}{back > 0 && `이번 주에는 AI ${ai.ais.length}개 중 ${back}개가 고르지 않고 되물었어요. `}<a href={`/food/${ai.slug}`}>AI가 뭐라고 했는지 보기</a></p>
       <p><Source href={ai.source}>출처: GenRank.com, {ai.name} 질문</Source></p>
     </>
   );

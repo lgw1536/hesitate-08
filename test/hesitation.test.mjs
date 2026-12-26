@@ -64,6 +64,15 @@ test('둘 다 끌리는 음식만 함께 고른다', () => {
   assert.equal(together(mine, [f('치킨', false, 500), f('피자', false, 100), f('국밥', true, 200)]), null);
 });
 
+test('별로라고 했지만 끌린 음식이 둘이면 둘 다 남겨서 고를 수 있게 한다', () => {
+  const caught = (n, t) => ({ ...card(n, false, t), again: { like: true, t: 100 } });
+  const two = [card('치킨', true, 200), card('피자', false, 300), caught('라멘', 1700), caught('국밥', 1900), card('초밥', false, 250)], names = two.map(x => x.n);
+  const r = judge(two);
+  assert.deepEqual([r.regret.n, r.caught.map(x => x.n)], ['국밥', ['국밥', '라멘']]);
+  assert.deepEqual(unpackDeck(packDeck(two, n => names.indexOf(n)), names).filter(x => x.tell).map(x => x.n), ['라멘', '국밥']);
+  assert.equal(together(two, [{ n: '라멘', like: true, t: 100 }]).n, '라멘');
+});
+
 test('마우스가 반대쪽 버튼까지 간 시간만 뺀다', () => {
   assert.equal(travel([], null), 0);                                   // 터치나 키보드
   assert.equal(travel([100, 116, 900, 950, 1000, 1050], 1000), 150);  // 멈춰서 생각한 시간은 빼지 않는다

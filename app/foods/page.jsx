@@ -20,7 +20,7 @@ export default async function Foods() {
     <main className="wrap">
       <Notice text={notice} />
       <nav className="nav"><Link href="/">망설임 0.8초</Link></nav>
-      <h1>AI가 가장 못 고르는 음식</h1>
+      <h1>AI가 가장 못&nbsp;고르는 음식</h1>
       <p>AI들이 가장 자주 말한 가게가 몇 번 나왔는지 셌어요. 적게 나올수록 답이 갈린 음식이에요.</p>
       <ul className="rows">{order.map((f, k) => (
         <li className={'row' + (k === 0 ? ' hit' : '')} key={f.slug}><b><Link prefetch={false} href={`/food/${f.slug}`}>{f.name}</Link></b>
