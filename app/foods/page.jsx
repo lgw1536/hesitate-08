@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import Foot from '../../components/Foot.jsx';
 import Notice from '../../components/Notice.jsx';
-import Source from '../../components/Source.jsx';
+import Source, { Sources } from '../../components/Source.jsx';
+import Spread from '../../components/Spread.jsx';
 import { getFoods } from '../../lib/genrank.js';
-import { byHesitation, topRate } from '../../lib/summarize.js';
+import { byHesitation, topRate, weekFacts } from '../../lib/summarize.js';
 
 export const revalidate = 3600;
 export const metadata = {
@@ -14,7 +15,7 @@ export const metadata = {
 };
 
 export default async function Foods() {
-  const { foods, live, notice } = await getFoods(), order = byHesitation(foods);
+  const { foods, live, notice } = await getFoods(), order = byHesitation(foods), facts = weekFacts(foods), L = facts.local;
   return (
     <main className="wrap">
       <Notice text={notice} />
@@ -28,6 +29,16 @@ export default async function Foods() {
       ))}</ul>
       <p><small>질문이 최근 4주 안에 새로 생긴 음식은 물은 횟수가 적어서 비율로 순서를 정했어요. 순서는 이 사이트가 정한 것이고 GenRank의 순위가 아니에요.</small></p>
       <div className="stack"><Link className="btn main" href="/">나는 어떤 음식에서 망설일까?</Link></div>
+      <section className="about">
+        <h2>고르지 않고 되물은 답도 있어요</h2>
+        <p>음식 {facts.foods}가지를 물은 답 {facts.answers}개 중 <b>{facts.back}개는 가게를 고르지 않고 되물었어요.</b> 동네 맛집은 이번 주에 {L.total}곳이 나왔는데 {L.only}곳은 AI 하나만 말했고, {L.all === 0 ? '모두가 말한 곳은 없어요' : `모두가 말한 곳은 ${L.all}곳이에요`}.</p>
+        <Sources label="센 GenRank 질문:" foods={foods} />
+      </section>
+      <section className="about">
+        <h2>물을 때마다 나온 동네 가게</h2>
+        <p>같은 AI에게 {L.again.asked}번까지 다시 물어도 빠지지 않은 가게예요.</p>
+        <Spread foods={L.foods} />
+      </section>
       <Foot week={order[0].week} live={live} />
     </main>
   );

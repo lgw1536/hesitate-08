@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
 // 화면을 만들 때 스스로 정한 규칙을 코드가 지키는지 본다.
-const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+import css from '../app/style.js';
 const files = dir => readdirSync(new URL(dir, import.meta.url), { recursive: true }).filter(f => /\.jsx?$/.test(f)).map(f => readFileSync(new URL(dir + f, import.meta.url), 'utf8'));
 const screens = [...files('../app/'), ...files('../components/')].join('\n');
 

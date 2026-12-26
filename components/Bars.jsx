@@ -16,7 +16,7 @@ export default function Bars({ rows, hit }) {
   return (
     <div ref={box}>
       <div className={'rows' + (turn ? ' live' : '')} key={turn}>{rows.map(q => (
-        <div className={'row' + (q.n === hit ? ' hit' : '')} key={q.n} style={{ '--t': `${q.away ? 0 : q.t}ms` }}><b>{q.n}</b><div className="track"><i style={{ width: `${q.away ? 2 : Math.max(2, Math.round(42 * q.t / longest))}%` }} /><span>{q.away ? '잠깐 쉬었어요' : `${sec(q.t)}, ${q.like ? '좋아' : '별로'}`}</span></div></div>
+        <div className={'row' + (q.n === hit ? ' hit' : '')} key={q.n} style={{ '--t': `${q.away ? 0 : q.t}ms` }}><b>{q.n}</b><div className="track"><i style={{ width: `${q.away ? 2 : Math.max(2, Math.round(42 * q.t / longest))}%` }} /><span>{q.away ? '잠깐 쉬었어요' : `${q.t < 50 ? '바로' : `${sec(q.t)},`} ${q.like ? '좋아' : '별로'}`}</span></div></div>
       ))}</div>
       <button className="btn plain" onClick={() => setTurn(turn + 1)}>망설인 시간 그대로 다시 보기</button>
     </div>

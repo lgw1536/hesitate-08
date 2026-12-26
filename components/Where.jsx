@@ -16,8 +16,9 @@ const AT = {
 
 const FAR = ['일본', '미국', '캐나다', '그 밖의 나라']; // 우리 동네로 기억하지 않는다
 
-export default function Where({ map, sources }) {
-  const [on, setOn] = useState(null);
+// first: 우리 동네를 아직 누르지 않은 사람에게 먼저 보여 줄 곳(제목에 나온, 한 곳도 없는 시도)
+export default function Where({ map, sources, first }) {
+  const [on, setOn] = useState(first || null);
   useEffect(() => { const mine = read(MINE); if (mine in AT) setOn(mine); }, []);
   const tap = r => { setOn(r); if (!FAR.includes(r)) write(MINE, r); };
   const n = on ? map.count[on] : 0, foods = on ? sources.map(s => ({ ...s, shops: map.shops.filter(x => x.region === on && x.food === s.name) })).filter(s => s.shops.length) : [];

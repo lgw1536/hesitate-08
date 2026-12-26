@@ -1,4 +1,6 @@
-/*
+// 화면의 색, 글자, 여백, 배치를 모두 여기서 정한다. 파일로 따로 받지 않고 HTML에 넣어 보내서(app/layout.jsx),
+// 친구가 준 링크를 처음 여는 휴대폰에서도 첫 화면이 모양 없이 깜빡이지 않는다.
+const css = `/*
   휴대폰을 기준으로 쓴다. 폭 360px에서 먼저 맞추고, 컴퓨터 배치는 맨 아래 @media (min-width: 800px)에서만 더한다.
   글자 크기는 clamp(가장 작게, 화면 폭의 몇 %, 가장 크게)로 정해서 360px과 430px 휴대폰에서 줄바꿈이 비슷하다.
 */
@@ -54,6 +56,7 @@ a { color: inherit; text-underline-offset: 3px; }
   text-wrap: balance;
 }
 .src { font-size: 13.5px; line-height: 1.5; display: inline-block; padding: 4px 0; margin-right: 10px; }
+.srcs { font-size: 13.5px; line-height: 1.9; } /* 여러 질문을 함께 센 숫자의 출처. 한 줄로 모으고 손가락이 닿게 줄을 띄운다 */
 
 /* ---------- 첫 화면: 설명 대신 첫 카드가 놓여 있다. 제목, 한 줄, 카드, 별로와 좋아가 휴대폰 한 화면에 꼭 찬다 ---------- */
 .first { display: flex; flex-direction: column; min-height: calc(100svh - 28px); } /* 28px은 .wrap의 위 여백 */
@@ -189,6 +192,9 @@ a { color: inherit; text-underline-offset: 3px; }
   font-variant-numeric: tabular-nums;
 }
 .stop { margin-top: 36px; }
+.too { margin: 22px 0; } /* 내 띠 바로 아래에 놓는 AI의 망설임. 네모 하나가 AI에게 한 번 물은 것이다 */
+.too .dots i.on { background: var(--pop); border-color: var(--pop); }
+.too p { margin: 10px 0 0; }
 .rows {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -270,3 +276,7 @@ body[data-view='result'] .about { display: none; }
   .ans { width: 100%; max-width: 760px; margin: 0 auto 32px; gap: 12px; }
   .ans button { min-height: 170px; border-radius: 14px; }
 }
+`;
+
+// 설명과 줄바꿈은 빼고 보낸다.
+export default css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/ ?([{};]) ?/g, '$1').trim();
