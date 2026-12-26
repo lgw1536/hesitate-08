@@ -24,13 +24,14 @@ export default function Where({ map, sources }) {
   return (
     <>
       <div className="map">
-        {Object.keys(AT).filter(r => map.count[r] || map.zero.includes(r)).map(r => (
-          <button key={r} className={map.count[r] ? '' : 'none'} style={{ left: AT[r][0] + '%', top: AT[r][1] + '%', '--s': Math.sqrt(map.count[r]) }} aria-pressed={on === r} aria-label={`${r} ${map.count[r]}곳`} onClick={() => tap(r)}>{r}<sup>{map.count[r]}</sup></button>
+        {Object.keys(AT).filter(r => map.count[r] || !FAR.includes(r)).map(r => (
+          <button key={r} className={map.zero.includes(r) ? 'none' : ''} style={{ left: AT[r][0] + '%', top: AT[r][1] + '%', '--s': Math.sqrt(map.count[r]) }} aria-pressed={on === r} aria-label={`${r} ${map.count[r]}곳`} onClick={() => tap(r)}>{r}<sup>{map.count[r]}</sup></button>
         ))}
       </div>
       <div className="found" aria-live="polite">
-        {!on && <p><b>우리 동네를 눌러 보세요.</b> AI가 말한 가게가 나와요.</p>}
-        {on && n === 0 && <>
+        {!on && <p>누른 동네에서 AI가 말한 가게가 여기에 나와요.</p>}
+        {on && n === 0 && !map.zero.includes(on) && <p>AI의 답에 {on} 이야기는 나왔지만, 가게로 셀 수 있는 이름은 없었어요.</p>}
+        {map.zero.includes(on) && <>
           <h3>{on}, 한 곳도 없어요</h3>
           <p>AI의 답 {map.answers}개를 다 읽어도 {on} 가게는 없었어요. {eul(on)} 말하지 않으면 AI는 {on}에 맛집이 없는 것처럼 답해요.</p>
           <Send label="친구 동네는 몇 곳인지 물어보기" text={`AI한테 맛집 물어보면 ${un(on)} 0곳이래. 너희 동네는 몇 곳이야?`} path="/map" />

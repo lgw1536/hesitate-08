@@ -23,6 +23,18 @@ test('가게의 지역은 같은 줄에서 가장 가까운 동네, 없으면 �
   assert.equal(regionIn('- 마바반점: 양이 많아요.', '마바반점'), null); // 답에 동네가 없으면 짐작하지 않는다
 });
 
+test('다른 나라 이름은 가게 이름에 붙었거나 표의 칸일 때만 센다', () => {
+  assert.equal(regionIn('- **라라멘**: 줄이 길고, 주인이 도쿄에서 배웠어요.', '라라멘'), null);
+  assert.equal(regionIn('- **뉴욕 피터하우스**: 1887년부터 있어요.', '피터하우스'), '미국');
+  assert.equal(regionIn('| 도쿄 긴자 | 바이린 | 담백하다 |', '바이린'), '일본');
+});
+
+test('가게로 세지 못했어도 답에 이야기가 나온 지역은 한 곳도 없다고 하지 않는다', () => {
+  const food = { name: '국밥', local: true, ais: [], where: [{ name: '가나', region: '서울', ais: ['A'] }], talked: ['서울', '충북'] };
+  assert.equal(mapOf([food]).zero.includes('충북'), false);
+  assert.equal(mapOf([food]).zero.includes('울산'), true);
+});
+
 test('여러 AI가 말한 같은 가게는 한 번만 세고, 예약 앱은 뺀다', () => {
   const answer = (model_id, response_text, names) => ({ model_id, status: 'ok', response_text, entities: names.map((name, i) => ({ id: name, name, rank: i + 1 })) });
   const out = whereShops({ models: [{ model_id: 'a', name: 'A' }, { model_id: 'b', name: 'B' }], responses: [

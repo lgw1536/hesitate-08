@@ -16,7 +16,7 @@ export default function Diary({ part, log, names, week, rate, wipe }) {
         <h2>{ago(ask.at)} 고른 {ask.n}, 잘 골랐나요?</h2>
         <div className="two"><button className="btn" onClick={() => rate(ask.at, true)}>잘 골랐어요</button><button className="btn" onClick={() => rate(ask.at, false)}>다른 걸 먹을걸</button></div>
       </div>
-    : <p className="lead">{skip.length > 0 ? `${un(skip.join(', '))} 최근에 골라서 오늘 카드에서 뺐어요.` : done.length > 0 ? `손가락 말을 듣고 ${done.length}번 중 ${good}번 잘 골랐어요.` : week ? 'AI의 답이 새로 나왔어요.' : '오늘 저녁도 생각하지 말고 누르세요.'}</p>;
+    : <p className="lead">{skip.length > 0 ? `${un(skip.join(', '))} 최근에 골라서 오늘 카드에서 뺐어요.` : done.length > 0 ? `손가락 말을 듣고 ${done.length}번 중 ${good}번 잘 골랐어요.` : '오늘 저녁도 생각하지 말고 누르세요.'}</p>;
   return (
     <div className="diary">
       {week && <p>지난번에 온 뒤로 AI의 답이 새로 나왔어요. 이번 주에 AI가 가장 못 고른 음식은 <a href={`/food/${week.slug}`}>{week.name}</a>{yeyo(week.name).slice(week.name.length)}.</p>}

@@ -63,7 +63,7 @@ export default function Play({ run: { queue, warm, food }, speed, onDone, onQuit
     return () => removeEventListener('keydown', key);
   }, [hit, onQuit]);
 
-  const hint = warming ? `손 풀기 ${step + 1}/${warm.length}. 보자마자 누르세요`
+  const hint = warming ? `${warm.length > 1 ? `손 풀기 ${step + 1}/${warm.length}` : '손 풀기 한 장 더'}. 보자마자 누르세요`
     : second ? `한 번 더 물을게요 ${at - queue.length + 1}/${extra.length}`
     : `${food ? food.name + ' ' : ''}${at + 1}/${queue.length} 생각하지 말고 누르세요`;
   const note = at === 0 ? <>{warm.length > 0 && <>손 풀기 끝<br /></>}{warm.length > 0 && '이제 '}{food ? `${food.name} 가게` : '음식'} {queue.length}장이에요</>

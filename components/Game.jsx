@@ -13,6 +13,7 @@ import { Send } from './Share.jsx';
 
 const DECK = 8;
 // 처음 온 사람만 두 장으로 손을 푼다. 보자마자 답이 나오는 음식이라 읽고 누르는 속도를 재기 좋고, 결과에는 넣지 않는다.
+// 첫 화면에서 민트초코를 눌러 시작했으면 그것이 첫 장이고, 한 장만 더 한다.
 const WARM = ['민트초코', '고수', '오이', '가지', '건포도', '과메기'];
 const WARMED = 'hesitate-warm', WEEK = 'hesitate-week';
 const FIRST = '민트초코'; // 첫 화면에 놓인 카드. 누르면 바로 시작한다. 읽는 속도를 잴 수 없는 자리라 결과에는 넣지 않는다.
@@ -63,7 +64,7 @@ export default function Game({ foods, reply = false }) {
   const start = ({ food, partner } = {}) => {
     const skip = recent(readLog(), names);
     const queue = food ? shuffle(food.shops.map(s => s.name)) : partner ? shuffle(partner.map(x => x.n)) : shuffle(names.filter(n => !skip.includes(n))).slice(0, DECK);
-    const warm = speed.current || read(WARMED) ? [] : shuffle(WARM.filter(n => n !== FIRST)).slice(0, 2);
+    const warm = speed.current || read(WARMED) ? [] : shuffle(WARM.filter(n => n !== FIRST)).slice(0, landing ? 1 : 2);
     loadGlyphs([...warm, ...queue]);
     if (view === 'home') history.pushState(null, '', location.href); // 뒤로 가기를 누르면 사이트를 나가지 않고 첫 화면으로 온다
     setPick(null);
@@ -120,11 +121,11 @@ export default function Game({ foods, reply = false }) {
         <h1>망설임 0.8초</h1>
         {old
           ? <Diary part="ask" {...{ log, names, week }} rate={(at, ok) => keep(rate(readLog(), at, ok))} />
-          : <p className="lead">기숙사 저녁 6시, 배달 앱만 10분째라면 생각하지 말고 누르세요.</p>}
+          : <><p className="lead">손가락이 망설인 시간으로 진짜&nbsp;먹고&nbsp;싶은 저녁을 찾아 드려요.</p><p>기숙사 저녁 6시, 배달 앱만 10분째라면 생각하지 말고 누르세요.</p></>}
         <div className="stage"><div className="word">{FIRST}</div></div>
         <div className="ans" role="group" aria-label={`${FIRST}, 누르면 바로 시작해요`}><button onClick={() => start()}><kbd aria-hidden="true">←</kbd>별로</button><button className="yes" onClick={() => start()}>좋아<kbd aria-hidden="true">→</kbd></button></div>
       </div>
-      <p className="after">누르면 바로 시작해요. 음식 {DECK}장, 30초면 손가락이 망설인 시간으로 <b>진짜 먹고 싶은 저녁</b>을 찾아 드려요.</p>
+      <p className="after">누르면 바로 시작해요. 음식 {DECK}장, 30초면 끝나요. <b>별로라면서 손이 멈춘 음식</b>은 한 번 더 물어봐요.</p>
       <p>고른 음식은 다음 날까지 카드에서 빠져요. 내일 저녁에 다시 오면 잘 골랐는지 물어볼게요.</p>
       <Send label="‘아무거나’라는 친구에게 보내기" text="아무거나 말고 이거 8장만 눌러 줘. 진짜 먹고 싶은 게 나와" path="/ask" />
       {old ? <Diary {...{ log, names, week }} wipe={() => keep([])} /> : <Example foods={foods} />}

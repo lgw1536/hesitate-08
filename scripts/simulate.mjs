@@ -18,5 +18,5 @@ function trial({ sd, warm, pull }) {
 
 const rate = (o, ok) => { let n = 0; for (let k = 0; k < PEOPLE; k++) n += ok(trial(o)); return (100 * n / PEOPLE).toFixed(0) + '%'; };
 console.log('손 풀기 | 들쭉날쭉 | 한 번만 물으면 오판 | 두 번 물으면 오판 | 0.9초 끌린 음식을 찾음');
-for (const warm of [2, 0]) for (const sd of [.25, .35, .45])
+for (const warm of [2, 1, 0]) for (const sd of [.25, .35, .45])
   console.log([warm + '장', sd, rate({ sd, warm, pull: 0 }, r => r.once), rate({ sd, warm, pull: 0 }, r => !!r.found), rate({ sd, warm, pull: 900 }, r => r.found === '음식0')].join(' | '));
