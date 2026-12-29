@@ -10,7 +10,7 @@ export default function Why({ foods, food, doubt, why, tell }) {
       <h2>{doubt ? '뭐가 걸려서 별로라고 했어요?' : '걸리는 게 하나 있다면요?'}</h2>
       <div className="chips">{WORRIES.map(x => <button key={x.key} aria-pressed={why === x.key} onClick={() => tell(x.key)}>{x.name}</button>)}</div>
       <div role="status">{w && <p>
-        <b>AI의 답 {answers}개 중 {w.told}은 {w.count ? `${w.count}개뿐이에요.` : '하나도 없어요.'}</b>
+        <b>이번 주 AI의 답 {answers}개 중 {w.told}은 {w.count ? `${w.count}개뿐이에요.` : '하나도 없어요.'}</b>
         {w.only ? ` 모두 ${w.only} 가게를 물었을 때예요.` : w.count > 0 && ` ${un(food.name)} ${food.ais.length}개 중 ${food.said[w.key]}개예요.`}
         {w.tip && ` ${w.tip}`} <Source href={food.source}>GenRank {food.name} 질문</Source>
       </p>}</div>

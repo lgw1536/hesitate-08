@@ -79,8 +79,8 @@ export default function Result({ foods, names, res, pick, choose, why, tell, top
       {!pick && !x && !both && r.unsure && <><h2 className="stop">{r.unsure.n} 앞에서 멈칫했어요</h2><Held t={r.unsure.t} /></>}
       {!pick && r.unsure && <p><b>{un(r.unsure.n)}</b> 좋다고 하면서도 {sec(r.unsure.t)} 멈췄어요. 가격이나 배달이 걸렸다면, 진짜 먹고 싶은 건 이쪽일 수도 있어요.</p>}
       {!pick && more.map(q => <p key={q.n}><b>{q.n}</b>도 별로라고 했지만 {sec(q.t)} 망설였어요. {q.again.like ? '다시 물으니 좋다고 했어요.' : '다시 물어도 망설였어요.'}</p>)}
-      {!pick && rest.length > 0 && <div><h3>끌린 다른 {food ? '가게' : '음식'}</h3><div className="chips">{rest.map(q => <button className="chip" key={q.n} onClick={() => choose(q.n)}>{q.n}</button>)}</div></div>}
-      {!pick && <><h3>내가 망설인 시간</h3><Bars rows={r.all} hit={x?.n} /></>}
+      {!pick && rest.length > 0 && <div><h2 className="sub">끌린 다른 {food ? '가게' : '음식'}</h2><div className="chips">{rest.map(q => <button className="chip" key={q.n} onClick={() => choose(q.n)}>{q.n}</button>)}</div></div>}
+      {!pick && <><h2 className="sub">내가 망설인 시간</h2><Bars rows={r.all} hit={x?.n} /></>}
       {food ? <ShopVsAi food={food} name={pick || (x || first || r.all[0]).n} /> : !pick && <FoodVsAi foods={foods} all={r.all} shown={both ? [both.n] : x ? [x.n] : tie ? [y.n, z.n] : y && !r.close ? [y.n] : []} />}
       {pick && !answering && <p>내일 다시 오면 잘 골랐는지 물어볼게요.</p>}
       <div className="stack"><button className="btn" onClick={again}>{food ? '음식부터 다시 하기' : friend ? '같은 카드로 다시 하기' : '다른 음식으로 다시 하기'}</button><button className="btn plain" onClick={home}>처음으로</button></div>

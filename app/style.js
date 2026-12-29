@@ -44,7 +44,7 @@ h1, h2 {
 h1 { font-size: clamp(42px, 12.5vw, 76px); } /* 360px 휴대폰에서 45px */
 h1:focus { outline: none; }
 h2 { font-size: clamp(28px, 8vw, 42px); }
-h3 { font-size: 18px; margin: 34px 0 8px; }
+h3, .sub { font: bold 18px/1.6 var(--text); letter-spacing: 0; margin: 34px 0 8px; } /* 작은 제목. 화면마다 제목 단계가 건너뛰지 않게 h2에도 쓴다 */
 p { margin: 10px 0; }
 small { font-size: 13.5px; line-height: 1.55; }
 a { color: inherit; text-underline-offset: 3px; }
@@ -104,7 +104,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .map .none { padding: 4px 9px; background: var(--pop); color: var(--popink); } /* 흰색: 한 번도 안 나온 곳 */
 .map [aria-pressed='true'] { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .14em; }
 .found { min-height: 150px; }
-.found h3 { margin-top: 0; font-family: var(--big); font-weight: 400; font-size: 26px; line-height: 1.2; }
+.found .sub { margin-top: 0; font-family: var(--big); font-weight: 400; font-size: 26px; line-height: 1.2; }
 
 /* ---------- 버튼: 엄지로 누르기 좋게 높이 52px, 시작 버튼은 72px ---------- */
 .btn {
@@ -269,7 +269,6 @@ blockquote { margin: 0; padding: 14px 16px; background: var(--soft); border-radi
 .mine label b { font-family: var(--big); font-weight: 400; font-size: 26px; }
 .notice { margin: 0 0 20px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 10px; font-size: 15px; }
 .diary { margin-top: 40px; }
-.ask h3 { margin-top: 0; font-family: var(--big); font-weight: 400; font-size: 24px; line-height: 1.25; }
 .nav { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 28px; font-size: 15px; }
 .nav a { padding: 10px 0; }
 .foot { margin-top: 56px; padding-top: 16px; border-top: 2px solid var(--ink); }

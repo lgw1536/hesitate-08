@@ -22,7 +22,7 @@ export default async function MapPage() {
       <nav className="nav"><Link href="/">망설임 0.8초</Link><Link href="/foods">음식 목록</Link></nav>
       <MapSection foods={foods} as="h1" />
       <div className="stack"><Link className="btn main" href="/">나는 뭐 먹고 싶은지 고르러 가기</Link></div>
-      <h3>AI가 말한 가게를 지역별로 모두 보기</h3>
+      <h2 className="sub">AI가 말한 가게를 지역별로 모두 보기</h2>
       <ul className="ais">{[...SIDO, ...ABROAD].filter(r => map.count[r]).sort((a, b) => map.count[b] - map.count[a]).map(r => (
         <li key={r}><strong>{r} {map.count[r]}곳</strong>{foods.map(f => [f, map.shops.filter(s => s.region === r && s.food === f.name)]).filter(([, shops]) => shops.length).map(([f, shops]) => (
           <p key={f.slug}><b>{f.name}</b>{shops.map(s => s.name).join(', ')}</p>

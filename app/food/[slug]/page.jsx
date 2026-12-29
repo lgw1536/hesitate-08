@@ -45,18 +45,18 @@ export default async function Food({ params }) {
         <a className="btn" href={nearby(f.name)} target="_blank" rel="noopener">근처 {f.name} 찾기</a>
       </div>
       {spots.length > 0 && <>
-        <h3>어느 동네 가게를 말했을까요?</h3>
+        <h2 className="sub">어느 동네 가게를 말했을까요?</h2>
         <p>지역은 말하지 않고 물었어요. 이번 주에는 {spots.map(([r, n]) => `${r} ${n}곳`).join(', ')}이 나왔어요. 집 근처 가게는 위의 지도 검색이 더 빨라요. <Link href="/map">AI 맛집 지도 보기</Link></p>
         <p><Source href={f.source}>GenRank에서 AI의 답 읽기</Source></p>
       </>}
-      <h3>이번 주 AI가 맨 먼저 말한 곳</h3>
+      <h2 className="sub">이번 주 AI가 맨 먼저 말한 곳</h2>
       <ul className="ais">{f.ais.map(a => (
         <li key={a.name}><b>{a.name}</b>{a.first ? <strong>{a.first}</strong> : a.askedBack ? <>고르지 않고 되물었어요. &ldquo;{a.quote}&rdquo;</> : '가게 이름을 말하지 않았어요.'}</li>
       ))}</ul>
-      <h3>다시 물어도 그대로였던 가게</h3>
+      <h2 className="sub">다시 물어도 그대로였던 가게</h2>
       <p>같은 AI에게 {f.again.asked}번까지 다시 물었더니, AI들이 댄 가게 이름 {f.again.pairs}개 중 {f.again.once}개({changed(f.again)}%)는 한 번만 나왔어요. {f.steady.length ? '아래 가게는 물을 때마다 나왔어요.' : '물을 때마다 나온 가게는 없어요.'}</p>
       {f.steady.length > 0 && <ul className="ais">{f.steady.slice(0, 8).map(s => <li key={s.name}><strong>{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : s.name}</strong><b>{s.ais.join(', ')}</b></li>)}</ul>}
-      <h3>AI 답에 많이 나온 가게</h3>
+      <h2 className="sub">AI 답에 많이 나온 가게</h2>
       <ul className="rows">{f.shops.map(s => (
         <li className="row" key={s.name}><b>{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : s.name}</b><div className="track"><i style={{ width: `${Math.round(38 * s.count / f.trials)}%` }} /><span>{s.count}번</span></div></li>
       ))}</ul>

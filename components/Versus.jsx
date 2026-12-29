@@ -55,7 +55,7 @@ export function FoodVsAi({ foods, all, shown }) {
   const ai = [...seen].sort((a, b) => topRate(a) - topRate(b))[0], back = ai.ais.filter(a => a.askedBack).length, { name, count } = ai.shops[0];
   return (
     <>
-      <h3>{ai.name === me.n ? `나와 AI 모두 ${ai.name} 앞에서 가장 망설였어요` : `AI가 가장 망설인 카드는 ${yeyo(ai.name)}`}</h3>
+      <h2 className="sub">{ai.name === me.n ? `나와 AI 모두 ${ai.name} 앞에서 가장 망설였어요` : `AI가 가장 망설인 카드는 ${yeyo(ai.name)}`}</h2>
       <p>{!shown.includes(ai.name) && `${ai.name} 가게를 ${ai.trials}번 물었는데 가장 많이 나온 ${name}도 ${count}번이었어요. `}{back > 0 && `이번 주에는 AI ${ai.ais.length}개 중 ${back}개가 고르지 않고 되물었어요. `}<a href={`/food/${ai.slug}`}>AI가 뭐라고 했는지 보기</a></p>
       <p><Source href={ai.source}>출처: GenRank.com, {ai.name} 질문</Source></p>
     </>
@@ -69,7 +69,7 @@ export function ShopVsAi({ food, name }) {
   const n = shop.by.length;
   return (
     <>
-      <h3>{eul(name)} 말한 AI</h3>
+      <h2 className="sub">{eul(name)} 말한 AI</h2>
       <p>{n === 0 ? '이번 주에는 어느 AI도 말하지 않은 곳이에요.' : n === 1 ? `이번 주에는 ${shop.by[0]}만 말한 곳이에요. 다른 AI에게 물었다면 못 봤을 가게예요.` : n === said ? `이번 주에 가게를 말한 AI ${said}개가 모두 말한 곳이에요.` : `이번 주에는 AI ${said}개 중 ${n}개가 말한 곳이에요.`}{first.length > 0 && ` 맨 먼저 말한 건 ${first.join(', ')}.`}</p>
       {shop.best && <p>{shop.best.n === shop.best.of ? <><b>{shop.best.ai}</b>에게 {shop.best.of}번 물었더니 {shop.best.of}번 다 나왔어요. 다시 물어도 흔들리지 않은 가게예요.</> : <>같은 AI에게 다시 물으면 빠질 때가 있는 가게예요. 가장 자주 말한 {shop.best.ai}도 {shop.best.of}번 중 {shop.best.n}번이에요.</>}</p>}
       <p><a href={`/food/${food.slug}`}>AI들의 {food.name} 답 모두 보기</a></p>

@@ -23,7 +23,7 @@ export default function Diary({ part, log, names, week, rate, wipe }) {
     <div className="diary">
       {week && <p>지난번에 온 뒤로 AI의 답이 새로 나왔어요. 이번 주에 AI가 가장 못 고른 음식은 <a href={`/food/${week.slug}`}>{week.name}</a>{yeyo(week.name).slice(week.name.length)}.</p>}
       {log.length > 0 && <>
-        <h3>내 망설임 기록</h3>
+        <h2 className="sub">내 망설임 기록</h2>
         {n > 1 && <p>별로라고 해 놓고 {eul(name)} {n}번 골랐어요.</p>}
         {why && <p>메뉴 앞에서 가장 자주 걸린 건 <b>{yeyo(WORRIES.find(w => w.key === why.key).name)}</b>. 지금까지 {why.n}번이에요.</p>}
         <div className="rows">{log.slice(-3).reverse().map((x, k) => <div className="row" key={k}><b>{x.n}</b><div className="track"><span>{x.d}, {sec(x.t)} 망설이고 {x.like ? '좋아' : '별로'}{x.ok === undefined ? '' : x.ok ? ', 잘 고름' : ', 아쉬움'}</span></div></div>)}</div>

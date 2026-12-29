@@ -17,8 +17,8 @@ const AT = {
 const FAR = ['일본', '미국', '캐나다', '그 밖의 나라']; // 우리 동네로 기억하지 않는다
 export const HOMES = Object.keys(AT).filter(r => !FAR.includes(r)); // 결과 화면에서 우리 동네를 고를 때도 쓴다
 
-// first: 우리 동네를 아직 누르지 않은 사람에게 먼저 보여 줄 곳(제목에 나온, 한 곳도 없는 시도)
-export default function Where({ map, sources, first }) {
+// first: 우리 동네를 아직 누르지 않은 사람에게 먼저 보여 줄 곳(제목에 나온, 한 곳도 없는 시도), as: 지도 제목 바로 아래 단계의 제목
+export default function Where({ map, sources, first, as: Name }) {
   const [on, setOn] = useState(first || null);
   useEffect(() => { const mine = read(MINE); if (mine in AT) setOn(mine); }, []);
   const tap = r => { setOn(r); if (HOMES.includes(r)) write(MINE, r); };
@@ -34,12 +34,12 @@ export default function Where({ map, sources, first }) {
         {!on && <p>누른 동네에서 AI가 말한 가게가 여기에 나와요.</p>}
         {on && n === 0 && !map.zero.includes(on) && <p>AI의 답에 {on} 이야기는 나왔지만, 가게로 셀 수 있는 이름은 없었어요.</p>}
         {map.zero.includes(on) && <>
-          <h3>{on}, 한 곳도 없어요</h3>
+          <Name className="sub">{on}, 한 곳도 없어요</Name>
           <p>AI의 답 {map.answers}개를 다 읽어도 {on} 가게는 없었어요. {eul(on)} 말하지 않으면 AI는 {on}에 맛집이 없는 것처럼 답해요.</p>
           <Send label="친구 동네는 몇 곳인지 물어보기" text={`AI한테 맛집 물어보면 ${un(on)} 0곳이래. 너희 동네는 몇 곳이야?`} path="/map" />
         </>}
         {n > 0 && <>
-          <h3>{on} {n}곳</h3>
+          <Name className="sub">{on} {n}곳</Name>
           {foods.map(f => <p key={f.name}><b>{f.name}</b> {f.shops.slice(0, 8).map(s => s.name).join(', ')}{f.shops.length > 8 && ` 외 ${f.shops.length - 8}곳`} <Source href={f.source}>GenRank 답 보기</Source></p>)}
           <Send label="친구 동네는 몇 곳인지 물어보기" text={`AI한테 맛집 물어보면 ${un(on)} ${n}곳이래. 너희 동네는 몇 곳이야?`} path="/map" />
         </>}
