@@ -108,7 +108,7 @@ GET https://www.genrank.com/api/v2/questions/results?language=ko&slugs=japanese-
 | 360 x 640 | 279~354px | 422~640px | 438~490px | 없음 |
 | 360 x 780 | 333~408px | 530~780px | 438~490px | 없음 |
 | 390 x 844 | 366~448px | 594~844px | 416~468px | 없음 |
-| 430 x 932 | 412~502px | 682~932px | 396~448px | 없음 |
+| 430 x 932 | 412~502px | 682~932px | 422~474px | 없음 |
 
 배포된 사이트에서 한 판을 눌러 잰 값입니다(`node scripts/phone.mjs`). 느린 4G 휴대폰을 흉내 낸 Lighthouse로 재면 접근성, 권장사항, 검색이 모두 100점이고, 가장 큰 글자가 1.6초에 보이고, 여는 동안 화면이 밀리지 않습니다(CLS 0).
 
