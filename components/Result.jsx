@@ -7,8 +7,8 @@ import Bars from './Bars.jsx';
 import Held from './Held.jsx';
 import Share, { CopyName, Reply } from './Share.jsx';
 import { AiToo, TieBreak, FoodVsAi, ShopVsAi, FarFromMe } from './Versus.jsx';
+import { nearby } from '../lib/share.js';
 
-const map = q => `https://map.naver.com/p/search/${encodeURIComponent(q)}`;
 const took = t => (t < 50 ? '망설임 없이 눌렀어요.' : `${sec(t)} 걸렸어요.`);
 
 // food: 가게를 고른 결과면 그 음식, friend: 같은 카드를 먼저 고른 친구, reply: 친구에게 답을 보내러 왔다.
@@ -33,7 +33,7 @@ export default function Result({ foods, names, res, pick, choose, topRef, food, 
     <div className="stack">
       {answering && <Reply {...{ pick, res, names }} />}
       {chosen && !chosen.local && <button className={'btn' + (answering ? '' : ' main')} onClick={() => shop(chosen)}>{chosen.name} 가게도 골라 보기</button>}
-      <a className={'btn' + (answering || (chosen && !chosen.local) ? '' : ' main')} href={map(pick)} target="_blank" rel="noopener">{food ? `${pick} 지도에서 찾기` : `근처 ${pick} 찾기`}</a>
+      <a className={'btn' + (answering || (chosen && !chosen.local) ? '' : ' main')} href={nearby(pick)} target="_blank" rel="noopener">{food ? `${pick} 지도에서 찾기` : `근처 ${pick} 찾기`}</a>
       {chosen?.local && <button className="btn" onClick={() => shop(chosen)}>AI가 말한 {chosen.name} 가게로 골라 보기</button>}
       {food && <CopyName name={pick} />}
       <Share {...{ pick, res, names, food, all: r.all, hit: x?.n, reply: answering }} />

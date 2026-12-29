@@ -1,5 +1,6 @@
 import Bars from './Bars.jsx';
 import { AiToo } from './Versus.jsx';
+import { nearby } from '../lib/share.js';
 
 // 만든 사람이 2026년 12월 24일에 휴대폰으로 고른 실제 기록 가운데 다섯 장(시연 영상과 같다). 횟수는 GenRank 자료에서 읽는다.
 const REAL = [['족발', 2900, true], ['라멘', 2800, false], ['파스타', 900, false], ['돈가스', 800, true], ['햄버거', 300, true]];
@@ -12,6 +13,8 @@ export default function Example({ foods }) {
       <Bars rows={REAL.map(([n, t, like]) => ({ n, t, like }))} hit="라멘" />
       <AiToo foods={foods} name="라멘" mine />
       <p>네모 하나가 AI에게 라멘 가게를 한 번 물은 거예요. 채운 네모가 적을수록 AI도 망설인 거예요.</p>
+      <p>라멘으로 정하면 가게 찾기로 바로 이어져요.</p>
+      <ul className="chips"><li><a href={nearby('라멘')} target="_blank" rel="noopener">근처 라멘 찾기</a></li><li><a href="/?shop=ramen">라멘 가게도 골라 보기</a></li></ul>
     </div>
   );
 }

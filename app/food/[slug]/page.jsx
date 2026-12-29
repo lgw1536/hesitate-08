@@ -8,6 +8,7 @@ import { FOODS, findFood } from '../../../lib/foods.js';
 import { mapOf } from '../../../lib/region.js';
 import { byHesitation, changed } from '../../../lib/summarize.js';
 import { stick, un } from '../../../lib/korean.js';
+import { nearby } from '../../../lib/share.js';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -40,7 +41,7 @@ export default async function Food({ params }) {
       <p>음식 {foods.length}가지 중 AI가 {rank}번째로 못 고르는 음식이에요. 이번 주에 나온 가게 {f.week1.total}곳 중 <b>{f.week1.total - f.week1.shared}곳은 AI 하나만 말했어요.</b></p>
       <div className="stack">
         <a className="btn main" href={`/?shop=${slug}`}>나는 어떤 {f.name} 가게에 끌릴까?</a>
-        <a className="btn" href={`https://map.naver.com/p/search/${encodeURIComponent(f.name)}`} target="_blank" rel="noopener">근처 {f.name} 찾기</a>
+        <a className="btn" href={nearby(f.name)} target="_blank" rel="noopener">근처 {f.name} 찾기</a>
       </div>
       {spots.length > 0 && <>
         <h3>어느 동네 가게를 말했을까요?</h3>
