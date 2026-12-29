@@ -1,0 +1,16 @@
+# 6시간마다 모든 주소를 열어, 처음 연 사람도 이번 주 자료를 보게 한다.
+name: visit
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/visit.mjs https://hesitate-08.vercel.app
+        continue-on-error: true
