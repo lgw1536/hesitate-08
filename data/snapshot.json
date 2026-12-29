@@ -276,7 +276,8 @@
    "price": 0,
    "solo": 0,
    "wait": 0,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 1
   }
  },
  {
@@ -494,7 +495,8 @@
    "price": 0,
    "solo": 0,
    "wait": 0,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 0
   }
  },
  {
@@ -704,7 +706,8 @@
    "price": 1,
    "solo": 3,
    "wait": 0,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 2
   }
  },
  {
@@ -934,7 +937,8 @@
    "price": 0,
    "solo": 2,
    "wait": 0,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 0
   }
  },
  {
@@ -1136,7 +1140,8 @@
    "price": 2,
    "solo": 2,
    "wait": 1,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 0
   }
  },
  {
@@ -1342,7 +1347,8 @@
    "price": 0,
    "solo": 3,
    "wait": 0,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 4
   }
  },
  {
@@ -1547,7 +1553,8 @@
    "price": 0,
    "solo": 0,
    "wait": 0,
-   "kcal": 5
+   "kcal": 5,
+   "delivery": 2
   }
  },
  {
@@ -1759,7 +1766,8 @@
    "price": 1,
    "solo": 1,
    "wait": 2,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 0
   }
  },
  {
@@ -1963,7 +1971,8 @@
    "price": 2,
    "solo": 0,
    "wait": 2,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 0
   },
   "where": [
    {
@@ -2418,7 +2427,8 @@
    "price": 2,
    "solo": 0,
    "wait": 3,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 0
   },
   "where": [
    {
@@ -2864,7 +2874,8 @@
    "price": 1,
    "solo": 0,
    "wait": 4,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 0
   },
   "where": [
    {
@@ -3204,7 +3215,8 @@
    "price": 1,
    "solo": 0,
    "wait": 3,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 0
   },
   "where": [
    {
@@ -3608,7 +3620,8 @@
    "price": 4,
    "solo": 1,
    "wait": 0,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 0
   },
   "where": [
    {
@@ -4012,7 +4025,8 @@
    "price": 0,
    "solo": 1,
    "wait": 0,
-   "kcal": 0
+   "kcal": 0,
+   "delivery": 0
   },
   "where": [
    {
