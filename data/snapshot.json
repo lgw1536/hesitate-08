@@ -270,7 +270,14 @@
     "askedBack": false,
     "quote": null
    }
-  ]
+  ],
+  "said": {
+   "fee": 0,
+   "price": 0,
+   "solo": 0,
+   "wait": 0,
+   "kcal": 0
+  }
  },
  {
   "slug": "burger",
@@ -481,7 +488,14 @@
     "askedBack": false,
     "quote": null
    }
-  ]
+  ],
+  "said": {
+   "fee": 0,
+   "price": 0,
+   "solo": 0,
+   "wait": 0,
+   "kcal": 0
+  }
  },
  {
   "slug": "tteokbokki",
@@ -684,7 +698,14 @@
     "askedBack": false,
     "quote": null
    }
-  ]
+  ],
+  "said": {
+   "fee": 0,
+   "price": 1,
+   "solo": 3,
+   "wait": 0,
+   "kcal": 0
+  }
  },
  {
   "slug": "pizza",
@@ -907,7 +928,14 @@
     "askedBack": false,
     "quote": null
    }
-  ]
+  ],
+  "said": {
+   "fee": 0,
+   "price": 0,
+   "solo": 2,
+   "wait": 0,
+   "kcal": 0
+  }
  },
  {
   "slug": "malatang",
@@ -1102,7 +1130,14 @@
     "askedBack": false,
     "quote": null
    }
-  ]
+  ],
+  "said": {
+   "fee": 0,
+   "price": 2,
+   "solo": 2,
+   "wait": 1,
+   "kcal": 0
+  }
  },
  {
   "slug": "jokbal",
@@ -1301,7 +1336,14 @@
     "askedBack": false,
     "quote": null
    }
-  ]
+  ],
+  "said": {
+   "fee": 0,
+   "price": 0,
+   "solo": 3,
+   "wait": 0,
+   "kcal": 0
+  }
  },
  {
   "slug": "salad",
@@ -1499,7 +1541,14 @@
     "askedBack": false,
     "quote": null
    }
-  ]
+  ],
+  "said": {
+   "fee": 0,
+   "price": 0,
+   "solo": 0,
+   "wait": 0,
+   "kcal": 5
+  }
  },
  {
   "slug": "sushi",
@@ -1704,7 +1753,14 @@
     "askedBack": false,
     "quote": null
    }
-  ]
+  ],
+  "said": {
+   "fee": 0,
+   "price": 1,
+   "solo": 1,
+   "wait": 2,
+   "kcal": 0
+  }
  },
  {
   "slug": "gukbap",
@@ -1902,6 +1958,13 @@
     "quote": null
    }
   ],
+  "said": {
+   "fee": 0,
+   "price": 2,
+   "solo": 0,
+   "wait": 2,
+   "kcal": 0
+  },
   "where": [
    {
     "name": "1953형제돼지국밥 본점",
@@ -2350,6 +2413,13 @@
     "quote": null
    }
   ],
+  "said": {
+   "fee": 0,
+   "price": 2,
+   "solo": 0,
+   "wait": 3,
+   "kcal": 0
+  },
   "where": [
    {
     "name": "홍명",
@@ -2789,6 +2859,13 @@
     "quote": null
    }
   ],
+  "said": {
+   "fee": 0,
+   "price": 1,
+   "solo": 0,
+   "wait": 4,
+   "kcal": 0
+  },
   "where": [
    {
     "name": "톤쇼우 광안점",
@@ -3122,6 +3199,13 @@
     "quote": null
    }
   ],
+  "said": {
+   "fee": 0,
+   "price": 1,
+   "solo": 0,
+   "wait": 3,
+   "kcal": 0
+  },
   "where": [
    {
     "name": "잇텐고",
@@ -3519,6 +3603,13 @@
     "quote": null
    }
   ],
+  "said": {
+   "fee": 0,
+   "price": 4,
+   "solo": 1,
+   "wait": 0,
+   "kcal": 0
+  },
   "where": [
    {
     "name": "오스테리아 오르조",
@@ -3916,6 +4007,13 @@
     "quote": null
    }
   ],
+  "said": {
+   "fee": 0,
+   "price": 0,
+   "solo": 1,
+   "wait": 0,
+   "kcal": 0
+  },
   "where": [
    {
     "name": "저스트 스테이크",

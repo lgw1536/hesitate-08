@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { daysAgo, toAsk, recent, rate } from '../lib/diary.js';
+import { daysAgo, toAsk, recent, rate, oftenWhy } from '../lib/diary.js';
 
 const now = new Date(2026, 11, 24, 18, 0).getTime(), H = 3600000;
 
@@ -23,4 +23,10 @@ test('음식과 가게를 이어 골랐으면 한 번만 묻고, 여러 번 골�
   assert.equal(log.filter(x => x.ok !== undefined && !x.same).length, 1);
   const names = Array.from({ length: 14 }, (_, k) => '음식' + k);
   assert.deepEqual(recent(names.slice(0, 9).map((n, k) => ({ n, at: now - (10 - k) * 60000 })), names, now), ['음식8', '음식7', '음식6', '음식5']);
+});
+
+test('두 번 이상 걸린 까닭만 가장 자주 걸린 것으로 알린다', () => {
+  assert.equal(oftenWhy([]), null);
+  assert.equal(oftenWhy([{ n: '라멘', why: 'fee' }, { n: '치킨', why: 'price' }, { n: '국밥' }]), null);
+  assert.deepEqual(oftenWhy([{ n: '라멘', why: 'fee' }, { n: '치킨', why: 'price' }, { n: '피자', why: 'fee' }]), { key: 'fee', n: 2 });
 });

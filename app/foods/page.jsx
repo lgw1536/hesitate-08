@@ -2,9 +2,9 @@ import Link from 'next/link';
 import Foot from '../../components/Foot.jsx';
 import Notice from '../../components/Notice.jsx';
 import Source, { Sources } from '../../components/Source.jsx';
-import Spread from '../../components/Spread.jsx';
+import Spread, { Wall } from '../../components/Spread.jsx';
 import { getFoods } from '../../lib/genrank.js';
-import { byHesitation, topRate, weekFacts } from '../../lib/summarize.js';
+import { byHesitation, changed, topRate, weekFacts } from '../../lib/summarize.js';
 
 export const revalidate = 3600;
 export const metadata = {
@@ -15,7 +15,7 @@ export const metadata = {
 };
 
 export default async function Foods() {
-  const { foods, live, notice } = await getFoods(), order = byHesitation(foods), facts = weekFacts(foods), L = facts.local;
+  const { foods, live, notice } = await getFoods(), order = byHesitation(foods), facts = weekFacts(foods), L = facts.local, A = L.again;
   return (
     <main className="wrap">
       <Notice text={notice} />
@@ -35,8 +35,10 @@ export default async function Foods() {
         <Sources label="센 GenRank 질문:" foods={foods} />
       </section>
       <section className="about">
-        <h2>물을 때마다 나온 동네 가게</h2>
-        <p>같은 AI에게 {L.again.asked}번까지 다시 물어도 빠지지 않은 가게예요.</p>
+        <h2>AI에게 {A.same ? `${A.asked}번` : '여러 번'} 물으면 동네&nbsp;맛집 {changed(A)}%는 한&nbsp;번만 나와요</h2>
+        <p>같은 AI에게 4주 동안 {L.foods.map(f => f.name).join(', ')} 맛집을 똑같이 {A.same ? `${A.asked}번씩` : '여러 번'} 물었더니, AI들이 댄 가게 이름 {A.pairs}개 중 <b>{A.once}개는 딱 한 번만 나왔어요.</b> 물을 때마다 나온 가게는 {A.every}개뿐이에요.</p>
+        <Wall again={A} />
+        <p>네모 하나가 AI 하나가 말한 가게 하나예요. 물을 때마다 나온 가게만 채웠고, 이름은 아래에 있어요.</p>
         <Spread foods={L.foods} />
       </section>
       <Foot week={order[0].week} live={live} />

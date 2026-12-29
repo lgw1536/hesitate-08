@@ -5,15 +5,16 @@ import Source from './Source.jsx';
 import { HOMES, MINE } from './Where.jsx';
 import { read, write } from '../lib/store.js';
 
-// 음식을 정한 뒤 가게는 근처 지도에서 찾게 하는 까닭: AI가 말한 가게 가운데 우리 동네는 몇 곳인지. 지도에서 누른 동네가 있으면 그곳부터 보여 준다.
-export function FarFromMe({ food }) {
+// 동네에서 먹는 음식을 정했을 때: AI가 말한 가게 가운데 우리 동네는 몇 곳인지 알려 주고, 그 가게들로 골라 보게 한다. 지도에서 누른 동네가 있으면 그곳부터 보여 준다.
+export function FarFromMe({ food, go }) {
   const [mine, setMine] = useState(() => read(MINE) || ''), total = Object.entries(food.places).reduce((n, [r, k]) => n + (r === '모름' ? 0 : k), 0);
   const pick = r => { write(MINE, r); setMine(r); };
   return (
     <div className="mine">
-      <p>AI가 이번 주에 말한 {food.name} 가게 {total}곳 중 <b>{food.places['서울'] || 0}곳이 서울</b>이에요. 우리 동네는 몇 곳일까요?</p>
+      <h3>AI가 말한 {food.name} 가게</h3>
+      <p>이번 주에 말한 {total}곳 중 <b>{food.places['서울'] || 0}곳이 서울</b>이에요. 우리 동네는 몇 곳일까요? <Source href={food.source}>GenRank {food.name} 질문</Source></p>
       <label><select value={mine} onChange={e => pick(e.target.value)} aria-label="우리 동네"><option value="" disabled>우리 동네 고르기</option>{HOMES.map(r => <option key={r}>{r}</option>)}</select>{mine && <b role="status">{food.places[mine] || 0}곳</b>}</label>
-      <Source href={food.source}>GenRank {food.name} 질문</Source>
+      <div className="stack"><button className="btn" onClick={go}>AI가 말한 가게로 골라 보기</button></div>
     </div>
   );
 }

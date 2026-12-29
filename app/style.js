@@ -222,6 +222,12 @@ a { color: inherit; text-underline-offset: 3px; }
 @keyframes show { from { opacity: 0; } }
 body[data-view='result'] .about { display: none; }
 
+/* ---------- 정한 뒤: 뭐가 걸렸는지 누르면 칸이 글자색으로 차고, 바로 아래의 흰 버튼이 그것에 맞춰 바뀐다 ---------- */
+.why h2 { font-size: clamp(23px, 6.6vw, 30px); line-height: 1.2; margin-top: 18px; }
+.why [aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.mine h3 { margin-top: 30px; }
+blockquote { margin: 0; padding: 14px 16px; background: var(--soft); border-radius: 10px; }
+
 /* ---------- 목록과 자료 ---------- */
 .demo { margin: 48px 0 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; padding: 0; list-style: none; }

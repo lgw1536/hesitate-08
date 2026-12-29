@@ -4,6 +4,7 @@ import { sec, rago } from '../lib/korean.js';
 import { packDeck, packAnswer } from '../lib/hesitation.js';
 import { drawCard } from '../lib/card.js';
 import { send, copy, onPhone } from '../lib/share.js';
+import { askWell } from '../lib/worry.js';
 
 export function Send({ label, text, path, main }) {
   const [msg, setMsg] = useState('');
@@ -14,6 +15,12 @@ export function Send({ label, text, path, main }) {
 export function CopyName({ name }) {
   const [msg, setMsg] = useState('');
   return <><button className="btn" onClick={async () => setMsg(await copy(name, `${name}, 복사했어요. 배달 앱 검색창에 붙여 넣으세요.`))}>배달 앱에서 찾게 이름 복사하기</button>{msg && <p role="status">{msg}</p>}</>;
+}
+
+// 묻지 않으면 AI가 빼놓는 것(걸린 것, 내가 있는 곳)까지 묻는 말. 복사한 말을 그대로 보여 준다.
+export function CopyAsk({ food, why }) {
+  const [msg, setMsg] = useState(''), text = askWell(food, why);
+  return <><button className="btn" onClick={async () => setMsg(await copy(text, '복사했어요. 쓰던 AI에 붙여 넣으세요.'))}>AI에게 제대로 물어볼 말 복사하기</button>{msg && <div role="status"><p>{msg}</p>{msg !== text && <blockquote>{text}</blockquote>}</div>}</>;
 }
 
 // '아무거나' 대신 보내는 답. 받은 친구는 내가 망설인 시간을 띠로 보고, 같은 카드로 골라 볼 수 있다.

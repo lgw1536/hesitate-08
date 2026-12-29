@@ -32,6 +32,7 @@ export default function Game({ foods, reply = false }) {
   const [run, setRun] = useState(null);           // { queue, warm, food, partner }
   const [res, setRes] = useState([]);
   const [pick, setPick] = useState(null);
+  const [why, setWhy] = useState(null);           // 정한 음식 앞에서 걸렸다고 누른 것(lib/worry.js)
   const [log, setLog] = useState([]);
   const [week, setWeek] = useState(null);         // 지난번에 본 뒤로 새 주 자료가 나왔으면 이번 주에 AI가 가장 못 고른 음식
   const speed = useRef(null), top = useRef(null);
@@ -67,7 +68,7 @@ export default function Game({ foods, reply = false }) {
     const warm = speed.current || read(WARMED) ? [] : shuffle(WARM.filter(n => n !== FIRST)).slice(0, landing ? 1 : 2);
     loadGlyphs([...warm, ...queue]);
     if (view === 'home') history.pushState(null, '', location.href); // 뒤로 가기를 누르면 사이트를 나가지 않고 첫 화면으로 온다
-    setPick(null);
+    setPick(null); setWhy(null);
     setRun({ queue, warm, food, partner, id: Date.now() });
     setView('play');
   };
@@ -81,13 +82,14 @@ export default function Game({ foods, reply = false }) {
   const choose = n => {
     const x = res.find(r => r.n === n), d = new Date();
     const next = [...readLog(), { n, like: x.like, t: x.t, at: d.getTime(), d: `${d.getMonth() + 1}월 ${d.getDate()}일` }];
-    writeLog(next); setLog(next); setPick(n);
+    writeLog(next); setLog(next); setPick(n); setWhy(null);
   };
+  const tell = key => { setWhy(key); keep(readLog().map((x, k, all) => (k === all.length - 1 ? { ...x, why: key } : x))); };
   const keep = next => { writeLog(next); setLog(next); };
 
   if (view === 'play') return <Play key={run.id} run={run} speed={speed.current ?? SLOWEST} onDone={finish} onQuit={reply ? () => setView('home') : home} />;
   if (view === 'result') return (
-    <Result {...{ foods, names, res, pick, choose, reply, home }} topRef={top} food={run.food} friend={run.partner}
+    <Result {...{ foods, names, res, pick, choose, why, tell, reply, home }} topRef={top} food={run.food} friend={run.partner}
       again={() => start({ partner: run.partner })} shop={food => start({ food })} />
   );
   if (reply) return (
@@ -125,7 +127,7 @@ export default function Game({ foods, reply = false }) {
         <div className="stage"><div className="word">{FIRST}</div></div>
         <div className="ans" role="group" aria-label={`${FIRST}, 누르면 바로 시작해요`}><button onClick={() => start()}><kbd aria-hidden="true">←</kbd>별로</button><button className="yes" onClick={() => start()}>좋아<kbd aria-hidden="true">→</kbd></button></div>
       </div>
-      <p className="after">누르면 바로 시작해요. 음식 {DECK}장, 30초면 끝나요. <b>별로라면서 손이 멈춘 음식</b>은 한 번 더 물어봐요.</p>
+      <p className="after"><b>입맛 거짓말 탐지기예요.</b> 별로라면서 손이 멈춘 음식은 한 번 더 물어봐요. 누르면 바로 시작하고, 음식 {DECK}장에 30초면 끝나요.</p>
       <p>고른 음식은 다음 날까지 카드에서 빠져요. 내일 저녁에 다시 오면 잘 골랐는지 물어볼게요.</p>
       <Send label="‘아무거나’라는 친구에게 보내기" text="아무거나 말고 이거 8장만 눌러 줘. 진짜 먹고 싶은 게 나와" path="/ask" />
       {old ? <Diary {...{ log, names, week }} wipe={() => keep([])} /> : <Example foods={foods} />}
