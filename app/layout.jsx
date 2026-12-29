@@ -6,7 +6,7 @@ import css from './style.js';
 const big = Black_Han_Sans({ weight: '400', preload: false, variable: '--f-big' });
 const text = IBM_Plex_Sans_KR({ weight: ['400', '600'], preload: false, variable: '--f-text' });
 
-const title = '망설임 0.8초: 뭐 먹을지 모를 때 진짜 끌리는 음식 찾기';
+const title = '망설임 0.8초: 별로라고 눌러도 들키는 오늘 저녁 메뉴';
 const description = '입맛 거짓말 탐지기예요. 별로라고 눌러도 손가락이 멈춘 시간을 재서 사실은 끌리는 메뉴와 가게를 찾아 드려요. AI는 같은 음식 앞에서 얼마나 망설였는지도 보여 드려요.';
 
 export const metadata = {
