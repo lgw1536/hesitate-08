@@ -28,6 +28,7 @@ body {
   overflow-x: clip;
   word-break: keep-all; /* 한국어를 낱말 가운데에서 끊지 않는다 */
   overflow-wrap: anywhere; /* 긴 가게 이름이 360px 화면 밖으로 나가지 않게 한다 */
+  -webkit-tap-highlight-color: transparent; /* 누를 때 뜨는 파란 네모를 없앤다. 대신 아래 :active에서 누른 곳이 옅어진다 */
 }
 .wrap { max-width: 640px; margin: auto; padding: 28px 20px 40px; }
 .wrap > section { margin-top: 56px; }
@@ -98,7 +99,6 @@ a { color: inherit; text-underline-offset: 3px; }
   white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
 }
 .map sup { font: 600 max(13px, .28em)/1 var(--text); vertical-align: super; margin-left: .12em; }
 .map .none { padding: 4px 9px; background: var(--pop); color: var(--popink); } /* 흰색: 한 번도 안 나온 곳 */
@@ -121,12 +121,12 @@ a { color: inherit; text-underline-offset: 3px; }
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation; /* 두 번 눌러도 화면이 확대되지 않는다 */
-  -webkit-tap-highlight-color: transparent;
 }
 .btn.main { background: var(--pop); color: var(--popink); border-color: var(--pop); }
 .btn.go { min-height: 72px; font-size: 21px; text-align: center; }
 .btn.plain { border: 0; padding-left: 0; font-size: 15px; text-decoration: underline; width: auto; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+a:active, button:active { opacity: .7; } /* 누르는 동안만 옅어져서 눌린 것을 안다 */
 .stack { display: grid; gap: 10px; margin: 22px 0 6px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .two .btn { text-align: center; }
@@ -163,7 +163,6 @@ a { color: inherit; text-underline-offset: 3px; }
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
 }
 .ans .yes { background: var(--pop); color: var(--popink); }
 .ans kbd { font: 600 .6em var(--text); opacity: .7; margin: 0 .5em; }
