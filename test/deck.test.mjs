@@ -33,6 +33,12 @@ test('나와 AI가 함께 망설인 음식, 나만 망설인 음식을 가른다
   assert.deepEqual([r.ai, r.both, r.me].map(xs => xs.map(x => x.n)), [['라멘', '국밥'], ['라멘'], ['족발']]);
 });
 
+test('내가 망설였는지는 결과와 같은 기준(평소의 1.5배, 0.3초 이상)으로 본다', () => {
+  const quick = ['돈가스', '피자', '초밥', '짜장면', '햄버거'].map(n => ({ n, t: 200 })), all = [...foods, ...quick.map(x => food(x.n, 7))];
+  const r = alike(all, [{ n: '라멘', t: 1800 }, { n: '족발', t: 1800 }, { n: '국밥', t: 300 }, ...quick]);
+  assert.deepEqual([r.both, r.me].map(xs => xs.map(x => x.n)), [['라멘'], ['족발']]);
+});
+
 test('모두 빨리 눌렀으면 망설였다고 하지 않고, 자리를 비운 카드와 가게 카드는 뺀다', () => {
   const quick = alike(foods, [{ n: '라멘', t: 290 }, { n: '족발', t: 100 }, { n: '치킨', t: 0 }]);
   assert.deepEqual([quick.ai.length, quick.both, quick.me], [1, [], []]);
