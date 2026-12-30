@@ -1,0 +1,31 @@
+# 올릴 때마다 휴대폰 다섯 크기로 모든 화면을 열고 한 판을 눌러 본다. 하나라도 넘치거나 가려지면 실패한다(규칙은 scripts/phone.mjs).
+name: phone
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '40 1 * * *' # 매주 새 자료가 나와 음식과 가게 이름이 바뀌어도 넘치지 않는지 날마다 본다
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live: # 배포된 사이트
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps --only-shell chromium
+      - run: node scripts/phone.mjs https://hesitate-08.vercel.app ${{ github.event_name == 'push' && github.sha || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash # 표로 넘겨도 실패는 실패로 남게(pipefail)
+  no-key: # 키가 없어 저장해 둔 자료로 열린 사이트. GenRank API가 멈췄을 때와 같은 화면이다
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm test && npx next build
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps --only-shell chromium
+      - run: |
+          npx next start &
+          timeout 60 bash -c 'until curl -sf http://localhost:3000 > /dev/null; do sleep 1; done'
+          node scripts/phone.mjs http://localhost:3000 | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

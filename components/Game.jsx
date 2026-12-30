@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { shuffle, unpackDeck, unpackAnswer, SLOWEST } from '../lib/hesitation.js';
 import { byHesitation } from '../lib/summarize.js';
+import { deal } from '../lib/deck.js';
 import { recent, rate } from '../lib/diary.js';
 import { read, write, readLog, writeLog } from '../lib/store.js';
 import Play from './Play.jsx';
@@ -61,10 +62,10 @@ export default function Game({ foods, reply = false }) {
     return () => removeEventListener('keydown', key);
   }, [landing]);
 
-  // food: 그 음식의 가게 카드로, partner: 친구와 같은 카드로, 둘 다 없으면 오늘 카드 8장으로 시작한다.
+  // food: 그 음식의 가게 카드로, partner: 친구와 같은 카드로, 둘 다 없으면 GenRank 자료로 뽑은 오늘 카드 8장(lib/deck.js)으로 시작한다.
   const start = ({ food, partner } = {}) => {
     const skip = recent(readLog(), names);
-    const queue = food ? shuffle(food.shops.map(s => s.name)) : partner ? shuffle(partner.map(x => x.n)) : shuffle(names.filter(n => !skip.includes(n))).slice(0, DECK);
+    const queue = food ? shuffle(food.shops.map(s => s.name)) : partner ? shuffle(partner.map(x => x.n)) : deal(foods, skip, DECK);
     const warm = speed.current || read(WARMED) ? [] : shuffle(WARM.filter(n => n !== FIRST)).slice(0, landing ? 1 : 2);
     loadGlyphs([...warm, ...queue]);
     if (view === 'home') history.pushState(null, '', location.href); // 뒤로 가기를 누르면 사이트를 나가지 않고 첫 화면으로 온다
@@ -128,7 +129,7 @@ export default function Game({ foods, reply = false }) {
         <div className="ans" role="group" aria-label={`${FIRST}, 누르면 바로 시작해요`}><button onClick={() => start()}><kbd aria-hidden="true">←</kbd>별로</button><button className="yes" onClick={() => start()}>좋아<kbd aria-hidden="true">→</kbd></button></div>
       </div>
       <p className="after"><b>입맛 거짓말 탐지기예요.</b> 별로라면서 손이 멈춘 음식은 한 번 더 물어봐요. 누르면 바로 시작하고, 음식 {DECK}장에 30초면 끝나요.</p>
-      <p>고른 음식은 다음 날까지 카드에서 빠져요. 내일 저녁에 다시 오면 잘 골랐는지 물어볼게요.</p>
+      <p>카드에는 이번 주에 AI가 바로 고른 음식과 AI도 망설인 음식을 섞어요. 고른 음식은 다음 날까지 빠지고, 내일 저녁에 다시 오면 잘 골랐는지 물어볼게요.</p>
       <Send label="‘아무거나’라는 친구에게 보내기" text="아무거나 말고 이거 8장만 눌러 줘. 진짜 먹고 싶은 게 나와" path="/ask" />
       {old ? <Diary {...{ log, names, week }} wipe={() => keep([])} /> : <Example foods={foods} />}
     </>

@@ -16,6 +16,7 @@ export const metadata = {
   alternates: { canonical: '/' },
   openGraph: { type: 'website', locale: 'ko_KR', siteName: '망설임 0.8초', title, description, images: ['/og/home.png'] },
   twitter: { card: 'summary_large_image' },
+  other: { commit: process.env.VERCEL_GIT_COMMIT_SHA || 'local' }, // 지금 열린 사이트가 어느 커밋인지. 휴대폰 시험(scripts/phone.mjs)이 이것을 보고 새 커밋이 배포되기를 기다린다
 };
 export const viewport = { viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ff8038' }, { media: '(prefers-color-scheme: dark)', color: '#1d0f08' }] };
 

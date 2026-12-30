@@ -64,7 +64,9 @@ a { color: inherit; text-underline-offset: 3px; }
 [data-early] .ans { opacity: .55; } /* 준비되기 전에 누른 것도 받았다고 알린다(components/Early.jsx) */
 [data-link] .first > :not(h1) { display: none; } /* 친구나 가게 링크로 왔으면 첫 카드를 보여 주지 않고 잠깐 기다린다 */
 [data-link] .first::after { content: '잠깐만요, 여는 중이에요.'; margin-top: 18px; }
-.notice + .first { min-height: calc(100svh - 168px); } /* 알림이 떠도 별로와 좋아가 첫 화면에 남는다 */
+.notice + .first { min-height: calc(100svh - 126px); } /* 알림이 떠도 별로와 좋아가 첫 화면에 남는다 */
+.notice + .first .stage { padding: 12px 0; }
+.notice + .first .ans button { min-height: min(28svh, 250px); }
 .first .lead + p { margin: 4px 0 0; text-wrap: balance; }
 .first .stage { padding: 20px 0; }
 .first .word { font-size: clamp(56px, 19vw, 116px); }
@@ -75,7 +77,13 @@ a { color: inherit; text-underline-offset: 3px; }
 .after { margin-top: 24px; font-size: 18px; }
 @media (max-height: 480px) { /* 휴대폰을 눕혔을 때도 두 버튼이 첫 화면에 남는다 */
   .wrap { padding-top: 12px; }
-  .first, .notice + .first { min-height: calc(100svh - 12px); }
+  .first { min-height: calc(100svh - 12px); }
+  .wrap > .notice { margin-bottom: 6px; padding: 5px 12px; font-size: 13px; }
+  .notice + .first { min-height: calc(100svh - 70px); }
+  .notice + .first h1 { font-size: 22px; }
+  .notice + .first .lead + p { display: none; }
+  .notice + .first .stage { padding: 0; }
+  .notice + .first .word { font-size: 32px; }
   .first h1 { font-size: 28px; }
   .first .lead { font-size: 17px; margin: 4px 0 0; }
   .first .lead + p { font-size: 14px; margin: 0; }
@@ -266,7 +274,7 @@ blockquote { margin: 0; padding: 14px 16px; background: var(--soft); border-radi
 .mine label { display: flex; align-items: center; gap: 14px; }
 .mine select { min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--bg); color: var(--ink); font: 600 17px/1.35 var(--text); }
 .mine label b { font-family: var(--big); font-weight: 400; font-size: 26px; }
-.notice { margin: 0 0 20px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 10px; font-size: 15px; }
+.notice { margin: 0 0 14px; padding: 9px 14px; border: 2px solid var(--ink); border-radius: 10px; font-size: 14px; line-height: 1.45; }
 .diary { margin-top: 40px; }
 .nav { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 28px; font-size: 15px; }
 .nav a { padding: 10px 0; }

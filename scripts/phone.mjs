@@ -1,19 +1,50 @@
-// 휴대폰 다섯 가지 크기로 화면을 열어 무엇이 어디에 놓이는지 잰다. 한 판을 직접 눌러 결과 화면도 잰다.
-// 그다음 화면이 보이자마자 '좋아'를 눌러도 시작하는지 본다(lib/early.js).
+// 휴대폰 다섯 크기로 모든 화면을 열고 한 판을 직접 눌러 보는 시험. 아래 규칙이 하나라도 깨지면 실패한다.
+//  1. 어느 화면도 가로로 넘치지 않는다.
+//  2. 첫 화면의 별로와 좋아는 화면 폭을 반씩 쓰고 스크롤 없이 보인다.
+//  3. 세워서 쓰는 크기에서는 결과의 정하기 버튼도 스크롤 없이 보인다.
+//  4. 버튼은 높이 44px 이상, 글자는 13px 이상이고, 글자와 바탕의 밝기 차이는 밝은 화면과 어두운 화면 모두 7:1 이상이다.
+//  5. 글꼴이 0.7초 늦게 와도 첫 화면이 밀리지 않는다(CLS 0.1 아래. 구글이 좋다고 보는 기준).
+//  6. 프로그램을 다 받기 전에 '좋아'를 눌러도 받아 두었다가 시작한다(lib/early.js).
 // 실행: npm install --no-save playwright && node scripts/phone.mjs https://hesitate-08.vercel.app
+// GitHub에 올릴 때마다 .github/workflows/phone.yml이 돌린다. 뒤에 커밋을 적으면 그 커밋이 배포될 때까지 기다렸다가 잰다.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
-const site = process.argv[2] || 'http://localhost:3000', PAGES = ['/', '/ask', '/map', '/foods', '/food/gukbap'];
-const PHONES = [[360, 640], [360, 780], [390, 844], [430, 932], [740, 360]];
+const site = process.argv[2] || 'http://localhost:3000', commit = process.argv[3], PAGES = ['/', '/ask', '/map', '/foods', '/food/gukbap'];
+const PHONES = [[360, 640], [360, 780], [390, 844], [430, 932], [740, 360]], FONT = /\.woff2/;
+const broken = [], must = (ok, text) => { if (!ok) broken.push(text); };
 
+// 배포된 사이트의 첫 HTML에는 어느 커밋인지 적혀 있다(app/layout.jsx).
+for (let tries = 40; commit && !(await (await fetch(site)).text()).includes(commit); tries--) {
+  if (!tries) throw new Error(`10분을 기다려도 ${commit}가 배포되지 않음`);
+  await new Promise(go => setTimeout(go, 15000));
+}
+
+// 화면에 지금 보이는 것을 모두 잰다.
+const measure = page => page.evaluate(() => {
+  const light = c => { const [r, g, b] = c.match(/[\d.]+/g).map(v => v / 255).map(v => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+  const ground = e => { for (; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (!/, 0\)$|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
+  const seen = e => e.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  const texts = [...document.querySelectorAll('body *')].filter(e => seen(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !e.closest('script, style, .held'));
+  const tone = texts.map(e => { const [a, b] = [light(getComputedStyle(e).color), light(ground(e))].sort((x, y) => y - x); return (a + .05) / (b + .05); });
+  return {
+    over: Math.max(0, document.documentElement.scrollWidth - innerWidth),
+    button: Math.min(...[...document.querySelectorAll('.btn, .ans button, .chips a, .chips button')].filter(e => seen(e) && !e.matches('.plain')).map(e => e.getBoundingClientRect().height)),
+    text: Math.min(...texts.map(e => parseFloat(getComputedStyle(e).fontSize))),
+    tone: Math.min(...tone),
+  };
+});
 // 위 끝과 아래 끝(px)
-const spans = (page, list) => page.evaluate(list => list.map(s => { const b = document.querySelector(s).getBoundingClientRect(); return `${Math.round(b.top)}~${Math.round(b.bottom)}`; }), list);
+const spans = (page, list) => page.evaluate(list => list.map(s => { const b = document.querySelector(s).getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), Math.round(b.width)]; }), list);
+const open = async (page, path) => {
+  await page.goto(site + path);
+  await page.locator('.foot').waitFor(); // 답을 불러오는 중인 화면이 아니라 다 열린 화면을 잰다
+  await page.evaluate(() => document.fonts.ready);
+};
 
-// 한 판: 다섯째 카드(라멘)에서 2초 멈췄다가 '별로', 다시 물으면 '좋아', 나머지는 0.4초쯤에 누른다.
-// 늘 같은 여덟 장이 나오게 난수를 고정한다.
+// 한 판: 넷째 카드에서 2초 멈췄다가 '별로', 다시 물으면 '좋아', 나머지는 0.4초쯤에 누른다. 늘 같은 여덟 장이 나오게 난수를 고정한다.
 async function play(page) {
-  await page.evaluate(() => { let s = 42; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; });
+  await page.evaluate(() => { Math.random = () => .999; });
   await page.locator('.first .ans .yes').tap();
   const seen = [];
   while (await page.evaluate(() => document.body.dataset.view) !== 'result') {
@@ -21,9 +52,9 @@ async function play(page) {
     if (!await card.waitFor({ timeout: 3000 }).then(() => true, () => false)) break;
     const name = await card.innerText().catch(() => null);
     if (!name) continue;
-    const again = seen.includes(name), slow = seen.length === 5 && !again;
+    const again = seen.includes(name), slow = seen.length === 4 && !again; // 첫 장은 손 푸는 카드
     await page.waitForTimeout(again ? 700 : slow ? 2000 : 400);
-    await page.locator('.play .ans button').nth(again || (seen.length > 1 && seen.length < 4) ? 1 : 0).tap();
+    await page.locator('.play .ans button').nth(again || seen.length === 3 || seen.length === 6 ? 1 : 0).tap();
     seen.push(name);
     await page.waitForFunction(n => document.querySelector('.play .word')?.innerText !== n, name, { timeout: 3000 }).catch(() => {});
   }
@@ -31,48 +62,74 @@ async function play(page) {
 }
 
 const browser = await chromium.launch();
-const rows = await Promise.all(PHONES.map(async ([width, height]) => {
-  const tab = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true }), page = await tab.newPage();
-  let over = 0, low = Infinity;
-  const look = async () => {
-    const m = await page.evaluate(() => ({
-      over: Math.max(0, document.documentElement.scrollWidth - innerWidth),
-      low: Math.min(...[...document.querySelectorAll('.btn, .ans button, .chips a, .chips button')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().height)),
-    }));
-    over = Math.max(over, m.over); low = Math.min(low, m.low);
-  };
+const phone = ([width, height], more) => browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, ...more });
+const rules = (m, where) => {
+  must(m.over === 0, `${where}: 가로로 ${m.over}px 넘침`);
+  must(m.button >= 44, `${where}: 버튼 높이 ${m.button}px`);
+  must(m.text >= 13, `${where}: 글자 ${m.text}px`);
+  must(m.tone >= 7, `${where}: 밝기 차이 ${m.tone.toFixed(1)}:1`);
+  return m;
+};
+
+const rows = Promise.all(PHONES.map(async ([width, height]) => {
+  const size = `${width} x ${height}${width > height ? ' (눕힘)' : ''}`, page = await (await phone([width, height])).newPage(), all = [];
+  await page.addInitScript(() => { window.shift = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+  await page.route(FONT, async file => { await new Promise(go => setTimeout(go, 700)); await file.continue(); });
+  await open(page, '/');
+  await page.waitForTimeout(300);
+  const shift = await page.evaluate(() => window.shift);
+  must(shift < .1, `${size}: 글꼴이 오면서 첫 화면이 밀림(CLS ${shift.toFixed(3)})`);
+  await page.unroute(FONT);
   for (const path of PAGES) {
-    await page.goto(site + path);
-    await page.locator('.foot').waitFor(); // 답을 불러오는 중인 화면이 아니라 다 열린 화면을 잰다
-    await page.evaluate(() => document.fonts.ready);
-    await look();
+    await open(page, path);
+    all.push(rules(await measure(page), `${size} ${path}`));
   }
-  await page.goto(site);
-  await page.evaluate(() => document.fonts.ready);
+  await open(page, '/');
   await page.locator('body[data-view=home]').waitFor();
-  const first = await spans(page, ['.first h1', '.first .lead', '.first .word', '.first .ans']);
+  const first = await spans(page, ['.first h1', '.first .lead', '.first .word', '.first .ans', '.first .ans .yes']), yes = first.pop(), ans = first[3];
+  must(ans[1] <= height, `${size}: 별로와 좋아의 아래 끝이 ${ans[1]}px`);
+  must(Math.abs(yes[2] * 2 - width) <= 2, `${size}: 좋아 칸의 폭이 ${yes[2]}px`);
   await play(page);
-  const title = await page.locator('h1').innerText(), result = await spans(page, ['h1', '.held', '.too', '.stack .btn.main']);
-  await look();
-  const size = `${width} x ${height}${width > height ? ' (눕힘)' : ''}`;
+  const title = await page.locator('h1').innerText();
+  must(/^사실 .+, 끌리죠\?$/.test(title), `${size}: 결과 제목이 '${title}'`);
+  const result = await spans(page, ['h1', '.held', '.too', '.stack .btn.main']);
+  if (height > width) must(result[3][1] <= height, `${size}: 정하기 버튼의 아래 끝이 ${result[3][1]}px`);
+  all.push(rules(await measure(page), `${size} 결과`));
+  await page.locator('.stack .btn.main').first().tap();
+  await page.locator('.why .chips button').first().tap(); // 뭐가 걸렸는지 누른 화면
+  all.push(rules(await measure(page), `${size} 정한 뒤`));
+  const px = ([a, b]) => `${a}~${b}`, least = k => Math.min(...all.map(m => m[k]));
   return {
-    first: `| ${[size, ...first].join(' | ')} |`,
-    result: `| ${[size, ...result].join(' | ')} |${title.startsWith('사실') ? '' : ` ${title}`}`,
-    fit: `| ${size} | ${over ? over + 'px 넘침' : '없음'} | ${Math.round(low)}px |`,
+    title,
+    first: `| ${[size, ...first.map(px)].join(' | ')} |`,
+    result: `| ${[size, ...result.map(px)].join(' | ')} |`,
+    fit: `| ${size} | ${Math.max(...all.map(m => m.over)) || '없음'} | ${Math.round(least('button'))}px | ${least('text')}px | ${least('tone').toFixed(1)}:1 | ${shift.toFixed(3)} |`,
   };
 }));
-console.log('첫 화면(px)\n| 휴대폰 화면 | 제목 | 한 줄 설명 | 첫 카드 | 별로, 좋아 |\n|---|---|---|---|---|\n' + rows.map(r => r.first).join('\n'));
-console.log('\n결과 화면(px)\n| 휴대폰 화면 | 사실 라멘, 끌리죠? | 망설인 시간 띠 | AI의 망설임 | 정하기 버튼 |\n|---|---|---|---|---|\n' + rows.map(r => r.result).join('\n'));
-console.log('\n모든 화면\n| 휴대폰 화면 | 가로로 넘친 곳 | 가장 낮은 버튼 |\n|---|---|---|\n' + rows.map(r => r.fit).join('\n'));
+
+const dark = (async () => {
+  const page = await (await phone([390, 844], { colorScheme: 'dark' })).newPage();
+  for (const path of PAGES) { await open(page, path); rules(await measure(page), `어두운 화면 ${path}`); }
+})();
 
 // 프로그램 파일을 붙잡아 두고 누른 다음, 파일을 보내 준다. 느린 인터넷에서 화면이 보이자마자 누른 것과 같다.
-const tab = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), page = await tab.newPage();
-let send; const held = new Promise(go => { send = go; });
-await page.route(/_next\/static\/.*\.js/, async file => { await held; await file.continue(); });
-page.goto(site).catch(() => {});
-await page.locator('.first .ans .yes').tap({ noWaitAfter: true });
-const early = await page.evaluate(() => !document.body.dataset.view); // 아직 프로그램이 돌지 않는다
-send();
-await page.locator('body[data-view=play]').waitFor({ timeout: 10000 });
-console.log(early ? '\n프로그램 파일이 오기 전에 누른 좋아를 받아 두었다가 시작했습니다.' : '\n파일을 붙잡지 못해서 재지 못했습니다.');
+const early = (async () => {
+  const page = await (await phone([390, 844])).newPage();
+  let send; const held = new Promise(go => { send = go; });
+  await page.route(/_next\/static\/.*\.js/, async file => { await held; await file.continue(); });
+  page.goto(site).catch(() => {});
+  await page.locator('.first .ans .yes').tap({ noWaitAfter: true });
+  must(await page.evaluate(() => !document.body.dataset.view), '프로그램 파일을 붙잡지 못해서 재지 못함');
+  send();
+  must(await page.locator('body[data-view=play]').waitFor({ timeout: 10000 }).then(() => true, () => false), '프로그램을 받기 전에 누른 좋아를 놓침');
+})();
+
+const done = await rows;
+await Promise.all([dark, early]);
 await browser.close();
+console.log(`${site}, 결과: ${done[0].title}\n`);
+console.log('첫 화면(px)\n\n| 휴대폰 화면 | 제목 | 한 줄 설명 | 첫 카드 | 별로, 좋아 |\n|---|---|---|---|---|\n' + done.map(r => r.first).join('\n'));
+console.log('\n결과 화면(px)\n\n| 휴대폰 화면 | 제목 | 망설인 시간 띠 | AI의 망설임 | 정하기 버튼 |\n|---|---|---|---|---|\n' + done.map(r => r.result).join('\n'));
+console.log('\n모든 화면\n\n| 휴대폰 화면 | 가로로 넘친 곳 | 가장 낮은 버튼 | 가장 작은 글자 | 가장 약한 밝기 차이 | 첫 화면 밀림(CLS) |\n|---|---|---|---|---|---|\n' + done.map(r => r.fit).join('\n'));
+console.log(broken.length ? `\n깨진 규칙 ${broken.length}개\n- ${broken.join('\n- ')}` : '\n규칙을 모두 지켰습니다.');
+process.exitCode = broken.length ? 1 : 0;

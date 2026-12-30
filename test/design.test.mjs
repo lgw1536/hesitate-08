@@ -18,3 +18,18 @@ test('색은 바탕, 글자, 흰색, 바탕보다 옅은 색뿐이고 글자는 
   const ratio = (a, b) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
   for (const [ink, ground] of [['#1d0f08', '#ff8038'], ['#1d0f08', '#fff'], ['#1d0f08', '#ffa36d'], ['#ffe9dc', '#1d0f08'], ['#ffe9dc', '#3a2114']]) assert.ok(ratio(ink, ground) >= 7, `${ink} ${ground} ${ratio(ink, ground).toFixed(1)}`);
 });
+
+test('README에 옮긴 화면 코드는 app/style.js에 있는 그대로다', () => {
+  // 고른 곳마다 적은 값을 모은다. 화면 크기 조건(@media)이 다르면 다른 곳으로 본다.
+  const rules = text => {
+    const out = new Map(); let media = '';
+    for (const [, at, names, body] of text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').matchAll(/(@[^{}]+)\{|([^{}]+)\{([^{}]*)\}|\}/g)) {
+      if (!names) { media = at?.trim() || ''; continue; }
+      for (const name of names.split(',')) out.set(`${media} ${name.trim()}`, [...(out.get(`${media} ${name.trim()}`) || []), ...body.split(';').map(x => x.trim()).filter(Boolean)]);
+    }
+    return out;
+  };
+  const real = rules(css), shown = rules(readFileSync(new URL('../README.md', import.meta.url), 'utf8').match(/```css\n([\s\S]*?)```/)[1]);
+  assert.ok(shown.size >= 10);
+  for (const [name, values] of shown) for (const value of values) assert.ok(real.get(name)?.includes(value), `${name} { ${value} }`);
+});
