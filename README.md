@@ -101,7 +101,7 @@ npm test
 GET https://www.genrank.com/api/v2/questions/results?language=ko&slugs=japanese-dining-ramen,...
 ```
 
-한 번 불러서 음식 14가지 질문의 답을 모두 읽습니다([`lib/genrank.js`](lib/genrank.js)). 음식을 고르는 동안 사람이 넣는 것은 누른 답과 시간뿐입니다. **어떤 음식을 물을지, 정한 음식을 지도에서 찾을지 가게부터 고를지, 기록지에 적는 AI의 횟수가 몇 번인지는 모두 API 응답으로 계산합니다.** 코드에 적어 둔 가게나 횟수는 없고, API가 멈췄을 때만 전에 받은 응답(`data/snapshot.json`)을 씁니다.
+한 번 불러서 음식 14가지 질문의 답을 모두 읽습니다([`lib/genrank.js`](lib/genrank.js)). 음식을 고르는 동안 사람이 넣는 것은 누른 답과 시간뿐입니다. **어떤 음식을 물을지, 정한 음식을 지도에서 찾을지 가게부터 고를지, 기록지에 적는 AI의 횟수까지 모두 API 응답으로 계산합니다.** 코드에 적어 둔 가게나 횟수는 없고, API가 멈췄을 때만 전에 받은 응답(`data/snapshot.json`)을 씁니다.
 
 | 응답 | 화면에서 하는 일 |
 |---|---|
