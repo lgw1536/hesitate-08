@@ -33,7 +33,7 @@ export default async function Foods() {
         <p className="who"><b>AI</b><br />{same ? `${order[0].trials}번` : '여러 번'} 물었을 때</p>
         <ul className="alone">{order.map((f, k) => {
           const { count } = f.shops[0];
-          return <li className={'beat' + (k === 0 ? ' hit' : '')} key={f.slug}><strong><Link prefetch={false} href={`/food/${f.slug}`}>{f.name}</Link></strong><Pen side="ai" back={1} v={Math.round(62 * wobble(f))}><a href={f.source} target="_blank" rel="noopener" aria-label={`GenRank ${f.name} 질문, ${f.trials}번 중 ${count}번 같은 답`}>{count === f.trials ? `${count}번 모두 같은 답` : `${same ? '' : `${f.trials}번 중 `}${count}번${unsure(f) ? '만' : ''} 같은 답`}</a></Pen></li>;
+          return <li className={'beat' + (k === 0 ? ' hit' : '')} key={f.slug}><strong><Link prefetch={false} href={`/food/${f.slug}`}>{f.name}</Link></strong><Pen side="ai" back={1} v={Math.round(62 * wobble(f))} href={f.source} say={`${f.trials}번 중 ${count}번 ${f.shops[0].name}`} text={[count === f.trials ? `${count}번 모두 같은 답` : `${same ? '' : `${f.trials}번 중 `}${count}번${unsure(f) ? '만' : ''} 같은 답`]} /></li>;
         })}</ul>
       </div>
       <p><small>밑줄 친 횟수를 누르면 GenRank의 그 질문이 열려요. {same ? '' : '질문이 최근 4주 안에 새로 생긴 음식은 물은 횟수가 적어서 비율로 순서를 정했어요. '}순서는 이 사이트가 정한 것이고 GenRank의 순위가 아니에요.</small></p>

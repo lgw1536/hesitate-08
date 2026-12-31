@@ -147,6 +147,7 @@ a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 a:active, button:active { opacity: .7; } /* 누르는 동안만 옅어져서 눌린 것을 안다 */
 .stack { display: grid; gap: 10px; margin: 22px 0 6px; }
+.stack + p { margin-top: 18px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .two .btn { text-align: center; }
 
@@ -166,6 +167,8 @@ a:active, button:active { opacity: .7; } /* 누르는 동안만 옅어져서 눌
 .word { font-family: var(--big); font-size: clamp(44px, 15vw, 116px); line-height: 1.1; }
 .word.long { font-size: clamp(34px, 10.5vw, 84px); } /* 일곱 글자가 넘는 가게 이름 */
 .note { font-family: var(--big); font-size: clamp(24px, 7vw, 34px); line-height: 1.35; margin: 0; }
+/* 두 칸 위의 곧은 선. 망설이면 떨리면서 높이 튄다(components/Needle.jsx의 Live). 자리를 차지하지 않아서 음식 이름과 두 칸은 움직이지 않는다 */
+.tremor { position: relative; z-index: 1; flex: none; width: 100%; height: 108px; margin: -86px 0 -22px; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
 .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
 .ans { display: grid; grid-template-columns: 1fr 1fr; }
 .ans button {
@@ -231,13 +234,15 @@ a:active, button:active { opacity: .7; } /* 누르는 동안만 옅어져서 눌
 .pen svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
 .pen path { vector-effect: non-scaling-stroke; }
 .pen.ai svg { transform: scaleX(-1); }
-.pen span { position: absolute; top: 50%; right: calc(var(--v) + 8px); translate: 0 -50%; font-size: 13.5px; line-height: 1.3; text-align: right; white-space: nowrap; }
-.pen.ai span { right: auto; left: calc(var(--v) + 8px); text-align: left; }
+.pen span, .pen a { position: absolute; top: 50%; right: calc(var(--v) + 8px); translate: 0 -50%; font-size: 13.5px; line-height: 1.3; text-align: right; white-space: nowrap; }
+.pen a { padding: 6px 10px 6px 0; text-decoration: none; } /* 횟수를 누르면 그 숫자가 나온 GenRank 질문이 열린다 */
+.pen a b { text-decoration: underline; text-underline-offset: 3px; }
+.pen.ai span, .pen.ai a { right: auto; left: calc(var(--v) + 8px); text-align: left; }
 .trace.long strong { font-size: 17px; padding: 0 9px; } /* 가게 이름처럼 긴 이름이 섞였을 때 */
 .hit .me path { fill: var(--pop); }
 .hit strong { margin: 0 -1px; padding: 0 13px; background: var(--pop); color: var(--popink); } /* 선 밑으로 1px 들어가서 틈이 보이지 않는다 */
 .live .pen svg { animation: print var(--t) var(--d) linear both; }
-.live .pen span { animation: show .15s calc(var(--d) + var(--t)) both; }
+.live .pen span, .live .pen a { animation: show .15s calc(var(--d) + var(--t)) both; }
 @keyframes print { from { clip-path: inset(0 -20px 100% -20px); } to { clip-path: inset(-1px -20px); } }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; list-style: none; }
 .too { margin: 22px 0; } /* 내 띠 바로 아래에 놓는 AI의 망설임. 네모 하나가 AI에게 한 번 물은 것이다 */
@@ -317,7 +322,7 @@ blockquote { margin: 0; padding: 14px 16px; background: var(--soft); border-radi
 
 /* ---------- 움직임을 줄이도록 설정한 기기: 다 찬 모습으로 바로 보여 준다 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .live .pen svg, .live .pen span, .held i, .needle i, .needle svg { animation: none; }
+  .live .pen svg, .live .pen span, .live .pen a, .held i, .needle i, .needle svg { animation: none; }
 }
 
 /* ---------- 컴퓨터: 두 버튼을 가운데로 모아 마우스가 움직이는 거리를 줄인다 ---------- */
@@ -326,7 +331,8 @@ blockquote { margin: 0; padding: 14px 16px; background: var(--soft); border-radi
   .first { min-height: 0; }
   .first .stage { min-height: 290px; }
   .first .ans { margin: 0; }
-  .needle { margin: 0 0 10px; }
+  .needle { margin-bottom: 10px; }
+  .tremor { margin: -96px 0 -12px; }
   .ans { width: 100%; max-width: 760px; margin: 0 auto 32px; gap: 12px; }
   .ans button { min-height: 170px; border-radius: 14px; }
 }

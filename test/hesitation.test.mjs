@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readSpeed, fastest, hesitation, judge, askAgain, packDeck, unpackDeck, packAnswer, unpackAnswer, together, travel, SLOWEST } from '../lib/hesitation.js';
+import { readSpeed, fastest, hesitation, judge, askAgain, packDeck, unpackDeck, packAnswer, unpackAnswer, together, travel, tremblesAt, SLOWEST } from '../lib/hesitation.js';
 
 const card = (n, like, t) => ({ n, like, t });
 
@@ -11,6 +11,16 @@ test('손 푸는 음식으로 잰 속도에서 글자 읽는 시간을 뺀다', 
 });
 
 const slow = again => [card('치킨', true, 200), card('피자', false, 300), { ...card('국밥', false, 1800), again }, card('라멘', false, 250)];
+
+test('고르는 동안의 바늘은 읽는 시간을 빼고 0.8초, 답이 세 개 모이면 그 사람의 망설임 기준까지 넘긴 뒤에만 떨린다', () => {
+  assert.equal(tremblesAt([], 500, 2), 500 + 50 + 800);
+  const raw = [450, 700, 1900, 520, 2600].map((t, k) => ({ n: '가나다라마'.slice(0, k % 3 + 1), t }));
+  for (let k = 0; k <= raw.length; k++) for (const base of [400, 900, SLOWEST]) {
+    const past = raw.slice(0, k), now = fastest(past, base), stalled = hesitation(tremblesAt(past, base, 3), 3, now);
+    assert.ok(stalled >= 800);
+    if (k > 2) assert.ok(stalled >= judge(past.map(x => ({ n: x.n, like: true, t: hesitation(x.t, x.n.length, now) }))).line - 1);
+  }
+});
 
 test('별로라면서 오래 걸린 음식을 다시 묻고, 티 나지 않게 좋아한 음식을 섞는다', () => {
   assert.deepEqual(askAgain(slow()), ['국밥', '치킨']);

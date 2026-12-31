@@ -130,8 +130,8 @@ export default function Game({ foods, reply = false }) {
         <Needle />
         <div className="ans" role="group" aria-label={`${FIRST}, 누르면 바로 시작해요`}><button onClick={() => start()}><kbd aria-hidden="true">←</kbd>별로</button><button className="yes" onClick={() => start()}>좋아<kbd aria-hidden="true">→</kbd></button></div>
       </div>
-      <p className="after"><b>누르면 바로 시작해요.</b> 음식 {DECK}개에 별로, 좋아로만 답하면 30초 뒤에 나와 AI의 기록지가 나란히 나와요.</p>
-      <p>별로라면서 손이 멈춘 음식은 한 번 더 물어요. 이번 주에 AI가 바로 고른 음식과 AI도 망설인 음식을 섞어서 묻고, 내일 저녁에 다시 오면 잘 골랐는지 물어볼게요.</p>
+      <p className="after"><b>누르면 바로 시작해요.</b> 음식 {DECK}개에 별로, 좋아로만 답하세요. 망설이면 두 칸 사이의 바늘이 떨려요. 누르기도 전에 들켜요.</p>
+      <p>별로라면서 손이 멈춘 음식은 한 번 더 묻고, 30초 뒤에 사실은 끌리는 메뉴를 알려 드려요. 내일 저녁에 다시 오면 잘 골랐는지 물어볼게요.</p>
       <Send label="‘아무거나’라는 친구에게 보내기" text="아무거나 말고 이거 8개만 눌러 줘. 진짜 먹고 싶은 게 나와" path="/ask" />
       {old ? <Diary {...{ log, names, week }} wipe={() => keep([])} /> : <Example foods={foods} />}
     </>

@@ -25,7 +25,7 @@ test('최근에 고른 음식은 빼고, 한쪽이 모자라면 다른 쪽에서
 });
 
 // 스물네 번 물었을 때 가장 많이 나온 가게가 몇 번 나왔는지만 다른 음식
-const food = (name, count) => ({ name, trials: 24, shops: [{ name: '가게', count }] });
+const food = (name, count) => ({ name, trials: 24, source: `https://www.genrank.com/${name}`, shops: [{ name: '가게', count }] });
 const foods = [food('라멘', 7), food('국밥', 7), food('족발', 17), food('치킨', 24)];
 
 test('나와 AI가 함께 망설인 음식, 나만 망설인 음식을 가른다', () => {
@@ -51,9 +51,10 @@ test('기록지의 왼쪽 바늘은 내가 멈춘 시간, 오른쪽 바늘은 AI
   const { rows, heads } = record(cards, { foods, slow: 1000, hit: '라멘' });
   assert.deepEqual(rows.map(r => [r.n, r.me, Math.round(r.ai * 24)]), [['족발', 1, 7], ['라멘', .5, 17], ['치킨', 0, 0]]);
   assert.deepEqual(rows.map(r => r.meText), [['2.9초', '좋아'], ['1.4초', '별로'], null]); // 바로 누른 줄에는 글을 붙이지 않는다
-  assert.deepEqual(rows.map(r => r.aiText), [null, ['7번만', '같은 답'], null]); // AI가 바로 고른 음식도 마찬가지다
+  assert.deepEqual(rows.map(r => r.aiText), [['17번'], ['7번만', '같은 답'], ['24번 모두']]);
   assert.deepEqual([heads[1], rows.map(r => r.hit)], [['AI', '24번 물었을 때'], [false, true, false]]);
-  assert.equal(rows[2].say, '치킨: 나는 0.0초 멈추고 좋아, AI는 24번 중 24번 가게');
+  assert.deepEqual([rows[2].meSay, rows[2].aiSay], ['0.0초 멈추고 좋아', '24번 중 24번 가게']);
+  assert.deepEqual(rows.map(r => r.href), ['족발', '라멘', '치킨'].map(n => `https://www.genrank.com/${n}`)); // 횟수마다 그 횟수가 나온 질문으로 간다
 });
 
 test('물은 횟수가 음식마다 다른 주에는 줄마다 몇 번 중 몇 번인지 적고, 자리를 비운 줄은 그리지 않는다', () => {
@@ -64,9 +65,10 @@ test('물은 횟수가 음식마다 다른 주에는 줄마다 몇 번 중 몇 �
 });
 
 test('가게를 고를 때 오른쪽 바늘은 AI가 그 가게를 말한 횟수, 친구와 견줄 때는 친구가 멈춘 시간이다', () => {
-  const ramen = { name: '라멘', trials: 24, shops: [{ name: '하쿠텐', count: 7 }, { name: '멘텐', count: 3 }] };
+  const ramen = { name: '라멘', trials: 24, source: '라멘 질문', shops: [{ name: '하쿠텐', count: 7, url: '하쿠텐 페이지' }, { name: '멘텐', count: 3, url: null }] };
   const shop = record([{ n: '하쿠텐', t: 0, like: true }, { n: '멘텐', t: 1200, like: false }], { food: ramen, slow: 1000 });
   assert.deepEqual([shop.rows.map(r => r.aiText), shop.rows[0].ai, shop.heads[1]], [[['7번'], ['3번']], 1, ['AI', '24번 중 말한 횟수']]);
+  assert.deepEqual(shop.rows.map(r => r.href), ['하쿠텐 페이지', '라멘 질문']);
   const pair = record([{ n: '라멘', t: 400, like: true }, { n: '국밥', t: 0, like: false }], { foods, friend: [{ n: '라멘', t: 2000, like: false }], slow: 1000 });
   assert.deepEqual(pair.rows.map(r => [r.me, r.ai, r.aiText]), [[.2, 1, ['2.0초', '별로']], [0, 0, null]]);
   assert.equal(pair.heads[1][0], '친구');

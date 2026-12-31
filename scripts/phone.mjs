@@ -5,6 +5,7 @@
 //  4. 버튼은 높이 44px 이상(글자 지도의 지역 이름과 밑줄 친 글은 빼고 잰다), 글자는 13px 이상이고, 글자와 바탕의 밝기 차이는 밝은 화면과 어두운 화면 모두 7:1 이상이다.
 //  5. 글꼴이 0.7초 늦게 와도 첫 화면이 밀리지 않는다(CLS 0.1 아래. 구글이 좋다고 보는 기준).
 //  6. 프로그램을 다 받기 전에 '좋아'를 눌러도 받아 두었다가 시작한다(lib/early.js).
+//  7. 음식 앞에서 2초 멈추면 두 칸 위의 바늘이 떨리고, 바로 누를 때와 다음 음식이 나올 때는 곧다.
 // 실행: npm install --no-save playwright && node scripts/phone.mjs https://hesitate-08.vercel.app
 // GitHub에 올릴 때마다 .github/workflows/phone.yml이 돌린다. 뒤에 커밋을 적으면 그 커밋이 배포될 때까지 기다렸다가 잰다.
 import { createRequire } from 'node:module';
@@ -44,7 +45,8 @@ const open = async (page, path) => {
 };
 
 // 한 판: 넷째 음식에서 2초 멈췄다가 '별로', 다시 물으면 '좋아', 나머지는 0.4초쯤에 누른다. 늘 같은 음식 여덟 개가 나오게 난수를 고정한다.
-async function play(page) {
+async function play(page, size) {
+  const bent = () => page.evaluate(() => document.querySelector('.tremor path').getAttribute('d').split('L').length - 1); // 바늘이 꺾인 곳의 수
   await page.evaluate(() => { Math.random = () => .999; });
   await page.locator('.first .ans .yes').tap();
   const seen = [];
@@ -54,7 +56,9 @@ async function play(page) {
     const name = await card.innerText().catch(() => null);
     if (!name) continue;
     const again = seen.includes(name), slow = seen.length === 4 && !again; // 처음 하나는 손 푸는 음식
+    must(await bent() === 0, `${size}: ${name} 이름이 나왔는데 바늘이 떨리고 있음`);
     await page.waitForTimeout(again ? 700 : slow ? 2000 : 400);
+    if (slow) must(await bent() > 6, `${size}: 2초를 멈췄는데 바늘이 떨리지 않음`);
     await page.locator('.play .ans button').nth(again || seen.length === 3 || seen.length === 6 ? 1 : 0).tap();
     seen.push(name);
     await page.waitForFunction(n => document.querySelector('.play .word')?.innerText !== n, name, { timeout: 3000 }).catch(() => {});
@@ -91,11 +95,11 @@ const rows = Promise.all(PHONES.map(async ([width, height]) => {
   const first = await spans(page, ['.first h1', '.first .lead', '.first .word', '.first .ans', '.first .ans .yes']), yes = first.pop(), ans = first[3];
   must(ans[1] <= height, `${size}: 별로와 좋아의 아래 끝이 ${ans[1]}px`);
   must(Math.abs(yes[2] * 2 - width) <= 2, `${size}: 좋아 칸의 폭이 ${yes[2]}px`);
-  await play(page);
+  await play(page, size);
   const title = await page.locator('h1').innerText();
   must(/^사실 .+, 끌리죠\?$/.test(title), `${size}: 결과 제목이 '${title}'`);
-  const result = await spans(page, ['h1', '.held', '.too', '.stack .btn.main']);
-  if (height > width) must(result[3][1] <= height, `${size}: 정하기 버튼의 아래 끝이 ${result[3][1]}px`);
+  const result = await spans(page, ['h1', '.held', '.stack .btn.main', '.paper']);
+  if (height > width) must(result[2][1] <= height, `${size}: 정하기 버튼의 아래 끝이 ${result[2][1]}px`);
   all.push(rules(await measure(page), `${size} 결과`));
   await page.locator('.stack .btn.main').first().tap();
   await page.locator('.why .chips button').first().tap(); // 뭐가 걸렸는지 누른 화면
@@ -131,7 +135,7 @@ await Promise.all([dark, early]);
 await browser.close();
 console.log(`${site}, 결과: ${done[0].title}\n`);
 console.log('첫 화면(px)\n\n| 휴대폰 화면 | 제목 | 한 줄 설명 | 첫 물음 | 별로, 좋아 |\n|---|---|---|---|---|\n' + done.map(r => r.first).join('\n'));
-console.log('\n결과 화면(px)\n\n| 휴대폰 화면 | 제목 | 망설인 시간 띠 | AI의 망설임 | 정하기 버튼 |\n|---|---|---|---|---|\n' + done.map(r => r.result).join('\n'));
+console.log('\n결과 화면(px)\n\n| 휴대폰 화면 | 제목 | 망설인 시간 띠 | 정하기 버튼 | 기록지 |\n|---|---|---|---|---|\n' + done.map(r => r.result).join('\n'));
 console.log('\n모든 화면\n\n| 휴대폰 화면 | 넘치거나 잘린 곳 | 가장 낮은 버튼 | 가장 작은 글자 | 가장 약한 밝기 차이 | 첫 화면 밀림(CLS) |\n|---|---|---|---|---|---|\n' + done.map(r => r.fit).join('\n'));
 console.log(broken.length ? `\n깨진 규칙 ${broken.length}개\n- ${broken.join('\n- ')}` : '\n규칙을 모두 지켰습니다.');
 process.exitCode = broken.length ? 1 : 0;

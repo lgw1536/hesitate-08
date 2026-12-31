@@ -1,43 +1,27 @@
 import { Fragment, useState } from 'react';
-import { aiPick, alike, record, SURE } from '../lib/deck.js';
-import { eul, ro, sec, weekText, i as iga } from '../lib/korean.js';
-import Source, { Sources } from './Source.jsx';
+import { aiPick, alike, record, unsure } from '../lib/deck.js';
+import { eul, i as iga, ro, sec, un, weekText, yeyo } from '../lib/korean.js';
+import Source from './Source.jsx';
 import Trace from './Trace.jsx';
 import { HOMES, MINE } from './Where.jsx';
 import { read, write } from '../lib/store.js';
 
-// 동네에서 먹는 음식을 정했을 때: AI가 말한 가게 가운데 우리 동네는 몇 곳인지 알려 주고, 그 가게들로 골라 보게 한다. 지도에서 누른 동네가 있으면 그곳부터 보여 준다.
-export function FarFromMe({ food, go }) {
-  const [mine, setMine] = useState(() => read(MINE) || ''), total = Object.entries(food.places).reduce((n, [r, k]) => n + (r === '모름' ? 0 : k), 0);
-  const pick = r => { write(MINE, r); setMine(r); };
+// 음식을 정한 다음: 같은 말을 AI에게 여러 번 물으면 어디로 가라고 하는지 자료로 보여 준다. 동네에서 먹는 음식이면 우리 동네는 몇 곳인지도 센다. 지도에서 누른 동네가 있으면 그곳부터 보여 준다.
+// go: AI의 답이 흔들려서 지도를 앞에 둔 음식이면, 그래도 AI가 말한 가게로 골라 보러 가기
+export function AskedAi({ food, go }) {
+  const [mine, setMine] = useState(() => read(MINE) || ''), { places, trials, shops: [top] } = food;
+  const total = Object.entries(places || {}).reduce((n, [r, k]) => n + (r === '모름' ? 0 : k), 0), pick = r => { write(MINE, r); setMine(r); };
   return (
     <div className="mine">
-      <h3>AI가 말한 {food.name} 가게</h3>
-      <p>이번 주에 말한 {total}곳 중 <b>{food.places['서울'] || 0}곳이 서울</b>이에요. 우리 동네는 몇 곳일까요? <Source href={food.source}>GenRank {food.name} 질문</Source></p>
-      <label><select value={mine} onChange={e => pick(e.target.value)} aria-label="우리 동네"><option value="" disabled>우리 동네 고르기</option>{HOMES.map(r => <option key={r}>{r}</option>)}</select>{mine && <b role="status">{food.places[mine] || 0}곳</b>}</label>
-      <div className="stack"><button className="btn" onClick={go}>AI가 말한 가게로 골라 보기</button></div>
+      <h3>AI에게 물으면 어디{places ? '로 가라고' : '서 시키라고'} 할까요?</h3>
+      <p>{un(food.name)} {trials}번 물었는데 {unsure(food) ? <>가장 많이 나온 <b>{top.name}도 {top.count}번</b>이에요.</> : <><b>{top.count}번{top.count === trials ? ' 모두' : ''} {iga(top.name)}</b> 나왔어요.</>}{places && ` 이번 주에 말한 ${total}곳 중 ${places['서울'] || 0}곳은 서울이고요. 우리 동네는 몇 곳일까요?`} <Source href={food.source}>GenRank {food.name} 질문, {weekText(food.week)}</Source></p>
+      {places && <label><select value={mine} onChange={e => pick(e.target.value)} aria-label="우리 동네"><option value="" disabled>우리 동네 고르기</option>{HOMES.map(r => <option key={r}>{r}</option>)}</select>{mine && <b role="status">{places[mine] || 0}곳</b>}</label>}
+      {go && <div className="stack"><button className="btn" onClick={go}>AI가 말한 가게로 골라 보기</button></div>}
     </div>
   );
 }
 
 const Dots = ({ n, of }) => <div className="dots" style={{ '--n': of }} role="img" aria-label={`${of}번 중 ${n}번`}>{Array.from({ length: of }, (_, k) => <i key={k} className={k < n ? 'on' : ''} />)}</div>;
-
-// 결과의 나머지 반쪽: 내 손가락이 멈춘 시간 바로 아래에, 같은 음식(가게)을 물었을 때 AI가 얼마나 흔들렸는지 GenRank 자료로 놓는다.
-export function AiToo({ foods, food, name, mine }) {
-  const f = food || foods.find(x => x.name === name), shop = food ? food.shops.find(s => s.name === name) : f?.shops[0];
-  if (!shop) return null;
-  const { count } = shop, of = f.trials, rate = count / of;
-  return (
-    <div className="too">
-      <Dots n={count} of={of} />
-      <p>{food
-        ? <><b>AI는 {f.name} 가게를 물은 {of}번 중 {count}번 {eul(name)} 말했어요.</b>{rate === 1 ? ' 한 번도 망설이지 않았어요.' : ''}</>
-        : rate >= SURE
-          ? <><b>AI는 {rate === 1 ? '' : '거의 '}망설이지 않았어요.</b> {f.name} 가게를 {of}번 물었는데 {rate === 1 ? `${of}번 모두` : `${count}번`} {iga(shop.name)} 나왔어요.</>
-          : <><b>{mine ? 'AI도' : 'AI는'} 망설였어요.</b> {f.name} 가게를 {of}번 물었는데 가장 많이 나온 {shop.name}도 {count}번이에요.</>} <Source href={f.source}>GenRank {f.name} 질문</Source></p>
-    </div>
-  );
-}
 
 // 두 음식(가게)을 거의 같은 빠르기로 눌러서 손가락으로는 못 가릴 때: AI에게 물은 기록을 나란히 놓고, 덜 흔들린 쪽을 위에 둔다.
 export function TieBreak({ foods, food, names }) {
@@ -52,28 +36,16 @@ export function TieBreak({ foods, food, names }) {
 // 나와 AI(또는 친구)를 거짓말 탐지기에 나란히 앉힌 기록지(lib/deck.js의 record)
 export const Record = ({ cards, ...more }) => <Trace {...record(cards, more)} />;
 
-// 내가 본 음식의 기록지와, 거기서 읽히는 것 한 줄
-export function WithAi({ foods, friend, cards, hit, slow }) {
-  const { both, me } = alike(foods, cards), list = xs => xs.map(x => x.n).join(', '), seen = foods.filter(f => cards.some(x => x.n === f.name));
+// 내가 본 음식의 기록지와 거기서 읽히는 것. 손가락 말을 듣기 싫으면 AI 말을 들을 수도 있다: 내가 본 음식 가운데 AI가 가장 흔들리지 않은 것
+export function WithAi({ foods, friend, cards, hit, slow, best, go, choose }) {
+  const { both, me } = alike(foods, cards), list = xs => xs.map(x => x.n).join(', '), f = aiPick(foods, cards), top = f?.shops[0];
   return (
     <>
-      <h2 className="stop">{friend ? '나와 친구의 탐지 기록' : both.length ? `${list(both)} 앞에서 둘 다 망설였어요` : me.length ? `${list(me)} 앞에서 나만 망설였어요` : 'AI가 망설인 음식을 나는 바로 눌렀어요'}</h2>
+      <h2 className="stop">{friend ? '나와 친구의 탐지 기록' : both.length ? `${list(both)} 앞에서 AI도 망설였어요` : me.length ? `${list(me)} 앞에서 나만 망설였어요` : 'AI가 망설인 음식을 나는 바로 눌렀어요'}</h2>
       <Record {...{ foods, friend, cards, hit, slow }} />
-      {!friend && <p>오른쪽 바늘은 같은 질문을 여러 번 받은 AI예요. 답이 자꾸 바뀐 음식일수록 크게 튀어요.{both.length > 0 && me.length > 0 && <> <b>AI가 바로 고른 {list(me)} 앞에서는 나만 {me.length === 1 ? `${sec(me[0].t)} ` : ''}멈췄어요.</b></>}</p>}
-      {!friend && <Sources label={`AI의 답: GenRank.com ${weekText(foods[0].week)}, 질문`} foods={seen} />}
-    </>
-  );
-}
-
-// 손가락 말을 듣기 싫으면 AI 말을 들을 수도 있다: 내가 본 음식 가운데 AI가 가장 흔들리지 않은 것
-export function AiPick({ foods, cards, hit, go, choose }) {
-  const f = aiPick(foods, cards), top = f?.shops[0];
-  if (!f) return null;
-  return (
-    <>
-      <h2 className="stop">AI 말을 들으면 {f.name}</h2>
-      <p>이 중에서 AI가 가장 흔들리지 않은 음식이에요. {f.name} 가게를 물으면 {f.trials}번 {top.count === f.trials ? '모두' : `중 ${top.count}번`} <b>{eul(top.name)}</b> 말했어요.{f.name === hit && ' 내 손가락과 같은 답이에요.'} <Source href={f.source}>GenRank {f.name} 질문</Source></p>
-      {f.name !== hit && <div className="stack"><button className="btn" onClick={() => choose(f.name)}>AI 말대로 {ro(f.name)} {go}</button></div>}
+      {!friend && <p>AI에게는 음식마다 가게를 여러 번 물었어요. 답이 자꾸 바뀐 음식일수록 오른쪽 바늘이 크게 튀어요.{both.length > 0 && me.length > 0 && <> {list(me)} 앞에서는 나만 {me.length === 1 ? `${sec(me[0].t)} ` : ''}멈췄어요.</>}</p>}
+      {f && <p><b>AI 말을 들으면 {yeyo(f.name)}.</b> {f.trials}번 {top.count === f.trials ? '모두' : `중 ${top.count}번`} {iga(top.name)} 나와서 답이 가장 덜 흔들렸어요.{f.name === best && ' 내 손가락과 같은 답이에요.'} <Source href={f.source}>GenRank {f.name} 질문, {weekText(f.week)}</Source></p>}
+      {f && f.name !== best && <div className="stack"><button className="btn" onClick={() => choose(f.name)}>AI 말대로 {ro(f.name)} {go}</button></div>}
     </>
   );
 }

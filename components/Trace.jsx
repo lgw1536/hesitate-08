@@ -19,18 +19,17 @@ export default function Trace({ heads, rows }) {
     <>
       <div className="paper" ref={box}>
         <Holes />
-        <div className={'trace' + (turn ? ' live' : '') + (rows.some(r => r.n.length > 6) ? ' long' : '')} key={turn} aria-hidden="true">
+        <div className={'trace' + (turn ? ' live' : '') + (rows.some(r => r.n.length > 6) ? ' long' : '')} key={turn}>
           <p className="who"><b>{heads[0][0]}</b><br />{heads[0][1]}</p><i /><p className="who ai"><b>{heads[1][0]}</b><br />{heads[1][1]}</p>
           {rows.map((r, k) => (
             <div className={'beat' + (r.hit ? ' hit' : '')} key={r.n} style={{ '--d': `${Math.round(from[k] / fast)}ms`, '--t': `${Math.round(times[k] / fast)}ms` }}>
-              <Pen side="me" v={Math.round(62 * r.me)} text={r.meText} />
+              <Pen side="me" v={Math.round(62 * r.me)} text={r.meText} say={r.meSay} />
               <strong>{r.n}</strong>
-              <Pen side="ai" v={Math.round(62 * r.ai)} text={r.aiText} />
+              <Pen side="ai" v={Math.round(62 * r.ai)} text={r.aiText} say={r.aiSay} href={r.href} />
             </div>
           ))}
         </div>
       </div>
-      <ul className="sr">{rows.map(r => <li key={r.n}>{r.say}</li>)}</ul>
       <button className="btn plain" onClick={() => setTurn(Math.max(2, turn + 1))}>망설인 시간 그대로 다시 보기</button>
     </>
   );

@@ -18,7 +18,7 @@ export default function Worry({ foods }) {
       <p>따로 묻지 않으면 AI는 먼저 알려 주지 않아요. 그래서 메뉴를 정하면 뭐가 걸렸는지 이 앱이 먼저 물어요. <b>배달비를 누르면 포장되는 곳을 찾고,</b> AI에게 제대로 물어볼 말도 만들어 드려요.</p>
       <h3>AI가 잘 말하지 않는 다른 것들</h3>
       <ul className="rows">{list.filter(w => w !== fee).map(w => (
-        <li className="row" key={w.key}><b>{w.name}</b><div className="track"><i style={{ width: `${Math.round(100 * w.count / answers)}%` }} /><span>{answers}개 중 {w.count}개{w.only && `, 모두 ${w.only}`}</span></div></li>
+        <li className="row" key={w.key}><b>{w.name}</b><div className="track"><i style={{ width: `${Math.round(100 * w.count / answers)}%` }} /><span>{answers}개 중 {w.count}개{w.only && <>, 모두 <a href={foods.find(f => f.name === w.only).source} target="_blank" rel="noopener">{w.only}</a></>}</span></div></li>
       ))}</ul>
       <Sources label="읽은 GenRank 질문:" foods={foods} />
     </>

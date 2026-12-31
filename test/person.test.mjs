@@ -1,7 +1,7 @@
 // 2026년 12월 23일 친구 한 명이 노트북으로 써 본 기록. 시간은 영상을 한 장씩 넘기며 쟀다(오차 약 0.03초).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readSpeed, fastest, hesitation, judge, askAgain } from '../lib/hesitation.js';
+import { readSpeed, fastest, hesitation, judge, askAgain, tremblesAt } from '../lib/hesitation.js';
 
 const base = readSpeed([[2, 1400], [2, 870], [2, 870], [6, 1030]].map(([n, t]) => ({ n, t })));
 const fix = raw => { const b = fastest(raw, base); return raw.map(x => ({ ...x, t: hesitation(x.t, x.n.length, b) })); };
@@ -23,4 +23,6 @@ test('거의 같은 빠르기면 하나로 정했다고 말하지 않고, 멈칫
   assert.equal(r.close, true);
   assert.equal(r.unsure.n, '피자');
   assert.ok(r.likes.some(x => x.n === '피자'));
+  // 고르는 동안의 바늘은 2.7초 멈춘 족발에서만 떨린다
+  assert.deepEqual(raw.filter((x, k) => x.t > tremblesAt(raw.slice(0, k), base, x.n.length)).map(x => x.n), ['족발']);
 });

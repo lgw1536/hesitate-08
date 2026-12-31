@@ -1,12 +1,14 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { readSpeed, fastest, hesitation, travel, askAgain, shuffle, EARLY } from '../lib/hesitation.js';
+import { readSpeed, fastest, hesitation, travel, askAgain, shuffle, tremblesAt, EARLY } from '../lib/hesitation.js';
+import { Live } from './Needle.jsx';
 
-// 음식 이름이 화면에 그려진 순간부터 누를 때까지를 잰다. 마지막에 의심스러운 음식을 한 번 더 묻는다.
+// 음식 이름이 화면에 그려진 순간부터 누를 때까지를 잰다. 오래 멈추면 바늘이 떨리고, 마지막에 의심스러운 음식을 한 번 더 묻는다.
 export default function Play({ run: { queue, warm, food }, speed, onDone, onQuit }) {
   const [extra, setExtra] = useState([]); // 한 번 더 묻는 음식
   const [step, setStep] = useState(0);
   const [word, setWord] = useState(null);
+  const [shaky, setShaky] = useState(false); // 지금 망설이고 있는지
   const open = useRef(false), shownAt = useRef(0), cal = useRef([]), res = useRef([]), base = useRef(speed), mouse = useRef({ moves: [], crossed: null });
   const warming = step < warm.length, at = step - warm.length, second = at >= queue.length;
   const next = warming ? warm[step] : second ? extra[at - queue.length] : queue[at];
@@ -21,6 +23,11 @@ export default function Play({ run: { queue, warm, food }, speed, onDone, onQuit
     const f = requestAnimationFrame(() => { shownAt.current = performance.now(); mouse.current = { moves: [], crossed: null }; open.current = true; });
     return () => cancelAnimationFrame(f);
   }, [word]);
+  useEffect(() => {
+    if (!word || warming) return;
+    const caught = setTimeout(() => setShaky(true), tremblesAt(res.current, base.current, word.length));
+    return () => { clearTimeout(caught); setShaky(false); };
+  }, [word, warming]);
 
   const hit = useCallback((like, e) => {
     if (!open.current) return;
@@ -78,6 +85,7 @@ export default function Play({ run: { queue, warm, food }, speed, onDone, onQuit
       <p className="hint">{hint}</p>
       <button className="btn plain quit" onClick={onQuit}>그만하기</button>
       <div className="stage">{word ? <div className={'word' + (word.length > 6 ? ' long' : '')} aria-live="assertive">{word}</div> : note ? <p className="note">{note}</p> : <div className="dot" />}</div>
+      <Live on={shaky} />
       <div className="ans"><button {...answer(false)}><kbd aria-hidden="true">←</kbd>별로</button><button className="yes" {...answer(true)}>좋아<kbd aria-hidden="true">→</kbd></button></div>
     </div>
   );
