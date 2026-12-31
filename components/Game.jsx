@@ -125,7 +125,7 @@ export default function Game({ foods, reply = false }) {
         <h1>망설임 0.8초</h1>
         {old
           ? <Diary part="ask" {...{ log, names, week }} rate={(at, ok) => keep(rate(readLog(), at, ok))} />
-          : <><p className="lead">별로라고 눌러도 손이 멈추면 들켜요. 진짜&nbsp;먹고&nbsp;싶은 저녁을 찾아 드려요.</p><p>입맛 거짓말 탐지기예요. 기숙사 저녁&nbsp;6시, 배달&nbsp;앱만 10분째라면 생각하지 말고 누르세요.</p></>}
+          : <><p className="lead"><span>별로라고 눌러도 손이 멈추면 들켜요.</span> <span>진짜 먹고 싶은 저녁을 찾아 드려요.</span></p><p>입맛 거짓말 탐지기예요. 기숙사 저녁&nbsp;6시, 배달&nbsp;앱만 10분째라면 생각하지 말고 누르세요.</p></>}
         <div className="stage"><div className="word">{FIRST}</div></div>
         <Needle />
         <div className="ans" role="group" aria-label={`${FIRST}, 누르면 바로 시작해요`}><button onClick={() => start()}><kbd aria-hidden="true">←</kbd>별로</button><button className="yes" onClick={() => start()}>좋아<kbd aria-hidden="true">→</kbd></button></div>

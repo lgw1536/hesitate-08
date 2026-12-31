@@ -68,6 +68,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .notice + .first { --pen: 40px; }
 .notice + .first .stage { padding: 6px 0 calc(var(--pen) + 6px); }
 .notice + .first .ans button { min-height: min(28svh, 250px); }
+.first .lead span { display: block; white-space: nowrap; } /* 글꼴이 늦게 와도 늘 두 줄이라 아래가 밀리지 않는다 */
 .first .lead + p { margin: 4px 0 0; text-wrap: balance; }
 .first { --pen: min(8.5svh, 72px); }
 .first .stage { padding: 12px 0 calc(var(--pen) + 10px); }
