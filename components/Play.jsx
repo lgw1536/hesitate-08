@@ -2,9 +2,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { readSpeed, fastest, hesitation, travel, askAgain, shuffle, EARLY } from '../lib/hesitation.js';
 
-// 카드가 화면에 그려진 순간부터 누를 때까지를 잰다. 마지막에 의심스러운 카드를 한 번 더 묻는다.
+// 음식 이름이 화면에 그려진 순간부터 누를 때까지를 잰다. 마지막에 의심스러운 음식을 한 번 더 묻는다.
 export default function Play({ run: { queue, warm, food }, speed, onDone, onQuit }) {
-  const [extra, setExtra] = useState([]); // 한 번 더 묻는 카드
+  const [extra, setExtra] = useState([]); // 한 번 더 묻는 음식
   const [step, setStep] = useState(0);
   const [word, setWord] = useState(null);
   const open = useRef(false), shownAt = useRef(0), cal = useRef([]), res = useRef([]), base = useRef(speed), mouse = useRef({ moves: [], crossed: null });
@@ -63,11 +63,11 @@ export default function Play({ run: { queue, warm, food }, speed, onDone, onQuit
     return () => removeEventListener('keydown', key);
   }, [hit, onQuit]);
 
-  const hint = warming ? `${warm.length > 1 ? `손 풀기 ${step + 1}/${warm.length}` : '손 풀기 한 장 더'}. 보자마자 누르세요`
+  const hint = warming ? `${warm.length > 1 ? `손 풀기 ${step + 1}/${warm.length}` : '손 풀기 하나 더'}. 보자마자 누르세요`
     : second ? `한 번 더 물을게요 ${at - queue.length + 1}/${extra.length}`
     : `${food ? food.name + ' ' : ''}${at + 1}/${queue.length} 생각하지 말고 누르세요`;
-  const note = at === 0 ? <>{warm.length > 0 && <>손 풀기 끝<br /></>}{warm.length > 0 && '이제 '}{food ? `${food.name} 가게` : '음식'} {queue.length}장이에요</>
-    : second && at === queue.length ? <>확인하려고 {extra.length}장만<br />한 번 더 물을게요</> : null;
+  const note = at === 0 ? <>{warm.length > 0 && <>손 풀기 끝<br /></>}{warm.length > 0 && '이제 '}{food ? `${food.name} 가게` : '음식'} {queue.length}{food ? '곳이에요' : '개예요'}</>
+    : second && at === queue.length ? <>확인하려고 {extra.length}개만<br />한 번 더 물을게요</> : null;
   const answer = like => ({
     onPointerDown: e => { e.preventDefault(); hit(like, e.nativeEvent); },
     onClick: e => { if (!e.detail) hit(like, e.nativeEvent); }, // 화면 읽기 프로그램이나 키보드로 누른 것

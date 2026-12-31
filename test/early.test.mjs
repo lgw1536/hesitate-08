@@ -27,7 +27,7 @@ test('준비된 뒤에 누른 것, 버튼이 아닌 곳, 없어진 버튼은 대
   const c = open(), gone = c.button(); c.tap(gone); gone.isConnected = false; catchUp(c.w, c.d); assert.equal(gone.clicks, 0);
 });
 
-test('친구 링크와 가게 링크에서만 첫 카드를 가린다', () => {
+test('친구 링크와 가게 링크에서만 첫 물음을 가린다', () => {
   for (const [hash, search, link] of [['', '', undefined], ['#a=0102', '', '1'], ['#d=0102', '', '1'], ['', '?shop=ramen', '1'], ['#map', '', undefined], ['', '?q=shop', undefined]]) {
     const { d, w } = open(hash, search);
     assert.equal(d.link, link, hash + search);

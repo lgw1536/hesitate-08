@@ -1,5 +1,5 @@
 // 휴대폰 다섯 크기로 모든 화면을 열고 한 판을 직접 눌러 보는 시험. 아래 규칙이 하나라도 깨지면 실패한다.
-//  1. 어느 화면도 가로로 넘치지 않는다.
+//  1. 어느 화면도 가로로 넘치지 않고, 어느 글자도 화면 밖으로 잘리지 않는다.
 //  2. 첫 화면의 별로와 좋아는 화면 폭을 반씩 쓰고 스크롤 없이 보인다.
 //  3. 세워서 쓰는 크기에서는 결과의 정하기 버튼도 스크롤 없이 보인다.
 //  4. 버튼은 높이 44px 이상(글자 지도의 지역 이름과 밑줄 친 글은 빼고 잰다), 글자는 13px 이상이고, 글자와 바탕의 밝기 차이는 밝은 화면과 어두운 화면 모두 7:1 이상이다.
@@ -29,6 +29,7 @@ const measure = page => page.evaluate(() => {
   const tone = texts.map(e => { const [a, b] = [light(getComputedStyle(e).color), light(ground(e))].sort((x, y) => y - x); return (a + .05) / (b + .05); });
   return {
     over: Math.max(0, document.documentElement.scrollWidth - innerWidth),
+    cut: texts.filter(e => { const b = e.getBoundingClientRect(); return b.left < -1 || b.right > innerWidth + 1; }).map(e => e.innerText.slice(0, 20)),
     button: Math.min(...[...document.querySelectorAll('.btn, .ans button, .chips a, .chips button')].filter(e => seen(e) && !e.matches('.plain')).map(e => e.getBoundingClientRect().height)),
     text: Math.min(...texts.map(e => parseFloat(getComputedStyle(e).fontSize))),
     tone: Math.min(...tone),
@@ -42,7 +43,7 @@ const open = async (page, path) => {
   await page.evaluate(() => document.fonts.ready);
 };
 
-// 한 판: 넷째 카드에서 2초 멈췄다가 '별로', 다시 물으면 '좋아', 나머지는 0.4초쯤에 누른다. 늘 같은 여덟 장이 나오게 난수를 고정한다.
+// 한 판: 넷째 음식에서 2초 멈췄다가 '별로', 다시 물으면 '좋아', 나머지는 0.4초쯤에 누른다. 늘 같은 음식 여덟 개가 나오게 난수를 고정한다.
 async function play(page) {
   await page.evaluate(() => { Math.random = () => .999; });
   await page.locator('.first .ans .yes').tap();
@@ -52,7 +53,7 @@ async function play(page) {
     if (!await card.waitFor({ timeout: 3000 }).then(() => true, () => false)) break;
     const name = await card.innerText().catch(() => null);
     if (!name) continue;
-    const again = seen.includes(name), slow = seen.length === 4 && !again; // 첫 장은 손 푸는 카드
+    const again = seen.includes(name), slow = seen.length === 4 && !again; // 처음 하나는 손 푸는 음식
     await page.waitForTimeout(again ? 700 : slow ? 2000 : 400);
     await page.locator('.play .ans button').nth(again || seen.length === 3 || seen.length === 6 ? 1 : 0).tap();
     seen.push(name);
@@ -65,6 +66,7 @@ const browser = await chromium.launch();
 const phone = ([width, height], more) => browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, ...more });
 const rules = (m, where) => {
   must(m.over === 0, `${where}: 가로로 ${m.over}px 넘침`);
+  must(!m.cut.length, `${where}: 화면 밖으로 잘린 글자 ${m.cut.join(', ')}`);
   must(m.button >= 44, `${where}: 버튼 높이 ${m.button}px`);
   must(m.text >= 13, `${where}: 글자 ${m.text}px`);
   must(m.tone >= 7, `${where}: 밝기 차이 ${m.tone.toFixed(1)}:1`);
@@ -128,7 +130,7 @@ const done = await rows;
 await Promise.all([dark, early]);
 await browser.close();
 console.log(`${site}, 결과: ${done[0].title}\n`);
-console.log('첫 화면(px)\n\n| 휴대폰 화면 | 제목 | 한 줄 설명 | 첫 카드 | 별로, 좋아 |\n|---|---|---|---|---|\n' + done.map(r => r.first).join('\n'));
+console.log('첫 화면(px)\n\n| 휴대폰 화면 | 제목 | 한 줄 설명 | 첫 물음 | 별로, 좋아 |\n|---|---|---|---|---|\n' + done.map(r => r.first).join('\n'));
 console.log('\n결과 화면(px)\n\n| 휴대폰 화면 | 제목 | 망설인 시간 띠 | AI의 망설임 | 정하기 버튼 |\n|---|---|---|---|---|\n' + done.map(r => r.result).join('\n'));
 console.log('\n모든 화면\n\n| 휴대폰 화면 | 가로로 넘친 곳 | 가장 낮은 버튼 | 가장 작은 글자 | 가장 약한 밝기 차이 | 첫 화면 밀림(CLS) |\n|---|---|---|---|---|---|\n' + done.map(r => r.fit).join('\n'));
 console.log(broken.length ? `\n깨진 규칙 ${broken.length}개\n- ${broken.join('\n- ')}` : '\n규칙을 모두 지켰습니다.');

@@ -4,6 +4,7 @@ import MapSection from '../../components/MapSection.jsx';
 import Notice from '../../components/Notice.jsx';
 import { getFoods } from '../../lib/genrank.js';
 import { mapOf, SIDO, ABROAD } from '../../lib/region.js';
+import { meta } from '../../lib/meta.js';
 
 export const revalidate = 3600;
 
@@ -11,7 +12,7 @@ export async function generateMetadata() {
   const map = mapOf((await getFoods()).foods);
   const title = 'AI 맛집 지도: 우리 동네는 몇 곳 나올까?';
   const description = `AI 6개에게 지역은 말하지 않고 맛집을 물었더니 ${map.total}곳 중 ${map.count['서울']}곳이 서울, ${map.abroad}곳이 외국이었어요.${map.zero.length ? ` ${map.zero.join(', ')}에서는 한 곳도 나오지 않았어요.` : ''}`;
-  return { title, description, alternates: { canonical: '/map' }, openGraph: { title, description, images: ['/og/map.png'] } };
+  return meta({ path: '/map', image: 'map', alt: 'AI가 말한 맛집을 지역 이름의 크기로 그린 글자 지도', title, description });
 }
 
 export default async function MapPage() {

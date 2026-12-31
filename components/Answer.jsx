@@ -14,9 +14,9 @@ export default function Answer({ answer: { deck, pick }, foods, start, home }) {
         : <>별로라고 눌렀지만 <b>{sec(pick.t)}</b> 망설였어요. 한 번 더 물어보고 찾아낸 답이에요.</>}</p>
       <div className="stack">
         <button className="btn main" onClick={() => start({ food })}>{pick.n} 가게 고르기</button>
-        <button className="btn" onClick={() => start({ partner: deck })}>나도 같은 카드로 고르기</button>
+        <button className="btn" onClick={() => start({ partner: deck })}>나도 같은 음식으로 답하기</button>
       </div>
-      <p>{others.length > 0 ? `친구가 끌린 다른 음식은 ${yeyo(others.join(', '))}.` : '친구가 끌린 음식은 이것뿐이에요.'} 같은 카드를 고르면 둘 다 끌리는 음식을 찾아 드려요.</p>
+      <p>{others.length > 0 ? `친구가 끌린 다른 음식은 ${yeyo(others.join(', '))}.` : '친구가 끌린 음식은 이것뿐이에요.'} 같은 음식에 답하면 둘 다 끌리는 음식을 찾아 드려요.</p>
       <button className="btn plain" onClick={home}>나 혼자 처음부터 고르기</button>
     </>
   );

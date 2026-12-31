@@ -11,13 +11,13 @@ test('먹고 난 뒤에만 한 번 묻는다', () => {
   assert.equal(toAsk([{ n: '치킨', at: now - 8 * 24 * H }, { n: '예전 기록' }], now), null);
 });
 
-test('어제와 오늘 고른 음식만 카드에서 뺀다', () => {
+test('어제와 오늘 고른 음식만 묻지 않는다', () => {
   const log = [{ n: '피자', at: now - 50 * H }, { n: '치킨', at: now - 40 * H }, { n: '교촌치킨', at: now - 2 * H }, { n: '국밥' }];
   assert.equal(daysAgo(now - 40 * H, now), 1);
   assert.deepEqual(recent(log, ['치킨', '피자', '국밥'], now), ['치킨']);
 });
 
-test('음식과 가게를 이어 골랐으면 한 번만 묻고, 여러 번 골라도 카드가 8장 남는다', () => {
+test('음식과 가게를 이어 골랐으면 한 번만 묻고, 여러 번 골라도 물을 음식이 8개 남는다', () => {
   const log = rate([{ n: '치킨', at: now - 22 * H }, { n: '교촌치킨', at: now - 22 * H + 60000 }], now - 22 * H + 60000, true);
   assert.equal(toAsk(log, now), null);
   assert.equal(log.filter(x => x.ok !== undefined && !x.same).length, 1);

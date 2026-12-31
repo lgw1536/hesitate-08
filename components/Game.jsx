@@ -10,17 +10,18 @@ import Result from './Result.jsx';
 import Answer from './Answer.jsx';
 import Diary from './Diary.jsx';
 import Example from './Example.jsx';
+import Needle from './Needle.jsx';
 import { Send } from './Share.jsx';
 
 const DECK = 8;
-// 처음 온 사람만 두 장으로 손을 푼다. 보자마자 답이 나오는 음식이라 읽고 누르는 속도를 재기 좋고, 결과에는 넣지 않는다.
-// 첫 화면에서 민트초코를 눌러 시작했으면 그것이 첫 장이고, 한 장만 더 한다.
+// 처음 온 사람만 두 개로 손을 푼다. 보자마자 답이 나오는 음식이라 읽고 누르는 속도를 재기 좋고, 결과에는 넣지 않는다.
+// 첫 화면에서 민트초코를 눌러 시작했으면 그것이 첫 번째이고, 하나만 더 한다.
 const WARM = ['민트초코', '고수', '오이', '가지', '건포도', '과메기'];
 const WARMED = 'hesitate-warm', WEEK = 'hesitate-week';
-const FIRST = '민트초코'; // 첫 화면에 놓인 카드. 누르면 바로 시작한다. 읽는 속도를 잴 수 없는 자리라 결과에는 넣지 않는다.
+const FIRST = '민트초코'; // 첫 화면에 놓인 첫 물음. 누르면 바로 시작한다. 읽는 속도를 잴 수 없는 자리라 결과에는 넣지 않는다.
 
-// 제목 글꼴은 글자 조각으로 나뉘어 온다. 카드가 나오는 순간 글자 모양이 바뀌지 않게 이번에 쓸 글자를 먼저 받아 둔다.
-const FIXED = '별로좋아손풀기끝이제음식가게장이에요보자마자누르세확인하려고만한번더물을사실끌리죠오늘은뿐이네빨랐면둘다앞에서멈칫했지금잠깐를비웠나내답친구의0123456789초.,?';
+// 제목 글꼴은 글자 조각으로 나뉘어 온다. 음식 이름이 나오는 순간 글자 모양이 바뀌지 않게 이번에 쓸 글자를 먼저 받아 둔다.
+const FIXED = '별로좋아손풀기끝이제음식가게이에요보자마자누르세확인하려고만한번더물을사실끌리죠오늘은뿐이네빨랐면둘다앞에서멈칫했지금잠깐를비웠나내답친구의망설였말들으면탐기록바개예AI0123456789초.,?';
 const loadGlyphs = words => document.fonts?.load(`40px ${getComputedStyle(document.querySelector('h1')).fontFamily}`, FIXED + words.join('')).catch(() => {});
 
 // reply: 친구가 '아무거나' 대신 답하라고 보낸 링크(/ask)로 들어왔다.
@@ -28,7 +29,7 @@ export default function Game({ foods, reply = false }) {
   const names = useMemo(() => foods.map(f => f.name), [foods]);
   const [view, setView] = useState('home');       // home, play, result
   const [shopFood, setShopFood] = useState(null); // 가게부터 고르러 왔으면 그 음식
-  const [friend, setFriend] = useState(null);     // 친구가 먼저 고른 카드
+  const [friend, setFriend] = useState(null);     // 친구가 먼저 답한 것
   const [answer, setAnswer] = useState(null);     // 친구가 '아무거나' 대신 보낸 답
   const [run, setRun] = useState(null);           // { queue, warm, food, partner }
   const [res, setRes] = useState([]);
@@ -62,7 +63,7 @@ export default function Game({ foods, reply = false }) {
     return () => removeEventListener('keydown', key);
   }, [landing]);
 
-  // food: 그 음식의 가게 카드로, partner: 친구와 같은 카드로, 둘 다 없으면 GenRank 자료로 뽑은 오늘 카드 8장(lib/deck.js)으로 시작한다.
+  // food: 그 음식의 가게를 묻는다, partner: 친구와 같은 음식을 묻는다, 둘 다 없으면 GenRank 자료로 뽑은 오늘 음식 8개(lib/deck.js)를 묻는다.
   const start = ({ food, partner } = {}) => {
     const skip = recent(readLog(), names);
     const queue = food ? shuffle(food.shops.map(s => s.name)) : partner ? shuffle(partner.map(x => x.n)) : deal(foods, skip, DECK);
@@ -97,7 +98,7 @@ export default function Game({ foods, reply = false }) {
     <>
       <h1>아무거나 금지</h1>
       <p className="lead">친구가 뭐 먹을지 물었어요.</p>
-      <p>음식 {DECK}장을 생각하지 말고 누르세요. 손가락이 망설인 시간으로 진짜 먹고 싶은 메뉴를 찾아서, 친구에게 보낼 답을 만들어 드려요.</p>
+      <p>음식 {DECK}개를 하나씩 물을게요. 생각하지 말고 누르세요. 손가락이 망설인 시간으로 진짜 먹고 싶은 메뉴를 찾아서, 친구에게 보낼 답을 만들어 드려요.</p>
       <div className="stack"><button className="btn main go" onClick={() => start()}>손가락이 대신 답하기</button></div>
       <p><small>30초면 끝나요. 보내기를 누르기 전에는 친구에게 아무것도 가지 않아요.</small></p>
     </>
@@ -106,14 +107,14 @@ export default function Game({ foods, reply = false }) {
   if (friend) return (
     <>
       <h1>망설임 0.8초</h1>
-      <p>친구가 음식 {friend.length}장을 먼저 골랐어요. 같은 카드를 고르면 <b>둘 다 끌리는 음식</b>을 찾아 드려요. 생각하지 말고 누르세요.</p>
+      <p>친구가 음식 {friend.length}개에 먼저 답했어요. 같은 음식에 답하면 <b>둘 다 끌리는 음식</b>을 찾고, 두 사람의 기록지를 나란히 보여 드려요. 생각하지 말고 누르세요.</p>
       <div className="stack"><button className="btn main go" onClick={() => start({ partner: friend })}>나도 고르기</button></div>
     </>
   );
   if (shopFood) return (
     <>
       <h1>망설임 0.8초</h1>
-      <p>AI가 많이 말한 {shopFood.name} 가게 {shopFood.shops.length}곳이 한 장씩 나와요. 생각하지 말고 누르면, 진짜 끌리는 가게를 알려 드려요.</p>
+      <p>AI가 많이 말한 {shopFood.name} 가게 {shopFood.shops.length}곳이 하나씩 나와요. 생각하지 말고 누르면, 진짜 끌리는 가게를 알려 드려요.</p>
       <div className="stack"><button className="btn main go" onClick={() => start({ food: shopFood })}>{shopFood.name} 가게 고르기</button><button className="btn plain" onClick={home}>음식부터 고를래요</button></div>
     </>
   );
@@ -124,13 +125,14 @@ export default function Game({ foods, reply = false }) {
         <h1>망설임 0.8초</h1>
         {old
           ? <Diary part="ask" {...{ log, names, week }} rate={(at, ok) => keep(rate(readLog(), at, ok))} />
-          : <><p className="lead">손가락이 망설인 시간으로 진짜&nbsp;먹고&nbsp;싶은 저녁을 찾아 드려요.</p><p>기숙사 저녁 6시, 배달 앱만 10분째라면 생각하지 말고 누르세요.</p></>}
+          : <><p className="lead">별로라고 눌러도 손이 멈추면 들켜요. 진짜&nbsp;먹고&nbsp;싶은 저녁을 찾아 드려요.</p><p>입맛 거짓말 탐지기예요. 기숙사 저녁&nbsp;6시, 배달&nbsp;앱만 10분째라면 생각하지 말고 누르세요.</p></>}
         <div className="stage"><div className="word">{FIRST}</div></div>
+        <Needle />
         <div className="ans" role="group" aria-label={`${FIRST}, 누르면 바로 시작해요`}><button onClick={() => start()}><kbd aria-hidden="true">←</kbd>별로</button><button className="yes" onClick={() => start()}>좋아<kbd aria-hidden="true">→</kbd></button></div>
       </div>
-      <p className="after"><b>입맛 거짓말 탐지기예요.</b> 별로라면서 손이 멈춘 음식은 한 번 더 물어봐요. 누르면 바로 시작하고, 음식 {DECK}장에 30초면 끝나요.</p>
-      <p>카드에는 이번 주에 AI가 바로 고른 음식과 AI도 망설인 음식을 섞어요. 고른 음식은 다음 날까지 빠지고, 내일 저녁에 다시 오면 잘 골랐는지 물어볼게요.</p>
-      <Send label="‘아무거나’라는 친구에게 보내기" text="아무거나 말고 이거 8장만 눌러 줘. 진짜 먹고 싶은 게 나와" path="/ask" />
+      <p className="after"><b>누르면 바로 시작해요.</b> 음식 {DECK}개에 별로, 좋아로만 답하면 30초 뒤에 나와 AI의 기록지가 나란히 나와요.</p>
+      <p>별로라면서 손이 멈춘 음식은 한 번 더 물어요. 이번 주에 AI가 바로 고른 음식과 AI도 망설인 음식을 섞어서 묻고, 내일 저녁에 다시 오면 잘 골랐는지 물어볼게요.</p>
+      <Send label="‘아무거나’라는 친구에게 보내기" text="아무거나 말고 이거 8개만 눌러 줘. 진짜 먹고 싶은 게 나와" path="/ask" />
       {old ? <Diary {...{ log, names, week }} wipe={() => keep([])} /> : <Example foods={foods} />}
     </>
   );

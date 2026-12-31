@@ -5,7 +5,7 @@ import { WORRIES } from '../lib/worry.js';
 
 const ago = at => { const d = daysAgo(at); return d <= 0 ? '아까' : d === 1 ? '어제' : `${d}일 전에`; };
 
-// part="ask": 첫 화면 카드 위에 한 가지만 묻거나 알린다. 나머지 기록은 카드 아래에 보여 준다.
+// part="ask": 첫 화면의 음식 이름 위에 한 가지만 묻거나 알린다. 나머지 기록은 별로와 좋아 아래에 보여 준다.
 export default function Diary({ part, log, names, week, rate, wipe }) {
   const ask = toAsk(log), skip = recent(log, names), done = log.filter(x => x.ok !== undefined && !x.same), good = done.filter(x => x.ok).length;
   const count = {};
@@ -18,7 +18,7 @@ export default function Diary({ part, log, names, week, rate, wipe }) {
         <h2>{ago(ask.at)} 고른 {ask.n}, 잘 골랐나요?</h2>
         <div className="two"><button className="btn" onClick={() => rate(ask.at, true)}>잘 골랐어요</button><button className="btn" onClick={() => rate(ask.at, false)}>다른 걸 먹을걸</button></div>
       </div>
-    : <p className="lead">{skip.length > 0 ? `${un(skip.join(', '))} 최근에 골라서 오늘 카드에서 뺐어요.` : done.length > 0 ? `손가락 말을 듣고 ${done.length}번 중 ${good}번 잘 골랐어요.` : '오늘 저녁도 생각하지 말고 누르세요.'}</p>;
+    : <p className="lead">{skip.length > 0 ? `${un(skip.join(', '))} 최근에 골라서 오늘은 뺐어요.` : done.length > 0 ? `손가락 말을 듣고 ${done.length}번 중 ${good}번 잘 골랐어요.` : '오늘 저녁도 생각하지 말고 누르세요.'}</p>;
   return (
     <div className="diary">
       {week && <p>지난번에 온 뒤로 AI의 답이 새로 나왔어요. 이번 주에 AI가 가장 못 고른 음식은 <a href={`/food/${week.slug}`}>{week.name}</a>{yeyo(week.name).slice(week.name.length)}.</p>}

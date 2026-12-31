@@ -4,7 +4,7 @@ import { readSpeed, fastest, hesitation, judge, askAgain, packDeck, unpackDeck, 
 
 const card = (n, like, t) => ({ n, like, t });
 
-test('손 푸는 카드로 잰 속도에서 글자 읽는 시간을 뺀다', () => {
+test('손 푸는 음식으로 잰 속도에서 글자 읽는 시간을 뺀다', () => {
   assert.equal(readSpeed([{ n: 2, t: 550 }, { n: 2, t: 650 }, { n: 2, t: 600 }]), 550);
   assert.equal(hesitation(1500, 3, 550), 875);
   assert.equal(hesitation(300, 3, 550), 0);
@@ -12,7 +12,7 @@ test('손 푸는 카드로 잰 속도에서 글자 읽는 시간을 뺀다', () 
 
 const slow = again => [card('치킨', true, 200), card('피자', false, 300), { ...card('국밥', false, 1800), again }, card('라멘', false, 250)];
 
-test('별로라면서 오래 걸린 카드를 다시 묻고, 티 나지 않게 좋아한 카드를 섞는다', () => {
+test('별로라면서 오래 걸린 음식을 다시 묻고, 티 나지 않게 좋아한 음식을 섞는다', () => {
   assert.deepEqual(askAgain(slow()), ['국밥', '치킨']);
   assert.deepEqual(askAgain([card('치킨', false, 200), card('피자', false, 300)]), []);
 });
@@ -49,7 +49,7 @@ test('아무거나 대신 보낸 답은 고른 음식까지 되살리고, 망가
   for (const bad of ['', null, 'x', packDeck(deck, index), packDeck(deck, index) + 'z', packDeck(deck, index) + '4']) assert.equal(unpackAnswer(bad, names), null);
 });
 
-test('다시 와서 손을 풀지 않은 사람은 이번에 가장 빨리 누른 카드가 기준이 된다', () => {
+test('다시 와서 손을 풀지 않은 사람은 이번에 가장 빨리 누른 것이 기준이 된다', () => {
   const raw = [{ n: '치킨', t: 900 }, { n: '국밥', t: 700 }, { n: '라멘', t: 2400 }], base = fastest(raw, SLOWEST);
   assert.equal(base, 650);
   assert.deepEqual(raw.map(x => hesitation(x.t, x.n.length, base)), [200, 0, 1700]);

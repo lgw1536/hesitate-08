@@ -1,33 +1,42 @@
 import Link from 'next/link';
 import Foot from '../../components/Foot.jsx';
 import Notice from '../../components/Notice.jsx';
+import Pen, { Holes } from '../../components/Pen.jsx';
 import Source, { Sources } from '../../components/Source.jsx';
 import Spread, { Wall } from '../../components/Spread.jsx';
 import { getFoods } from '../../lib/genrank.js';
-import { byHesitation, changed, topRate, weekFacts } from '../../lib/summarize.js';
+import { byHesitation, changed, weekFacts } from '../../lib/summarize.js';
+import { wobble } from '../../lib/deck.js';
+import { un, yeyo } from '../../lib/korean.js';
+import { meta } from '../../lib/meta.js';
 
 export const revalidate = 3600;
-export const metadata = {
-  title: 'AI가 가장 못 고르는 음식',
-  description: 'AI 6개에 음식 14가지의 가게를 물었을 때 답이 가장 많이 갈린 음식부터 보여 드려요. 짜장면, 라멘, 국밥, 치킨, 햄버거까지 매주 바뀌는 AI의 망설임.',
-  alternates: { canonical: '/foods' },
-  openGraph: { title: 'AI가 가장 못 고르는 음식', images: ['/og/home.png'] },
-};
+export async function generateMetadata() {
+  const order = byHesitation((await getFoods()).foods), hard = order[0], easy = order.at(-1);
+  return meta({
+    path: '/foods', image: 'foods', alt: 'AI가 가장 못 고르는 음식. 음식마다 AI의 답이 흔들린 만큼 튄 선',
+    title: 'AI가 가장 못 고르는 음식 14가지',
+    description: `AI 6개에 음식 14가지의 가게를 여러 번 물었어요. ${un(hard.name)} 가장 많이 나온 가게도 ${hard.trials}번 중 ${hard.shops[0].count}번뿐이고, ${un(easy.name)} ${easy.trials}번 ${easy.shops[0].count === easy.trials ? '모두' : `중 ${easy.shops[0].count}번`} ${yeyo(easy.shops[0].name)}. 매주 바뀌는 AI의 망설임을 순서대로 보여 드려요.`,
+  });
+}
 
 export default async function Foods() {
-  const { foods, live, notice } = await getFoods(), order = byHesitation(foods), facts = weekFacts(foods), L = facts.local, A = L.again;
+  const { foods, live, notice } = await getFoods(), order = byHesitation(foods), facts = weekFacts(foods), L = facts.local, A = L.again, same = new Set(foods.map(f => f.trials)).size === 1;
   return (
     <main className="wrap">
       <Notice text={notice} />
       <nav className="nav"><Link href="/">망설임 0.8초</Link></nav>
       <h1>AI가 가장 못&nbsp;고르는 음식</h1>
-      <p>AI들이 가장 자주 말한 가게가 몇 번 나왔는지 셌어요. 적게 나올수록 답이 갈린 음식이에요.</p>
-      <ul className="rows">{order.map((f, k) => (
-        <li className={'row' + (k === 0 ? ' hit' : '')} key={f.slug}><b><Link prefetch={false} href={`/food/${f.slug}`}>{f.name}</Link></b>
-          <div className="track"><i style={{ width: `${Math.round(55 * topRate(f))}%` }} /><span>{f.trials}번 중 {f.shops[0].count}번</span></div>
-          <div className="under"><Source href={f.source}>GenRank 질문 보기: {f.question}</Source></div></li>
-      ))}</ul>
-      <p><small>질문이 최근 4주 안에 새로 생긴 음식은 물은 횟수가 적어서 비율로 순서를 정했어요. 순서는 이 사이트가 정한 것이고 GenRank의 순위가 아니에요.</small></p>
+      <p>AI를 거짓말 탐지기에 앉혔어요. 같은 질문을 여러 번 물었을 때 답이 자꾸 바뀐 음식일수록 바늘이 크게 튀어요.</p>
+      <div className="paper">
+        <Holes />
+        <p className="who"><b>AI</b><br />{same ? `${order[0].trials}번` : '여러 번'} 물었을 때</p>
+        <ul className="alone">{order.map((f, k) => {
+          const { count } = f.shops[0];
+          return <li className={'beat' + (k === 0 ? ' hit' : '')} key={f.slug}><strong><Link prefetch={false} href={`/food/${f.slug}`}>{f.name}</Link></strong><Pen side="ai" back={1} v={Math.round(62 * wobble(f))}><a href={f.source} target="_blank" rel="noopener" aria-label={`GenRank ${f.name} 질문, ${f.trials}번 중 ${count}번 같은 답`}>{count === f.trials ? `${count}번 모두 같은 답` : `${same ? '' : `${f.trials}번 중 `}${count}번만 같은 답`}</a></Pen></li>;
+        })}</ul>
+      </div>
+      <p><small>밑줄 친 횟수를 누르면 GenRank의 그 질문이 열려요. {same ? '' : '질문이 최근 4주 안에 새로 생긴 음식은 물은 횟수가 적어서 비율로 순서를 정했어요. '}순서는 이 사이트가 정한 것이고 GenRank의 순위가 아니에요.</small></p>
       <div className="stack"><Link className="btn main" href="/">나는 어떤 음식에서 망설일까?</Link></div>
       <section className="about">
         <h2>고르지 않고 되물은 답도 있어요</h2>

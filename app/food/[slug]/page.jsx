@@ -9,18 +9,19 @@ import { mapOf } from '../../../lib/region.js';
 import { byHesitation, changed } from '../../../lib/summarize.js';
 import { stick, un } from '../../../lib/korean.js';
 import { nearby } from '../../../lib/share.js';
+import { meta } from '../../../lib/meta.js';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
 export const generateStaticParams = () => FOODS.map(f => ({ slug: f.slug }));
 
 export async function generateMetadata({ params }) {
-  const { slug } = await params, meta = findFood(slug);
-  if (!meta) return {};
+  const { slug } = await params;
+  if (!findFood(slug)) return {};
   const f = (await getFoods()).foods.find(x => x.slug === slug);
   const title = `${f.name} 어디서 먹을까? AI 6개의 답과 내 망설임`;
   const description = `"${f.question}"라고 AI에게 ${f.trials}번 물었더니 ${f.shops.slice(0, 3).map(s => s.name).join(', ')} 순으로 많이 나왔어요. 나는 ${f.name} 가게 앞에서 몇 초 망설이는지도 재 보세요.`;
-  return { title, description, alternates: { canonical: `/food/${slug}` }, openGraph: { title, description, images: [`/og/${slug}.png`] } };
+  return meta({ path: `/food/${slug}`, image: slug, alt: `${f.name} 아래에 별로와 좋아 두 칸, 그 사이에서 크게 튄 선`, title, description });
 }
 
 const Dots = ({ n, of }) => <div className="dots" style={{ '--n': of }} role="img" aria-label={`${of}번 중 ${n}번`}>{Array.from({ length: of }, (_, k) => <i key={k} className={k < n ? 'on' : ''} />)}</div>;

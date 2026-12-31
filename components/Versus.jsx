@@ -1,8 +1,8 @@
 import { Fragment, useState } from 'react';
-import { topRate } from '../lib/summarize.js';
-import { alike, SURE } from '../lib/deck.js';
-import { eul, yeyo, sec, i as iga } from '../lib/korean.js';
+import { aiPick, alike, record, SURE } from '../lib/deck.js';
+import { eul, ro, sec, weekText, i as iga } from '../lib/korean.js';
 import Source, { Sources } from './Source.jsx';
+import Trace from './Trace.jsx';
 import { HOMES, MINE } from './Where.jsx';
 import { read, write } from '../lib/store.js';
 
@@ -49,17 +49,31 @@ export function TieBreak({ foods, food, names }) {
   );
 }
 
-// 다 고른 카드를 나와 AI가 어디서 망설였는지 견준다(lib/deck.js). 내 쪽은 누른 시간, AI 쪽은 GenRank에서 여러 번 물은 기록이다.
-export function WithAi({ foods, all }) {
-  const { ai, both, me } = alike(foods, all), list = cards => cards.map(x => x.n).join(', ');
-  if (!ai.length) return null; // 친구가 보낸 카드에는 AI가 망설인 음식이 없을 수도 있다
-  const worst = [...ai].sort((a, b) => topRate(a.food) - topRate(b.food))[0];
+// 나와 AI(또는 친구)를 거짓말 탐지기에 나란히 앉힌 기록지(lib/deck.js의 record)
+export const Record = ({ cards, ...more }) => <Trace {...record(cards, more)} />;
+
+// 내가 본 음식의 기록지와, 거기서 읽히는 것 한 줄
+export function WithAi({ foods, friend, cards, hit, slow }) {
+  const { both, me } = alike(foods, cards), list = xs => xs.map(x => x.n).join(', '), seen = foods.filter(f => cards.some(x => x.n === f.name));
   return (
     <>
-      <h2 className="sub">{both.length ? `AI와 함께 망설인 음식은 ${yeyo(list(both))}` : 'AI가 망설인 음식을 나는 바로 눌렀어요'}</h2>
-      <p>AI는 이 카드 중에서 {list(ai)} 앞에서 망설였어요. 여러 번 물으면 답이 자꾸 바뀌는 음식이에요.{me.length > 0 && <> <b>AI가 바로 고른 {list(me)} 앞에서는 나만 {me.length === 1 ? `${sec(me[0].t)} ` : ''}멈췄어요.</b></>}</p>
-      <p><a href={`/food/${worst.food.slug}`}>{worst.n}, AI마다 뭐라고 했는지 보기</a></p>
-      <Sources label="출처: GenRank.com 질문" foods={[...ai, ...me].map(x => x.food)} />
+      <h2 className="stop">{friend ? '나와 친구의 탐지 기록' : both.length ? `${list(both)} 앞에서 둘 다 망설였어요` : me.length ? `${list(me)} 앞에서 나만 망설였어요` : 'AI가 망설인 음식을 나는 바로 눌렀어요'}</h2>
+      <Record {...{ foods, friend, cards, hit, slow }} />
+      {!friend && <p>오른쪽 바늘은 같은 질문을 여러 번 받은 AI예요. 답이 자꾸 바뀐 음식일수록 크게 튀어요.{both.length > 0 && me.length > 0 && <> <b>AI가 바로 고른 {list(me)} 앞에서는 나만 {me.length === 1 ? `${sec(me[0].t)} ` : ''}멈췄어요.</b></>}</p>}
+      {!friend && <Sources label={`AI의 답: GenRank.com ${weekText(foods[0].week)}, 질문`} foods={seen} />}
+    </>
+  );
+}
+
+// 손가락 말을 듣기 싫으면 AI 말을 들을 수도 있다: 내가 본 음식 가운데 AI가 가장 흔들리지 않은 것
+export function AiPick({ foods, cards, hit, go, choose }) {
+  const f = aiPick(foods, cards), top = f?.shops[0];
+  if (!f) return null;
+  return (
+    <>
+      <h2 className="stop">AI 말을 들으면 {f.name}</h2>
+      <p>이 중에서 AI가 가장 흔들리지 않은 음식이에요. {f.name} 가게를 물으면 {f.trials}번 {top.count === f.trials ? '모두' : `중 ${top.count}번`} <b>{eul(top.name)}</b> 말했어요.{f.name === hit && ' 내 손가락과 같은 답이에요.'} <Source href={f.source}>GenRank {f.name} 질문</Source></p>
+      {f.name !== hit && <div className="stack"><button className="btn" onClick={() => choose(f.name)}>AI 말대로 {ro(f.name)} {go}</button></div>}
     </>
   );
 }

@@ -3,17 +3,16 @@ import { useMemo } from 'react';
 import { judge, together } from '../lib/hesitation.js';
 import { steadier } from '../lib/summarize.js';
 import { ro, un, eul, i as iga, yeyo, sec } from '../lib/korean.js';
-import Bars from './Bars.jsx';
 import Held from './Held.jsx';
 import Share, { CopyAsk, CopyName, Reply } from './Share.jsx';
 import Why from './Why.jsx';
-import { AiToo, TieBreak, WithAi, ShopVsAi, FarFromMe } from './Versus.jsx';
+import { AiPick, AiToo, TieBreak, Record, WithAi, ShopVsAi, FarFromMe } from './Versus.jsx';
 import { nearby } from '../lib/share.js';
 import { WORRIES } from '../lib/worry.js';
 
 const took = t => (t < 50 ? '망설임 없이 눌렀어요.' : `${sec(t)} 걸렸어요.`);
 
-// food: 가게를 고른 결과면 그 음식, friend: 같은 카드를 먼저 고른 친구, reply: 친구에게 답을 보내러 왔다.
+// food: 가게를 고른 결과면 그 음식, friend: 같은 음식에 먼저 답한 친구, reply: 친구에게 답을 보내러 왔다.
 // why: 정한 음식 앞에서 걸렸다고 누른 것(lib/worry.js), tell: 그것을 고르기
 export default function Result({ foods, names, res, pick, choose, why, tell, topRef, food, friend, reply, again, home, shop }) {
   const r = useMemo(() => judge(res), [res]);
@@ -25,6 +24,7 @@ export default function Result({ foods, names, res, pick, choose, why, tell, top
   const tie = !both && !x && r.close ? steadier([y.n, z.n], { foods, food }) : null; // 손가락으로 못 가리면 AI가 덜 흔들린 쪽
   const [first, next] = tie && tie === z.n ? [z, y] : [y, z];
   const go = answering ? '답할래요' : '정할래요';
+  const cards = res.map(q => r.all.find(a => a.n === q.n)); // 누른 차례대로
   const title = text => <h1 ref={topRef} tabIndex={-1}>{text}</h1>;
   const ai = (n, mine) => <AiToo {...{ foods, food, mine }} name={n} />; // 내 망설임 바로 아래에 놓는 AI의 망설임
   const button = (n, text, main) => <button className={'btn' + (main ? ' main' : '')} onClick={() => choose(n)}>{text}</button>;
@@ -46,7 +46,7 @@ export default function Result({ foods, names, res, pick, choose, why, tell, top
         {food && <CopyName name={pick} />}
       </div>
       {plan && chosen.places && <FarFromMe food={chosen} go={() => shop(chosen)} />}
-      <div className="stack"><Share {...{ pick, res, names, food, all: r.all, hit: x?.n, reply: answering }} /></div>
+      <div className="stack"><Share {...{ pick, res, names, foods, food, friend, cards, slow: r.line, hit: x?.n, reply: answering }} /></div>
     </>;
   }
   else if (both) head = <>
@@ -68,8 +68,8 @@ export default function Result({ foods, names, res, pick, choose, why, tell, top
     {tie ? <TieBreak {...{ foods, food }} names={[first.n, next.n]} /> : !r.close && ai(y.n)}
     <div className="stack">{button(first.n, `${ro(first.n)} ${go}`, true)}{next && button(next.n, `${ro(next.n)} ${go}`)}</div>
   </>;
-  else if (r.all.every(q => q.away)) head = <>{title('잠깐 자리를 비웠나요?')}<p>8초를 넘긴 카드는 빼는데, 이번에는 모두 넘겨서 결과를 내지 못했어요. 다시 해 보세요.</p></>;
-  else head = <>{title('지금은 다\u00a0별로네요')}<p>망설인 것도 없었어요. 다시 하면 다른 {food ? '음식이' : '카드가'} 나와요.</p></>;
+  else if (r.all.every(q => q.away)) head = <>{title('잠깐 자리를 비웠나요?')}<p>8초를 넘긴 답은 빼는데, 이번에는 모두 넘겨서 결과를 내지 못했어요. 다시 해 보세요.</p></>;
+  else head = <>{title('지금은 다\u00a0별로네요')}<p>망설인 것도 없었어요. 다시 하면 다른 음식이 나와요.</p></>;
 
   return (
     <>
@@ -80,11 +80,13 @@ export default function Result({ foods, names, res, pick, choose, why, tell, top
       {!pick && r.unsure && <p><b>{un(r.unsure.n)}</b> 좋다고 하면서도 {sec(r.unsure.t)} 멈췄어요. 가격이나 배달이 걸렸다면, 진짜 먹고 싶은 건 이쪽일 수도 있어요.</p>}
       {!pick && more.map(q => <p key={q.n}><b>{q.n}</b>도 별로라고 했지만 {sec(q.t)} 망설였어요. {q.again.like ? '다시 물으니 좋다고 했어요.' : '다시 물어도 망설였어요.'}</p>)}
       {!pick && rest.length > 0 && <div><h2 className="sub">끌린 다른 {food ? '가게' : '음식'}</h2><div className="chips">{rest.map(q => <button className="chip" key={q.n} onClick={() => choose(q.n)}>{q.n}</button>)}</div></div>}
-      {!pick && <><h2 className="sub">내가 망설인 시간</h2><Bars rows={r.all} hit={x?.n} /></>}
-      {food ? <ShopVsAi food={food} name={pick || (x || first || r.all[0]).n} /> : !pick && <WithAi foods={foods} all={r.all} />}
+      {!pick && (food
+        ? <><h2 className="stop">{food.name} 가게 앞에서 나와 AI</h2><Record {...{ foods, food, cards }} hit={x?.n} slow={r.line} /></>
+        : <><WithAi {...{ foods, friend, cards }} hit={(both || x)?.n} slow={r.line} /><AiPick {...{ foods, cards, go, choose }} hit={(x || y)?.n} /></>)}
+      {food && <ShopVsAi food={food} name={pick || (x || first || r.all[0]).n} />}
       {pick && !answering && <p>내일 다시 오면 잘 골랐는지 물어볼게요.</p>}
-      <div className="stack"><button className="btn" onClick={again}>{food ? '음식부터 다시 하기' : friend ? '같은 카드로 다시 하기' : '다른 음식으로 다시 하기'}</button><button className="btn plain" onClick={home}>처음으로</button></div>
-      {!pick && <p><small>재미로 보는 결과예요. 읽고 누르는 데 걸리는 시간은 가장 빨리 누른 카드로 재서 뺐고, 별로라면서 오래 걸린 카드는 한 번 더 물었어요.</small></p>}
+      <div className="stack"><button className="btn" onClick={again}>{food ? '음식부터 다시 하기' : friend ? '같은 음식으로 다시 하기' : '다른 음식으로 다시 하기'}</button><button className="btn plain" onClick={home}>처음으로</button></div>
+      {!pick && <p><small>재미로 보는 결과예요. 읽고 누르는 데 걸리는 시간은 가장 빨리 누른 것으로 재서 뺐고, 별로라면서 오래 걸린 것은 한 번 더 물었어요.</small></p>}
     </>
   );
 }

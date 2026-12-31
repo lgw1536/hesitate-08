@@ -11,8 +11,14 @@ import { byHesitation, changed, forGame, weekFacts } from '../lib/summarize.js';
 import { mapOf } from '../lib/region.js';
 import { eul } from '../lib/korean.js';
 import { SITE } from '../lib/site.js';
+import { meta } from '../lib/meta.js';
 
 export const revalidate = 3600;
+export const metadata = meta({
+  path: '/', image: 'home', alt: '별로라면서 손은 멈췄다. 별로와 좋아 사이에서 크게 튄 선',
+  title: '망설임 0.8초: 별로라고 눌러도 들키는 오늘 저녁 메뉴',
+  description: '입맛 거짓말 탐지기예요. 음식 8개에 별로, 좋아로 답하면 손가락이 멈춘 시간으로 사실은 끌리는 메뉴를 찾아 드려요. AI는 같은 음식 앞에서 얼마나 흔들렸는지 기록지에 나란히 나와요.',
+});
 
 export default async function Home() {
   const { foods, live, notice } = await getFoods();

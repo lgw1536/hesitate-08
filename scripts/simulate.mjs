@@ -5,7 +5,7 @@ import { readSpeed, fastest, hesitation, judge, askAgain, SLOWEST } from '../lib
 const PEOPLE = 20000, READ = 75; // READ: 세 글자 읽는 시간(ms)
 const normal = () => { let u = 0; for (let k = 0; k < 12; k++) u += Math.random(); return u - 6; };
 
-// warm: 손 푸는 카드 수(다시 온 사람은 0), pull: 별로라고 눌렀지만 끌리는 음식에서 더 걸리는 시간(없으면 0)
+// warm: 손 푸는 음식 수(다시 온 사람은 0), pull: 별로라고 눌렀지만 끌리는 음식에서 더 걸리는 시간(없으면 0)
 function trial({ sd, warm, pull }) {
   const press = ms => ms * Math.exp(sd * normal());
   const base = warm ? readSpeed(Array.from({ length: warm }, () => ({ n: 3, t: press(650) + READ }))) : SLOWEST;

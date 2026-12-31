@@ -59,22 +59,32 @@ a { color: inherit; text-underline-offset: 3px; }
 .src { font-size: 13.5px; line-height: 1.5; display: inline-block; padding: 4px 0; margin-right: 10px; }
 .srcs { font-size: 13.5px; line-height: 1.9; } /* 여러 질문을 함께 센 숫자의 출처. 한 줄로 모으고 손가락이 닿게 줄을 띄운다 */
 
-/* ---------- 첫 화면: 설명 대신 첫 카드가 놓여 있다. 제목, 한 줄, 카드, 별로와 좋아가 휴대폰 한 화면에 꼭 찬다 ---------- */
+/* ---------- 첫 화면: 설명 대신 첫 물음이 놓여 있다. 제목, 한 줄, 음식, 별로와 좋아가 휴대폰 한 화면에 꼭 찬다 ---------- */
 .first { display: flex; flex-direction: column; min-height: calc(100svh - 28px); } /* 28px은 .wrap의 위 여백 */
 [data-early] .ans { opacity: .55; } /* 준비되기 전에 누른 것도 받았다고 알린다(components/Early.jsx) */
-[data-link] .first > :not(h1) { display: none; } /* 친구나 가게 링크로 왔으면 첫 카드를 보여 주지 않고 잠깐 기다린다 */
+[data-link] .first > :not(h1) { display: none; } /* 친구나 가게 링크로 왔으면 첫 물음을 보여 주지 않고 잠깐 기다린다 */
 [data-link] .first::after { content: '잠깐만요, 여는 중이에요.'; margin-top: 18px; }
 .notice + .first { min-height: calc(100svh - 126px); } /* 알림이 떠도 별로와 좋아가 첫 화면에 남는다 */
-.notice + .first .stage { padding: 12px 0; }
+.notice + .first { --pen: 40px; }
+.notice + .first .stage { padding: 6px 0 calc(var(--pen) + 6px); }
 .notice + .first .ans button { min-height: min(28svh, 250px); }
 .first .lead + p { margin: 4px 0 0; text-wrap: balance; }
-.first .stage { padding: 20px 0; }
+.first { --pen: min(8.5svh, 72px); }
+.first .stage { padding: 12px 0 calc(var(--pen) + 10px); }
 .first .word { font-size: clamp(56px, 19vw, 116px); }
 .first .ans { margin: 0 calc(50% - 50vw); }
 .first .ans button { min-height: min(34svh, 250px); }
 .first .ask { margin-top: 18px; }
 .first .ask h2 { font-size: clamp(24px, 7vw, 32px); margin-bottom: 14px; }
 .after { margin-top: 24px; font-size: 18px; }
+
+/* ---------- 첫 화면의 선: 별로 위를 빠르게 지나다 좋아 앞에서 딱 0.8초 멈췄다가 넘어간다 ---------- */
+.needle { position: relative; z-index: 1; display: flex; align-items: flex-end; height: 0; margin: 0 calc(50% - 50vw); pointer-events: none; }
+.needle i { flex: 1; height: 4px; background: var(--ink); transform-origin: 0 50%; animation: fill .4s .3s linear both; }
+.needle i:last-child { animation-delay: 1.5s; }
+.needle svg { width: 60px; height: var(--pen); margin-bottom: 2px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; animation: stall .8s .7s linear both; }
+.needle path { vector-effect: non-scaling-stroke; }
+@keyframes stall { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px 0 -20px 0); } }
 @media (max-height: 480px) { /* 휴대폰을 눕혔을 때도 두 버튼이 첫 화면에 남는다 */
   .wrap { padding-top: 12px; }
   .first { min-height: calc(100svh - 12px); }
@@ -89,6 +99,7 @@ a { color: inherit; text-underline-offset: 3px; }
   .first .lead + p { font-size: 14px; margin: 0; }
   .first .stage { padding: 8px 0; }
   .first .word { font-size: 46px; }
+  .needle { display: none; }
 }
 
 /* ---------- 글자 지도: 상자도 색 단계도 없이 글자 크기로만 읽는다. 글자 넓이가 AI가 말한 가게 수다 ---------- */
@@ -201,7 +212,34 @@ a:active, button:active { opacity: .7; } /* 누르는 동안만 옅어져서 눌
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.stop { margin-top: 36px; }
+.stop { margin-top: 44px; }
+
+/* ---------- 거짓말 탐지 기록지: 가운데에 음식, 왼쪽에 나, 오른쪽에 AI. 종이가 내려오는 동안 두 바늘이 함께 긋는다 ---------- */
+.paper { position: relative; margin: 18px calc(50% - 50vw) 6px; padding: 18px 28px 20px; background: var(--soft); }
+.paper > :not(.holes) { max-width: 600px; margin-left: auto; margin-right: auto; }
+.holes { position: absolute; top: 0; left: 4px; width: 14px; height: 100%; stroke: var(--bg); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0 22; }
+.holes + .holes { left: auto; right: 4px; }
+.alone { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 0; padding: 0; list-style: none; } /* AI 바늘 하나만 있는 기록지(/foods) */
+.alone strong { text-align: right; }
+.trace { display: grid; grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr); }
+.who { margin: 0 0 12px; font-size: 13.5px; line-height: 1.4; }
+.who b { font: 400 26px/1.1 var(--big); }
+.who.ai { text-align: right; }
+.beat { display: contents; }
+.beat strong { padding: 0 12px; font: 400 20px/46px var(--big); text-align: center; }
+.pen { position: relative; height: 46px; }
+.pen svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.pen path { vector-effect: non-scaling-stroke; }
+.pen.ai svg { transform: scaleX(-1); }
+.pen span { position: absolute; top: 50%; right: calc(var(--v) + 8px); translate: 0 -50%; font-size: 13.5px; line-height: 1.3; text-align: right; white-space: nowrap; }
+.pen.ai span { right: auto; left: calc(var(--v) + 8px); text-align: left; }
+.trace.long strong { font-size: 17px; padding: 0 9px; } /* 가게 이름처럼 긴 이름이 섞였을 때 */
+.hit .me path { fill: var(--pop); }
+.hit strong { background: var(--pop); color: var(--popink); }
+.live .pen svg { animation: print var(--t) var(--d) linear both; }
+.live .pen span { animation: show .15s calc(var(--d) + var(--t)) both; }
+@keyframes print { from { clip-path: inset(0 -20px 100% -20px); } to { clip-path: inset(0 -20px 0 -20px); } }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; list-style: none; }
 .too { margin: 22px 0; } /* 내 띠 바로 아래에 놓는 AI의 망설임. 네모 하나가 AI에게 한 번 물은 것이다 */
 .too p { margin: 10px 0 0; }
 .too p + .dots { margin-top: 18px; }
@@ -222,10 +260,7 @@ a:active, button:active { opacity: .7; } /* 누르는 동안만 옅어져서 눌
 .track span { flex: none; max-width: 70%; }
 .hit .track i { height: 12px; border-radius: 6px; background: var(--pop); }
 .under { grid-column: 1 / -1; margin-top: -12px; }
-.live i { animation: grow var(--t) linear both; }
-.live span { animation: show .15s var(--t) both; }
 @keyframes fill { from { transform: scaleX(0); } }
-@keyframes grow { from { width: 4px; } }
 @keyframes show { from { opacity: 0; } }
 body[data-view='result'] .about { display: none; }
 
@@ -282,15 +317,16 @@ blockquote { margin: 0; padding: 14px 16px; background: var(--soft); border-radi
 
 /* ---------- 움직임을 줄이도록 설정한 기기: 다 찬 모습으로 바로 보여 준다 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .live i, .live span, .held i { animation: none; }
+  .live .pen svg, .live .pen span, .held i, .needle i, .needle svg { animation: none; }
 }
 
 /* ---------- 컴퓨터: 두 버튼을 가운데로 모아 마우스가 움직이는 거리를 줄인다 ---------- */
 @media (min-width: 800px) {
   .wrap { padding-top: 44px; }
   .first { min-height: 0; }
-  .first .stage { min-height: 230px; }
+  .first .stage { min-height: 290px; }
   .first .ans { margin: 0; }
+  .needle { margin: 0 0 10px; }
   .ans { width: 100%; max-width: 760px; margin: 0 auto 32px; gap: 12px; }
   .ans button { min-height: 170px; border-radius: 14px; }
 }
