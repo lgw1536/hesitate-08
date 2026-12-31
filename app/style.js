@@ -97,6 +97,7 @@ a { color: inherit; text-underline-offset: 3px; }
   .notice + .first .word { font-size: 32px; }
   .first h1 { font-size: 28px; }
   .first .lead { font-size: 17px; margin: 4px 0 0; }
+  .first .lead span { display: inline; }
   .first .lead + p { font-size: 14px; margin: 0; }
   .first .stage { padding: 8px 0; }
   .first .word { font-size: 46px; }
