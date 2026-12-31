@@ -132,6 +132,6 @@ await browser.close();
 console.log(`${site}, 결과: ${done[0].title}\n`);
 console.log('첫 화면(px)\n\n| 휴대폰 화면 | 제목 | 한 줄 설명 | 첫 물음 | 별로, 좋아 |\n|---|---|---|---|---|\n' + done.map(r => r.first).join('\n'));
 console.log('\n결과 화면(px)\n\n| 휴대폰 화면 | 제목 | 망설인 시간 띠 | AI의 망설임 | 정하기 버튼 |\n|---|---|---|---|---|\n' + done.map(r => r.result).join('\n'));
-console.log('\n모든 화면\n\n| 휴대폰 화면 | 가로로 넘친 곳 | 가장 낮은 버튼 | 가장 작은 글자 | 가장 약한 밝기 차이 | 첫 화면 밀림(CLS) |\n|---|---|---|---|---|---|\n' + done.map(r => r.fit).join('\n'));
+console.log('\n모든 화면\n\n| 휴대폰 화면 | 넘치거나 잘린 곳 | 가장 낮은 버튼 | 가장 작은 글자 | 가장 약한 밝기 차이 | 첫 화면 밀림(CLS) |\n|---|---|---|---|---|---|\n' + done.map(r => r.fit).join('\n'));
 console.log(broken.length ? `\n깨진 규칙 ${broken.length}개\n- ${broken.join('\n- ')}` : '\n규칙을 모두 지켰습니다.');
 process.exitCode = broken.length ? 1 : 0;
