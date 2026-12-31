@@ -20,12 +20,16 @@ function tremor(width, size) {
   return d + at(most + 1, UP) + `L${width} ${UP}`;
 }
 
+// 바늘과 함께 휴대폰도 떤다. 12ms로 시작해 바늘이 커지는 만큼 34ms까지 세지고, 4초 뒤에는 멈춘다. 안드로이드의 크롬과 삼성 인터넷에서만 떨리고, 아이폰은 웹이 떨게 할 수 없어 바늘만 떨린다.
+const BUZZ = Array.from({ length: 40 }, (_, k) => Math.round(12 + 22 * (1 - Math.exp(-k / 9)))).flatMap(ms => [ms, 100 - ms]);
+
 // 고르는 동안의 바늘. 곧게 있다가 망설였다고 볼 만큼 지나면(lib/hesitation.js의 tremblesAt) 떨리기 시작해, 오래 멈출수록 높고 넓게 번진다.
 // 누르면 바로 곧아져서 다음 음식이 나올 때는 가만히 있다. 움직임을 줄이도록 설정한 기기에서는 떨리지 않는다.
 export function Live({ on }) {
   const line = useRef(null), size = useRef(0);
   useEffect(() => {
     if ((!on && !size.current) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (on) navigator.vibrate?.(BUZZ);
     const width = line.current.ownerSVGElement.clientWidth, start = performance.now(), from = size.current;
     let id, drawn = 0;
     const draw = now => {
@@ -36,7 +40,7 @@ export function Live({ on }) {
       id = requestAnimationFrame(draw);
     };
     id = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(id);
+    return () => { cancelAnimationFrame(id); if (on) navigator.vibrate?.(0); };
   }, [on]);
   return <svg className="tremor" aria-hidden="true"><path ref={line} d={FLAT} /></svg>;
 }

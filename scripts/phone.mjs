@@ -5,7 +5,7 @@
 //  4. 버튼은 높이 44px 이상(글자 지도의 지역 이름과 밑줄 친 글은 빼고 잰다), 글자는 13px 이상이고, 글자와 바탕의 밝기 차이는 밝은 화면과 어두운 화면 모두 7:1 이상이다.
 //  5. 글꼴이 0.7초 늦게 와도 첫 화면이 밀리지 않는다(CLS 0.1 아래. 구글이 좋다고 보는 기준).
 //  6. 프로그램을 다 받기 전에 '좋아'를 눌러도 받아 두었다가 시작한다(lib/early.js).
-//  7. 음식 앞에서 2초 멈추면 두 칸 위의 바늘이 떨리고, 바로 누를 때와 다음 음식이 나올 때는 곧다.
+//  7. 음식 앞에서 2초 멈추면 두 칸 위의 바늘과 휴대폰이 떨리고, 바로 누를 때와 다음 음식이 나올 때는 가만히 있다.
 // 실행: npm install --no-save playwright && node scripts/phone.mjs https://hesitate-08.vercel.app
 // GitHub에 올릴 때마다 .github/workflows/phone.yml이 돌린다. 뒤에 커밋을 적으면 그 커밋이 배포될 때까지 기다렸다가 잰다.
 import { createRequire } from 'node:module';
@@ -47,7 +47,7 @@ const open = async (page, path) => {
 // 한 판: 넷째 음식에서 2초 멈췄다가 '별로', 다시 물으면 '좋아', 나머지는 0.4초쯤에 누른다. 늘 같은 음식 여덟 개가 나오게 난수를 고정한다.
 async function play(page, size) {
   const bent = () => page.evaluate(() => document.querySelector('.tremor path').getAttribute('d').split('L').length - 1); // 바늘이 꺾인 곳의 수
-  await page.evaluate(() => { Math.random = () => .999; });
+  await page.evaluate(() => { Math.random = () => .999; navigator.vibrate = ms => { window.buzz = ms; return true; }; });
   await page.locator('.first .ans .yes').tap();
   const seen = [];
   while (await page.evaluate(() => document.body.dataset.view) !== 'result') {
@@ -57,8 +57,9 @@ async function play(page, size) {
     if (!name) continue;
     const again = seen.includes(name), slow = seen.length === 4 && !again; // 처음 하나는 손 푸는 음식
     must(await bent() === 0, `${size}: ${name} 이름이 나왔는데 바늘이 떨리고 있음`);
+    must(!await page.evaluate(() => window.buzz), `${size}: ${name} 이름이 나왔는데 휴대폰이 떨리고 있음`);
     await page.waitForTimeout(again ? 700 : slow ? 2000 : 400);
-    if (slow) must(await bent() > 6, `${size}: 2초를 멈췄는데 바늘이 떨리지 않음`);
+    if (slow) must(await bent() > 6 && await page.evaluate(() => window.buzz?.length > 6), `${size}: 2초를 멈췄는데 바늘과 휴대폰이 떨리지 않음`);
     await page.locator('.play .ans button').nth(again || seen.length === 3 || seen.length === 6 ? 1 : 0).tap();
     seen.push(name);
     await page.waitForFunction(n => document.querySelector('.play .word')?.innerText !== n, name, { timeout: 3000 }).catch(() => {});

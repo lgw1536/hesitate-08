@@ -2,7 +2,7 @@
 
 **바로 써 보기: https://hesitate-08.vercel.app** (로그인 없음) / [시연 영상](https://youtube.com/shorts/E-PEleYgX8U) / [![휴대폰 다섯 크기 시험](https://github.com/lgw1536/hesitate-08/actions/workflows/phone.yml/badge.svg)](https://github.com/lgw1536/hesitate-08/actions/workflows/phone.yml)
 
-**입맛 거짓말 탐지기입니다. 별로라고 눌러도 손이 멈추면 들킵니다.** 음식 여덟 개에 `별로`와 `좋아`로 답하는 동안 누르는 시간을 재서, 별로라고 한 음식 속에서 사실은 끌리는 메뉴를 찾아냅니다. **0.8초 넘게 망설이면 두 칸 사이의 바늘이 떨리기 시작합니다. 누르기도 전에 들킵니다.**
+**입맛 거짓말 탐지기입니다. 별로라고 눌러도 손이 멈추면 들킵니다.** 음식 여덟 개에 `별로`와 `좋아`로 답하는 동안 누르는 시간을 재서, 별로라고 한 음식 속에서 사실은 끌리는 메뉴를 찾아냅니다. **0.8초 넘게 망설이면 두 칸 사이의 바늘이 떨리고, 안드로이드에서는 손에 든 휴대폰도 같이 떨립니다. 누르기도 전에 들킵니다.**
 
 저녁 6시, 기숙사에서 배달 앱만 10분째 넘기고 있는 대학생이 엽니다. 첫 화면이 곧 첫 물음이라서 설명을 읽지 않고 열자마자 누르고, 30초 뒤에 답을 받습니다. **"사실 라멘, 끌리죠? 별로라고 했지만 2.8초 망설였어요."**
 
@@ -48,6 +48,8 @@
 3. **어디로 갈지는 GenRank 자료를 보고 정합니다.** 라멘은 AI에게 24번 물어도 가장 많이 나온 하쿠텐이 [7번](https://www.genrank.com/ko-kr/q/japanese-dining-ramen)뿐이라 근처 지도 버튼이 맨 앞에 나옵니다. 24번 모두 같은 가게가 나온 [치킨](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general)은 가게 고르기 버튼이 맨 앞에 나오고, 고른 가게 이름을 복사해 배달 앱에 붙여 넣습니다.
 4. 다음 날 다시 열면 "어제 고른 라멘, 잘 골랐나요?"라고 묻고, 그 음식은 다시 묻지 않습니다.
 
+손이 멈춘 시간은 결과 아래에 거짓말 탐지기의 기록지로 남습니다. 옆에는 같은 음식을 AI가 몇 번 같은 답으로 말했는지 적고, 그 숫자를 누르면 GenRank의 질문이 열립니다.
+
 ## 휴대폰을 한 손에 들고 쓰는 화면
 
 | 정한 것 | 값([`app/style.js`](app/style.js)) | 이 서비스에서 그렇게 정한 까닭 |
@@ -56,7 +58,7 @@
 | 여백 | 고르는 동안 아래쪽 36%(280px까지)가 두 칸, 가장자리 20px, 이야기가 바뀌는 곳 56px | 한 손에 들고 엄지가 어디에 닿아도 눌린다 |
 | 글꼴 | 음식 이름은 간판처럼 굵은 Black Han Sans, 문장은 IBM Plex Sans KR | 읽는 시간이 짧아야 망설인 시간이 정확하다 |
 | 색 | 바탕 `#ff8038`, 글자 `#1d0f08`(밝기 차이 7.5:1), 별로 `#ffa36d`, 흰색 | 흰색은 눌러야 할 것과 들킨 것에만 쓴다 |
-| 움직임 | 망설였다고 본 뒤에만 떨리는 바늘 | 바로 누를 음식을 늦추지 않고, 누르면 다음 음식 전에 곧아진다 |
+| 움직임 | 망설였다고 본 뒤에만 떨리는 바늘과 휴대폰([`components/Needle.jsx`](components/Needle.jsx)) | 바로 누를 음식을 늦추지 않고, 누르면 다음 음식 전에 멎는다 |
 
 ```css
 h1 { font-family: var(--big); font-size: clamp(42px, 12.5vw, 76px); }
@@ -72,7 +74,7 @@ h1 { font-family: var(--big); font-size: clamp(42px, 12.5vw, 76px); }
 @media (min-width: 800px) { .ans { max-width: 760px; gap: 12px; } } /* 컴퓨터: 두 칸을 가운데로 모은다 */
 ```
 
-GitHub에 올릴 때마다 배포된 사이트를 휴대폰 다섯 크기로 열고 한 판을 끝까지 누릅니다([`scripts/phone.mjs`](scripts/phone.mjs), [시험 기록](https://github.com/lgw1536/hesitate-08/actions/workflows/phone.yml)). 넘치거나, 가려지거나, 2초 멈췄는데 바늘이 떨리지 않으면 실패합니다.
+GitHub에 올릴 때마다 배포된 사이트를 휴대폰 다섯 크기로 열고 한 판을 끝까지 누릅니다([`scripts/phone.mjs`](scripts/phone.mjs), [시험 기록](https://github.com/lgw1536/hesitate-08/actions/workflows/phone.yml)). 넘치거나, 가려지거나, 2초 멈췄는데 바늘과 휴대폰이 떨리지 않으면 실패합니다.
 
 | 휴대폰 화면 | 첫 화면의 별로, 좋아 | 결과의 정하기 버튼 |
 |---|---|---|
@@ -99,11 +101,11 @@ npm test
 GET https://www.genrank.com/api/v2/questions/results?language=ko&slugs=japanese-dining-ramen,...
 ```
 
-한 번 불러서 음식 14가지 질문의 답을 모두 읽습니다([`lib/genrank.js`](lib/genrank.js)). 음식을 고르는 동안 사람이 넣는 것은 누른 답과 시간뿐입니다. **어떤 음식을 물을지, 정한 음식의 가게를 지도에서 찾을지 이름으로 찾을지, 결과 기록지의 오른쪽 바늘이 어디서 튀는지는 모두 API 응답으로 계산합니다.** 코드에 적어 둔 가게나 횟수는 없고, API가 멈췄을 때만 전에 받은 응답(`data/snapshot.json`)을 씁니다.
+한 번 불러서 음식 14가지 질문의 답을 모두 읽습니다([`lib/genrank.js`](lib/genrank.js)). 음식을 고르는 동안 사람이 넣는 것은 누른 답과 시간뿐입니다. **어떤 음식을 물을지, 정한 음식을 지도에서 찾을지 가게부터 고를지, 기록지에 적는 AI의 횟수가 몇 번인지는 모두 API 응답으로 계산합니다.** 코드에 적어 둔 가게나 횟수는 없고, API가 멈췄을 때만 전에 받은 응답(`data/snapshot.json`)을 씁니다.
 
 | 응답 | 화면에서 하는 일 |
 |---|---|
-| `cells_4w` (AI마다 4주 동안 물은 수, 나온 수) | **물을 음식 여덟 개, 정한 뒤의 첫 버튼, 기록지의 오른쪽 바늘**([`lib/deck.js`](lib/deck.js)), 빠르기가 같은 두 음식 중 위에 놓을 것, 물을 가게 |
+| `cells_4w` (AI마다 4주 동안 물은 수, 나온 수) | **물을 음식 여덟 개, 정한 뒤의 첫 버튼, 기록지에 적는 AI의 횟수**([`lib/deck.js`](lib/deck.js)), 빠르기가 같은 두 음식 중 위에 놓을 것, 물을 가게 |
 | `responses.response_text` (답 원문) | 배달비, 가격, 줄 서기를 말한 답의 수, 지도에서 가게마다 붙인 지역, 되물은 답 |
 | `responses.entities` (답마다 나온 가게와 순서) | 내가 고른 가게를 말한 AI와 맨 먼저 말한 AI |
 | `question.text`, `week_start` | 음식별 페이지의 질문, 자료 옆에 적는 측정 주 |
