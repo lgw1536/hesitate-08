@@ -235,10 +235,10 @@ a:active, button:active { opacity: .7; } /* 누르는 동안만 옅어져서 눌
 .pen.ai span { right: auto; left: calc(var(--v) + 8px); text-align: left; }
 .trace.long strong { font-size: 17px; padding: 0 9px; } /* 가게 이름처럼 긴 이름이 섞였을 때 */
 .hit .me path { fill: var(--pop); }
-.hit strong { background: var(--pop); color: var(--popink); }
+.hit strong { margin: 0 -1px; padding: 0 13px; background: var(--pop); color: var(--popink); } /* 선 밑으로 1px 들어가서 틈이 보이지 않는다 */
 .live .pen svg { animation: print var(--t) var(--d) linear both; }
 .live .pen span { animation: show .15s calc(var(--d) + var(--t)) both; }
-@keyframes print { from { clip-path: inset(0 -20px 100% -20px); } to { clip-path: inset(0 -20px 0 -20px); } }
+@keyframes print { from { clip-path: inset(0 -20px 100% -20px); } to { clip-path: inset(-1px -20px); } }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; list-style: none; }
 .too { margin: 22px 0; } /* 내 띠 바로 아래에 놓는 AI의 망설임. 네모 하나가 AI에게 한 번 물은 것이다 */
 .too p { margin: 10px 0 0; }
