@@ -56,7 +56,7 @@ AI가 안 한 말이나 가게가 나온 횟수만 세어서는 안 보이고, �
 
 음식 14가지 질문마다 주소가 하나씩 있습니다. 제목과 설명에는 이번 주 AI의 답이 들어가고, 공유 그림(og:image)도 [/og/burger.png](https://hesitate-08.vercel.app/og/burger.png)처럼 주소마다 한 장씩입니다([`lib/meta.js`](lib/meta.js)). 모두 검색에 열려 있습니다.
 
-| 주소 | 제목 |
+| 주소 | 제목(12월 27일 주) |
 |---|---|
 | [/food/burger](https://hesitate-08.vercel.app/food/burger) | 햄버거 어디서 먹을까? 취향마다 다르다던 AI는 24번 모두 버거킹 |
 | [/food/ramen](https://hesitate-08.vercel.app/food/ramen) | 라멘 어디서 먹을까? AI도 24번 중 7번만 같은 답 |
@@ -114,7 +114,7 @@ GET https://www.genrank.com/api/v2/questions/results?language=ko&slugs=japanese-
 | `responses.entities` (답마다 나온 가게와 순서) | 내가 고른 가게를 말한 AI와 맨 먼저 말한 AI |
 | `question.text`, `week_start` | 음식별 페이지의 질문, 자료 옆에 적는 측정 주 |
 
-- **링크:** 숫자가 곧 링크입니다([`components/Pen.jsx`](components/Pen.jsx)). 첫 화면의 HTML에서 옮긴 한 줄입니다.
+- **링크:** 숫자가 곧 링크입니다([`components/Pen.jsx`](components/Pen.jsx)). 12월 27일 주 첫 화면의 HTML에서 옮긴 한 줄입니다.
   `<a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3" target="_blank" rel="noopener" aria-label="24번 중 24번 버거킹, GenRank에서 보기"><b>24번 모두</b> <br/>버거킹</a>`
 - **갱신:** 6시간에 한 번 읽어 저장해 두고, 매주 새 자료가 나오면 숫자와 측정 주가 함께 바뀝니다. 6시간마다 모든 주소를 열어 지난주 자료가 남지 않게 합니다(`.github/workflows/visit.yml`).
 - **키:** 서버에서만 읽습니다. 저장소와 브라우저에는 없습니다.
