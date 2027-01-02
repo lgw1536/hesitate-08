@@ -38,7 +38,7 @@ export default async function Food({ params }) {
       <p>최근 4주 동안 AI {f.ais.length}개에 &ldquo;{f.question}&rdquo;라고 {f.trials}번 물었어요. {top.count === f.trials ? <><b>{un(top.name)}</b> 한 번도 빠지지 않고 나왔어요.</> : <>가장 많이 나온 <b>{top.name}</b>도 {f.trials}번 중 {top.count}번이에요.</>} {firsts ? `이번 주에 맨 먼저 댄 AI는 ${firsts}개예요.` : `${unsure(f) ? '' : '그런데 '}이번 주에 맨 먼저 댄 AI는 없어요.`}{f.named > 20 && ` 이름은 모두 ${f.named}개가 나왔어요.`}</p>
       <Dots n={top.count} of={f.trials} />
       <p><Source href={f.source}>출처: GenRank.com, {f.question}</Source></p>
-      {f.says > 0 && <p><b>AI {f.ais.length}개 중 {f.says}개는 맛이 취향마다 다르다고 말했어요.</b> {unsure(f) ? '정말 물을 때마다 답이 바뀐 음식이에요.' : `그래 놓고 ${hasty(f) === f.says ? '내 취향을 묻기도 전에 가게부터 댔고, ' : ''}답은 늘 비슷했어요.`} 한 말은 아래에 그대로 옮겼어요.</p>}
+      {f.says > 0 && <p><b>AI {f.ais.length}개 중 {f.says}개는 맛이 취향마다 다르다고 말했어요.</b> {unsure(f) ? `정말 물을 때마다 답이 바뀐 음식이에요.${hasty(f) === f.says ? ' 그래도 내 취향을 묻기 전에 가게부터 댔어요.' : ''}` : `그래 놓고 ${hasty(f) === f.says ? '내 취향을 묻기도 전에 가게부터 댔고, ' : ''}답은 늘 비슷했어요.`} 한 말은 아래에 그대로 옮겼어요.</p>}
       <p>음식 {foods.length}가지 중 AI가 {rank}번째로 못 고르는 음식이에요. 이번 주에 나온 가게 {f.week1.total}곳 중 <b>{f.week1.total - f.week1.shared}곳은 AI 하나만 말했어요.</b></p>
       <p>이번 주 답 {f.ais.length}개 중 배달비나 최소 주문을 말한 답은 {f.said.fee}개, 한 끼 값을 적은 답은 {f.said.price}개, 줄을 서는지 말한 답은 {f.said.wait}개예요. 걸리는 것은 따로 물어봐야 해요.</p>
       <div className="stack">
@@ -52,7 +52,7 @@ export default async function Food({ params }) {
       </>}
       <h2 className="sub">이번 주 AI가 맨 먼저 말한 곳</h2>
       <ul className="ais">{f.ais.map(a => (
-        <li key={a.name}><b>{a.name}</b>{a.first ? <strong>{a.first}</strong> : a.askedBack ? <>고르지 않고 되물었어요. &ldquo;{a.quote}&rdquo;</> : '가게 이름을 말하지 않았어요.'}{a.says && <><br />&ldquo;{a.says}&rdquo;</>}</li>
+        <li key={a.name}><b>{a.name}</b>{a.first ? <strong>{a.first}</strong> : a.askedBack ? <>고르지 않고 되물었어요. &ldquo;{a.quote}&rdquo;</> : 'GenRank가 이 답에서 가려낸 가게 이름이 없어요.'}{a.says && <><br />&ldquo;{a.says}&rdquo;</>}</li>
       ))}</ul>
       <h2 className="sub">다시 물어도 그대로였던 가게</h2>
       <p>같은 AI에게 {f.again.asked}번까지 다시 물었더니, AI들이 댄 가게 이름 {f.again.pairs}개 중 {f.again.once}개({changed(f.again)}%)는 한 번만 나왔어요. {f.steady.length ? '아래 가게는 물을 때마다 나왔어요.' : '물을 때마다 나온 가게는 없어요.'}</p>
