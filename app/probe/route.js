@@ -8,7 +8,7 @@ const WORDS = /취향|입맛|기호|호불호|사람마다|사람에 따라|개�
 
 export async function GET() {
   const url = 'https://www.genrank.com/api/v2/questions/results?language=ko&slugs=' + FOODS.map(f => f.question).join(',');
-  const res = await fetch(url, { headers: { Authorization: `Bearer ${process.env.GENRANK_API_KEY}` }, next: { revalidate: 21600 } });
+  const res = await fetch(url, { headers: { Authorization: `Bearer ${process.env.GENRANK_API_KEY}` }, cache: 'no-store' });
   if (!res.ok) return Response.json({ status: res.status }, { status: 502 });
   const { results } = await res.json();
   return Response.json(FOODS.map(f => {
