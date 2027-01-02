@@ -1,6 +1,6 @@
 # 망설임 0.8초
 
-**바로 써 보기: https://hesitate-08.vercel.app** (로그인 없음) / [시연 영상](https://youtube.com/shorts/E-PEleYgX8U) / [![휴대폰 다섯 크기 시험](https://github.com/lgw1536/hesitate-08/actions/workflows/phone.yml/badge.svg)](https://github.com/lgw1536/hesitate-08/actions/workflows/phone.yml)
+**바로 써 보기: https://hesitate-08.vercel.app** (로그인 없음) / [시연 영상](https://youtube.com/shorts/mA9LqY4veQs) / [![휴대폰 다섯 크기 시험](https://github.com/lgw1536/hesitate-08/actions/workflows/phone.yml/badge.svg)](https://github.com/lgw1536/hesitate-08/actions/workflows/phone.yml)
 
 **입맛 거짓말 탐지기입니다. 별로라고 눌러도 손이 멈추면 들킵니다.** 음식 여덟 개에 `별로`와 `좋아`로 답하는 동안 누르는 시간을 재서, 별로라고 한 음식 속에서 사실은 끌리는 메뉴를 찾아냅니다. **0.8초 넘게 망설이면 두 칸 사이의 바늘이 떨리고, 안드로이드에서는 손에 든 휴대폰도 같이 떨립니다. 누르기도 전에 들킵니다.**
 
