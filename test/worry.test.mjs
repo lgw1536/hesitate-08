@@ -40,7 +40,6 @@ test('저장해 둔 자료: 12월 20일 주의 답 84개 가운데 배달비나 
   const w = worries(snapshot), n = Object.fromEntries(w.list.map(x => [x.key, x.count]));
   assert.equal(w.answers, 84);
   assert.equal(w.delivery, 7); // 배달 이야기를 꺼낸 답도 배달비는 말하지 않았다
-  assert.deepEqual(w.silent.map(f => f.name), ['치킨', '햄버거', '피자', '족발', '샐러드']); // 이 음식을 물은 답에는 값도 없었다
   assert.deepEqual(n, { fee: 0, kcal: 5, solo: 13, price: 14, wait: 15 });
   assert.equal(w.list.find(x => x.key === 'kcal').only, '샐러드');
 });

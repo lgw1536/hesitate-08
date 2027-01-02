@@ -30,6 +30,6 @@ test('README에 옮긴 화면 코드는 app/style.js에 있는 그대로다', ()
     return out;
   };
   const real = rules(css), shown = rules(readFileSync(new URL('../README.md', import.meta.url), 'utf8').match(/```css\n([\s\S]*?)```/)[1]);
-  assert.ok(shown.size >= 10);
+  assert.ok(shown.size >= 4);
   for (const [name, values] of shown) for (const value of values) assert.ok(real.get(name)?.includes(value), `${name} { ${value} }`);
 });

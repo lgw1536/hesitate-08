@@ -21,21 +21,36 @@ for (let tries = 40; commit && !(await (await fetch(site)).text()).includes(comm
   await new Promise(go => setTimeout(go, 15000));
 }
 
-// 화면에 지금 보이는 것을 모두 잰다.
-const measure = page => page.evaluate(() => {
+// 화면 안에서 쓰는 도구: 색의 밝기, 글자 뒤의 바탕색, 글자와 바탕의 밝기 차이
+const tools = () => {
   const light = c => { const [r, g, b] = c.match(/[\d.]+/g).map(v => v / 255).map(v => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
   const ground = e => { for (; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (!/, 0\)$|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
+  window.look = { ground, tone: (a, b) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); } };
+};
+// 화면에 지금 보이는 것을 모두 잰다.
+const measure = page => page.evaluate(() => {
   const seen = e => e.checkVisibility({ visibilityProperty: true, opacityProperty: true });
   const texts = [...document.querySelectorAll('body *')].filter(e => seen(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && !e.closest('script, style, .held'));
-  const tone = texts.map(e => { const [a, b] = [light(getComputedStyle(e).color), light(ground(e))].sort((x, y) => y - x); return (a + .05) / (b + .05); });
   return {
     over: Math.max(0, document.documentElement.scrollWidth - innerWidth),
     cut: texts.filter(e => { const b = e.getBoundingClientRect(); return b.left < -1 || b.right > innerWidth + 1; }).map(e => e.innerText.slice(0, 20)),
     button: Math.min(...[...document.querySelectorAll('.btn, .ans button, .chips a, .chips button')].filter(e => seen(e) && !e.matches('.plain')).map(e => e.getBoundingClientRect().height)),
     text: Math.min(...texts.map(e => parseFloat(getComputedStyle(e).fontSize))),
-    tone: Math.min(...tone),
+    tone: Math.min(...texts.map(e => look.tone(getComputedStyle(e).color, look.ground(e)))),
   };
 });
+// 요소마다 자리, 여백, 글자 크기, 색을 잰 표의 줄(README의 '실제 화면에서 잰 여백과 색'). [이름, 자리를 잴 것, 글자를 잴 것, 바탕색을 읽을 것]
+const FIRST = [['제목', '.first h1'], ['한 줄 설명', '.first .lead'], ['첫 물음', '.first .word'], ['`별로` 칸', '.first .ans button'], ['`좋아` 칸', '.first .ans .yes']];
+const RESULT = [['망설인 시간 띠', '.held', '.held b', '.held i'], ['정하기 버튼', '.stack .btn.main'], ['기록지', '.paper', '.paper strong']];
+const looks = (page, list) => page.evaluate(list => {
+  const hex = c => '#' + c.match(/[\d.]+/g).slice(0, 3).map(v => Number(v).toString(16).padStart(2, '0')).join('');
+  const shown = [...document.querySelectorAll('h1, h2, h3, p, .word, .btn, .chip, .held')].filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect().bottom);
+  return list.map(([name, box, text = box, back]) => {
+    const e = document.querySelector(text), b = document.querySelector(box).getBoundingClientRect(), { color, fontSize } = getComputedStyle(e), ground = back ? getComputedStyle(document.querySelector(back)).backgroundColor : look.ground(e);
+    const gap = b.top - Math.max(0, ...shown.filter(y => y <= b.top + 1)); // 바로 위에 보이는 글이나 버튼과의 사이
+    return `| ${[name, `${Math.round(b.top)}~${Math.round(b.bottom)}`, Math.round(gap), Math.round(b.left), Math.round(parseFloat(fontSize)), `\`${hex(color)}\` / \`${hex(ground)}\``, `${look.tone(color, ground).toFixed(1)}:1`].join(' | ')} |`;
+  });
+}, list);
 // 위 끝과 아래 끝(px)
 const spans = (page, list) => page.evaluate(list => list.map(s => { const b = document.querySelector(s).getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), Math.round(b.width)]; }), list);
 const open = async (page, path) => {
@@ -68,7 +83,7 @@ async function play(page, size) {
 }
 
 const browser = await chromium.launch();
-const phone = ([width, height], more) => browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, ...more });
+const phone = async ([width, height], more) => { const c = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, ...more }); await c.addInitScript(tools); return c; };
 const rules = (m, where) => {
   must(m.over === 0, `${where}: 가로로 ${m.over}px 넘침`);
   must(!m.cut.length, `${where}: 화면 밖으로 잘린 글자 ${m.cut.join(', ')}`);
@@ -93,7 +108,7 @@ const rows = Promise.all(PHONES.map(async ([width, height]) => {
   }
   await open(page, '/');
   await page.locator('body[data-view=home]').waitFor();
-  const first = await spans(page, ['.first h1', '.first .lead', '.first .word', '.first .ans', '.first .ans .yes']), yes = first.pop(), ans = first[3];
+  const first = await spans(page, ['.first h1', '.first .lead', '.first .word', '.first .ans', '.first .ans .yes']), yes = first.pop(), ans = first[3], look = await looks(page, FIRST);
   must(ans[1] <= height, `${size}: 별로와 좋아의 아래 끝이 ${ans[1]}px`);
   must(Math.abs(yes[2] * 2 - width) <= 2, `${size}: 좋아 칸의 폭이 ${yes[2]}px`);
   await play(page, size);
@@ -101,13 +116,14 @@ const rows = Promise.all(PHONES.map(async ([width, height]) => {
   must(/^사실 .+, 끌리죠\?$/.test(title), `${size}: 결과 제목이 '${title}'`);
   const result = await spans(page, ['h1', '.held', '.stack .btn.main', '.paper']);
   if (height > width) must(result[2][1] <= height, `${size}: 정하기 버튼의 아래 끝이 ${result[2][1]}px`);
+  look.push(...await looks(page, RESULT));
   all.push(rules(await measure(page), `${size} 결과`));
   await page.locator('.stack .btn.main').first().tap();
   await page.locator('.why .chips button').first().tap(); // 뭐가 걸렸는지 누른 화면
   all.push(rules(await measure(page), `${size} 정한 뒤`));
   const px = ([a, b]) => `${a}~${b}`, least = k => Math.min(...all.map(m => m[k]));
   return {
-    title,
+    title, look,
     first: `| ${[size, ...first.map(px)].join(' | ')} |`,
     result: `| ${[size, ...result.map(px)].join(' | ')} |`,
     fit: `| ${size} | ${Math.max(...all.map(m => m.over)) || '없음'} | ${Math.round(least('button'))}px | ${least('text')}px | ${least('tone').toFixed(1)}:1 | ${shift.toFixed(3)} |`,
@@ -138,5 +154,6 @@ console.log(`${site}, 결과: ${done[0].title}\n`);
 console.log('첫 화면(px)\n\n| 휴대폰 화면 | 제목 | 한 줄 설명 | 첫 물음 | 별로, 좋아 |\n|---|---|---|---|---|\n' + done.map(r => r.first).join('\n'));
 console.log('\n결과 화면(px)\n\n| 휴대폰 화면 | 제목 | 망설인 시간 띠 | 정하기 버튼 | 기록지 |\n|---|---|---|---|---|\n' + done.map(r => r.result).join('\n'));
 console.log('\n모든 화면\n\n| 휴대폰 화면 | 넘치거나 잘린 곳 | 가장 낮은 버튼 | 가장 작은 글자 | 가장 약한 밝기 차이 | 첫 화면 밀림(CLS) |\n|---|---|---|---|---|---|\n' + done.map(r => r.fit).join('\n'));
+console.log('\n390 x 844에서 잰 여백과 색(px)\n\n| 요소 | 위에서 | 위 여백 | 옆 여백 | 글자 | 글자색 / 바탕색 | 밝기 차이 |\n|---|---|---|---|---|---|---|\n' + done[2].look.join('\n'));
 console.log(broken.length ? `\n깨진 규칙 ${broken.length}개\n- ${broken.join('\n- ')}` : '\n규칙을 모두 지켰습니다.');
 process.exitCode = broken.length ? 1 : 0;

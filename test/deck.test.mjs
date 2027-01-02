@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { deal, alike, unsure, record, aiPick } from '../lib/deck.js';
+import { deal, alike, unsure, record, aiPick, twoFaced } from '../lib/deck.js';
 import snapshot from '../data/snapshot.json' with { type: 'json' };
 
 const names = foods => foods.map(f => f.name), of = (foods, list) => list.map(n => foods.find(f => f.name === n));
@@ -79,4 +79,14 @@ test('AI 말을 들으면 먹게 되는 음식은 답이 가장 덜 흔들린 �
   assert.equal(aiPick(list, [{ n: '라멘' }, { n: '치킨' }, { n: '햄버거' }]).name, '햄버거');
   assert.equal(aiPick(list, [{ n: '라멘' }, { n: '치킨' }]).name, '치킨');
   assert.equal(aiPick(list, [{ n: '하쿠텐' }]), null);
+});
+
+test('AI도 말과 답을 견준다. 취향마다 다르다더니 늘 비슷하게 답한 음식과, 답이 바뀌는데 그런 말이 없는 음식을 가른다', () => {
+  const say = (name, count, says) => ({ ...food(name, count), says, ais: [1, 2, 3, 4, 5, 6] });
+  const r = twoFaced([say('치킨', 24, 0), say('마라탕', 19, 1), say('피자', 22, 4), say('라멘', 7, 0), say('햄버거', 24, 4), say('돈가스', 11, 1)]);
+  assert.deepEqual([names(r.caught), names(r.loose), names(r.rest)], [['햄버거', '피자', '마라탕'], ['돈가스', '라멘'], ['치킨']]);
+  const real = twoFaced(snapshot); // 12월 20일 주
+  assert.deepEqual(real.caught.map(f => [f.name, f.says]), [['햄버거', 4], ['피자', 4], ['마라탕', 1]]);
+  assert.deepEqual([real.caught[0].shops[0].name, real.caught[0].shops[0].count, real.caught[0].trials], ['버거킹', 26, 26]);
+  assert.deepEqual(real.loose.filter(f => f.says).map(f => [f.name, f.says]), [['짜장면', 1]]);
 });

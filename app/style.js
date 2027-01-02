@@ -239,6 +239,7 @@ a:active, button:active { opacity: .7; } /* 누르는 동안만 옅어져서 눌
 .pen span, .pen a { position: absolute; top: 50%; right: calc(var(--v) + 8px); translate: 0 -50%; font-size: 13.5px; line-height: 1.3; text-align: right; white-space: nowrap; }
 .pen a { padding: 6px 10px 6px 0; text-decoration: none; } /* 횟수를 누르면 그 숫자가 나온 GenRank 질문이 열린다 */
 .pen a b { text-decoration: underline; text-underline-offset: 3px; }
+.pen.me a { padding: 6px 0 6px 10px; }
 .pen.ai span, .pen.ai a { right: auto; left: calc(var(--v) + 8px); text-align: left; }
 .trace.long strong { font-size: 17px; padding: 0 9px; } /* 가게 이름처럼 긴 이름이 섞였을 때 */
 .hit .me path { fill: var(--pop); }
