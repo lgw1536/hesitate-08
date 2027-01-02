@@ -1,25 +1,13 @@
-// 잠깐 쓰는 주소: 새로 나온 1월 3일 주 답 원문에서, 맛이 취향마다 다르다는 말을 빠뜨리거나 잘못 세지 않았는지 확인한다. 확인하면 지운다.
-import { FOODS } from '../../lib/foods.js';
-import { asksFirst, excuseOf } from '../../lib/excuse.js';
-import { cleanName } from '../../lib/names.js';
+// 잠깐 쓰는 주소: 새 주 답 원문을 내려받아 저장해 둔 자료를 새로 만들고 숫자를 확인한다. 열쇠를 아는 사람만 열 수 있고, 확인하면 지운다.
+import { createHash } from 'node:crypto';
 
 export const dynamic = 'force-dynamic';
-const WORDS = /취향|입맛|기호|호불호|사람마다|사람에 따라|개인차|정답|기준에 따라|기준이 달라|단정|어렵|배달비|배달료|최소 주문/;
+const OPEN = /^\/(?:runs|questions\/results|questions\/[a-z0-9-]+\/results)\?[\w=&,-]+$/;
 
-export async function GET() {
-  const url = 'https://www.genrank.com/api/v2/questions/results?language=ko&slugs=' + FOODS.map(f => f.question).join(',');
-  const res = await fetch(url, { headers: { Authorization: `Bearer ${process.env.GENRANK_API_KEY}` }, cache: 'no-store' });
-  if (!res.ok) return Response.json({ status: res.status }, { status: 502 });
-  const { results } = await res.json();
-  return Response.json(FOODS.map(f => {
-    const r = results.find(x => x.question.slug === f.question);
-    return { name: f.name, week: r.week_start, answers: r.responses.filter(x => x.status === 'ok').map(x => {
-      const text = x.response_text || '', shops = [...x.entities].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)).map(e => e.name), says = excuseOf(text);
-      return {
-        ai: r.models.find(m => m.model_id === x.model_id)?.name, n: shops.length, shops: shops.slice(0, 3).map(cleanName), says, asks: asksFirst(text, shops),
-        said: text.replace(/\*\*/g, '').split(/(?<=[.!?])\s+|\n/).filter(s => WORDS.test(s)).map(s => s.trim().slice(0, 170)).slice(0, 8),
-        ...(says || !shops.length ? { head: text.slice(0, 300), tail: text.slice(-250) } : {}),
-      };
-    }) };
-  }));
+export async function GET(req) {
+  const q = new URL(req.url).searchParams, path = q.get('path') || '';
+  if (createHash('sha256').update(q.get('k') || '').digest('hex') !== 'ba85bf0494cc58064db142728fa89a0387d80a3505a34b63612de931fbd022ad' || !OPEN.test(path)) return new Response(null, { status: 404 });
+  const res = await fetch('https://www.genrank.com/api/v2' + path, { headers: { Authorization: `Bearer ${process.env.GENRANK_API_KEY}` }, cache: 'no-store' });
+  const left = ['X-Quota-Limit', 'X-Quota-Remaining', 'X-Quota-Month-Remaining', 'X-RateLimit-Limit'].map(k => `${k}=${res.headers.get(k)}`).join(' ');
+  return new Response(await res.text(), { status: res.status, headers: { 'content-type': 'application/json', 'x-left': left } });
 }
