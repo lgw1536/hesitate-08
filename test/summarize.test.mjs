@@ -69,8 +69,8 @@ test('같은 AI에게 다시 물었을 때 한 번만 나온 가게와 늘 나�
 test('두 음식을 거의 같은 빠르기로 눌렀으면 AI가 덜 흔들린 쪽을, 가게면 더 자주 말한 쪽을 고른다', () => {
   assert.equal(steadier(['라멘', '햄버거'], { foods: snapshot }), '햄버거');
   assert.equal(steadier(['햄버거', '라멘'], { foods: snapshot }), '햄버거');
-  assert.equal(steadier(['라멘', '짜장면'], { foods: snapshot }), null); // 18번 중 5번으로 같다
-  const food = snapshot[0], [a, b, c] = food.shops; // 교촌치킨 24번, bhc 24번, BBQ 21번
+  assert.equal(steadier(['라멘', '짜장면'], { foods: snapshot }), null); // 24번 중 6번으로 같다
+  const food = snapshot[2], [a, b, c] = food.shops; // 동대문 엽기떡볶이 20번, 신전떡볶이 20번, 청년다방 17번
   assert.equal(steadier([c.name, a.name], { foods: snapshot, food }), a.name);
   assert.equal(steadier([a.name, b.name], { foods: snapshot, food }), null);
 });

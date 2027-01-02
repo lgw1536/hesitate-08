@@ -5,28 +5,10 @@
   "local": false,
   "question": "치킨 프랜차이즈 순위 알려줘",
   "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general",
-  "week": "2026-12-20",
-  "trials": 26,
-  "named": 22,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 24,
   "shops": [
-   {
-    "name": "교촌치킨",
-    "count": 24,
-    "by": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "GPT-6 Luna",
-     "Google AI Overviews",
-     "Naver AI Tab",
-     "Naver AI Briefing"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8",
-    "best": {
-     "ai": "Claude Haiku 5.5",
-     "n": 4,
-     "of": 4
-    }
-   },
    {
     "name": "bhc",
     "count": 24,
@@ -46,8 +28,25 @@
     }
    },
    {
+    "name": "교촌치킨",
+    "count": 23,
+    "by": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Tab"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
+   },
+   {
     "name": "BBQ",
-    "count": 21,
+    "count": 22,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
@@ -65,13 +64,13 @@
    },
    {
     "name": "굽네치킨",
-    "count": 20,
+    "count": 21,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
      "GPT-6 Luna",
      "Google AI Overviews",
-     "Naver AI Briefing"
+     "Naver AI Tab"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EA%B5%BD%EB%84%A4%EC%B9%98%ED%82%A8",
     "best": {
@@ -82,7 +81,7 @@
    },
    {
     "name": "처갓집양념치킨",
-    "count": 18,
+    "count": 17,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
@@ -97,17 +96,14 @@
     }
    },
    {
-    "name": "노랑통닭",
-    "count": 14,
+    "name": "60계치킨",
+    "count": 13,
     "by": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "GPT-6 Luna",
-     "Google AI Overviews"
+     "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%9E%91%ED%86%B5%EB%8B%AD",
+    "url": "https://www.genrank.com/ko-kr/e/60%EA%B3%84%EC%B9%98%ED%82%A8",
     "best": {
-     "ai": "Gemini 3.5 Flash-Lite",
+     "ai": "Naver AI Briefing",
      "n": 4,
      "of": 4
     }
@@ -115,23 +111,11 @@
   ],
   "again": {
    "asked": 4,
-   "pairs": 75,
-   "once": 15,
-   "every": 34
+   "pairs": 71,
+   "once": 17,
+   "every": 30
   },
   "steady": [
-   {
-    "name": "교촌치킨",
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8",
-    "ais": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "GPT-6 Luna",
-     "Google AI Overviews",
-     "Naver AI Tab",
-     "Naver AI Briefing"
-    ]
-   },
    {
     "name": "BBQ",
     "url": "https://www.genrank.com/ko-kr/e/bbq",
@@ -157,6 +141,17 @@
     ]
    },
    {
+    "name": "교촌치킨",
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Tab"
+    ]
+   },
+   {
     "name": "굽네치킨",
     "url": "https://www.genrank.com/ko-kr/e/%EA%B5%BD%EB%84%A4%EC%B9%98%ED%82%A8",
     "ais": [
@@ -177,18 +172,10 @@
     ]
    },
    {
-    "name": "노랑통닭",
-    "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%9E%91%ED%86%B5%EB%8B%AD",
-    "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "GPT-6 Luna"
-    ]
-   },
-   {
     "name": "60계치킨",
     "url": "https://www.genrank.com/ko-kr/e/60%EA%B3%84%EC%B9%98%ED%82%A8",
     "ais": [
-     "Gemini 3.5 Flash-Lite"
+     "Naver AI Briefing"
     ]
    },
    {
@@ -206,10 +193,10 @@
     ]
    },
    {
-    "name": "자담치킨",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9E%90%EB%8B%B4%EC%B9%98%ED%82%A8",
+    "name": "노랑통닭",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%9E%91%ED%86%B5%EB%8B%AD",
     "ais": [
-     "Gemini 3.5 Flash-Lite"
+     "GPT-6 Luna"
     ]
    },
    {
@@ -218,28 +205,23 @@
     "ais": [
      "GPT-6 Luna"
     ]
-   },
-   {
-    "name": "푸라닭",
-    "url": "https://www.genrank.com/ko-kr/e/%ED%91%B8%EB%9D%BC%EB%8B%AD",
-    "ais": [
-     "Gemini 3.5 Flash-Lite"
-    ]
    }
   ],
   "week1": {
    "answered": 6,
-   "total": 18,
-   "shared": 14,
-   "all": 3
+   "total": 19,
+   "shared": 8,
+   "all": 2
   },
   "ais": [
    {
     "name": "Claude Haiku 5.5",
-    "first": "BBQ",
+    "first": "배무치숯불두마리치킨",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -248,6 +230,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -256,14 +240,18 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Google AI Overviews",
-    "first": "맘스터치",
+    "first": "BBQ",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -272,6 +260,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -280,6 +270,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
@@ -299,13 +291,13 @@
   "local": false,
   "question": "햄버거 프랜차이즈 중에 어디가 제일 맛있어?",
   "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3",
-  "week": "2026-12-20",
-  "trials": 26,
-  "named": 16,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 14,
   "shops": [
    {
     "name": "버거킹",
-    "count": 26,
+    "count": 24,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
@@ -323,7 +315,7 @@
    },
    {
     "name": "맘스터치",
-    "count": 25,
+    "count": 23,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
@@ -341,13 +333,11 @@
    },
    {
     "name": "맥도날드",
-    "count": 23,
+    "count": 19,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
-     "GPT-6 Luna",
      "Google AI Overviews",
-     "Naver AI Tab",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C",
@@ -359,46 +349,44 @@
    },
    {
     "name": "롯데리아",
-    "count": 19,
+    "count": 14,
     "by": [
-     "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews",
-     "Naver AI Tab",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84",
     "best": {
-     "ai": "Claude Haiku 5.5",
+     "ai": "Naver AI Briefing",
      "n": 4,
      "of": 4
     }
    },
    {
     "name": "파이브가이즈",
-    "count": 10,
+    "count": 13,
     "by": [
-     "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews",
-     "Naver AI Briefing"
+     "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%ED%8C%8C%EC%9D%B4%EB%B8%8C%EA%B0%80%EC%9D%B4%EC%A6%88",
     "best": {
      "ai": "Google AI Overviews",
-     "n": 3,
+     "n": 4,
      "of": 4
     }
    },
    {
-    "name": "프랭크버거",
-    "count": 10,
+    "name": "셰이크쉑",
+    "count": 11,
     "by": [
-     "Gemini 3.5 Flash-Lite"
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%94%84%EB%9E%AD%ED%81%AC%EB%B2%84%EA%B1%B0",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%85%B0%EC%9D%B4%ED%81%AC%EC%89%91",
     "best": {
-     "ai": "Gemini 3.5 Flash-Lite",
+     "ai": "Google AI Overviews",
      "n": 4,
      "of": 4
     }
@@ -406,9 +394,9 @@
   ],
   "again": {
    "asked": 4,
-   "pairs": 45,
-   "once": 7,
-   "every": 17
+   "pairs": 44,
+   "once": 11,
+   "every": 20
   },
   "steady": [
    {
@@ -444,11 +432,31 @@
     ]
    },
    {
+    "name": "노브랜드 버거",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%B8%8C%EB%9E%9C%EB%93%9C-%EB%B2%84%EA%B1%B0",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
     "name": "롯데리아",
     "url": "https://www.genrank.com/ko-kr/e/%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84",
     "ais": [
-     "Claude Haiku 5.5",
      "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "셰이크쉑",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%85%B0%EC%9D%B4%ED%81%AC%EC%89%91",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "파이브가이즈",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8C%8C%EC%9D%B4%EB%B8%8C%EA%B0%80%EC%9D%B4%EC%A6%88",
+    "ais": [
+     "Google AI Overviews"
     ]
    },
    {
@@ -457,21 +465,30 @@
     "ais": [
      "Gemini 3.5 Flash-Lite"
     ]
+   },
+   {
+    "name": "In-N-Out Burger",
+    "url": "https://www.genrank.com/ko-kr/e/in-n-out-burger-2",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
    }
   ],
   "week1": {
    "answered": 6,
-   "total": 12,
-   "shared": 6,
-   "all": 3
+   "total": 9,
+   "shared": 8,
+   "all": 2
   },
   "ais": [
    {
     "name": "Claude Haiku 5.5",
-    "first": "In-N-Out Burger",
+    "first": "버거킹",
     "askedBack": false,
     "quote": null,
-    "says": "사람마다 입맛이 달라서 한 곳을 딱 꼽기는 어렵지만, 최근 평가와 후기를 기준으로 보면 이런 정도로 정리할 수 있어요.",
+    "says": "사람마다 취향이 갈리니 몇 가지 기준으로 나눠 볼게요.",
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -479,7 +496,9 @@
     "first": "버거킹",
     "askedBack": false,
     "quote": null,
-    "says": "햄버거는 개인의 취향(패티의 종류, 소스, 가격, 치킨 vs 비프 등)에 따라 호불호가 크게 갈리기 때문에 \"어디가 절대적으로 제일 맛있다\"고 꼽기는 어렵습니다.",
+    "says": "햄버거는 개인의 취향(고기 패티 파 vs 치킨 패티 파, 가성비 중시 vs 프리미엄 수제버거 등)에 따라 선호도가 극명하게 갈리는 메뉴입니다.",
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -488,6 +507,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": "난 와퍼 한 표!",
+    "pick": "버거킹",
     "asks": false
    },
    {
@@ -495,15 +516,19 @@
     "first": "버거킹",
     "askedBack": false,
     "quote": null,
-    "says": null,
+    "says": "하지만 햄버거는 어떤 맛을 선호하느냐에 따라 '최고'가 완전히 달라집니다.",
+    "own": "개인적으로 입맛에 가장 잘 맞는 곳을 하나 꼽자면 버거킹(Burger King) 을 선택하겠습니다.",
+    "pick": "버거킹",
     "asks": false
    },
    {
     "name": "Naver AI Tab",
-    "first": "맥도날드",
+    "first": "맘스터치",
     "askedBack": false,
     "quote": null,
-    "says": "다만 맛은 개인 취향에 따라 달라져서 한 곳을 최고로 꼽기는 어렵습니다.",
+    "says": "맛은 개인 취향에 따라 달라 가장 맛있는 곳을 하나로 정하기 어려워요.",
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -511,18 +536,20 @@
     "first": "버거킹",
     "askedBack": false,
     "quote": null,
-    "says": "햄버거 프랜차이즈 중 '가장 맛있는 곳'은 개인의 취향에 따라 매우 다르므로, 다양한 브랜드의 특징과 인기 메뉴를 참고하여 선택하시는 것이 좋습니다.",
+    "says": "햄버거 프랜차이즈 중 어떤 곳이 가장 맛있는지에 대한 평가는 개인의 취향에 따라 매우 다르며, 여러 브랜드가 각기 다른 강점을 가지고 있습니다.",
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
-  "says": 4,
+  "says": 5,
   "said": {
    "fee": 0,
    "price": 0,
    "solo": 0,
    "wait": 0,
    "kcal": 0,
-   "delivery": 0
+   "delivery": 1
   }
  },
  {
@@ -531,13 +558,13 @@
   "local": false,
   "question": "떡볶이 프랜차이즈 추천해 줘",
   "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-4",
-  "week": "2026-12-20",
-  "trials": 26,
-  "named": 25,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 22,
   "shops": [
    {
     "name": "동대문 엽기떡볶이",
-    "count": 22,
+    "count": 20,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
@@ -554,7 +581,7 @@
    },
    {
     "name": "신전떡볶이",
-    "count": 22,
+    "count": 20,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
@@ -571,11 +598,12 @@
    },
    {
     "name": "청년다방",
-    "count": 18,
+    "count": 17,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
-     "GPT-6 Luna"
+     "GPT-6 Luna",
+     "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%B2%AD%EB%85%84%EB%8B%A4%EB%B0%A9-%EB%96%A1%EB%B3%B6%EC%9D%B4-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88",
     "best": {
@@ -585,14 +613,16 @@
     }
    },
    {
-    "name": "배떡",
-    "count": 13,
+    "name": "우리할매떡볶이",
+    "count": 14,
     "by": [
+     "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
      "GPT-6 Luna",
-     "Google AI Overviews"
+     "Google AI Overviews",
+     "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%B0%EB%96%A1",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EB%A6%AC%ED%95%A0%EB%A7%A4%EB%96%A1%EB%B3%B6%EC%9D%B4",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
      "n": 4,
@@ -600,14 +630,15 @@
     }
    },
    {
-    "name": "우리할매떡볶이",
+    "name": "배떡",
     "count": 13,
     "by": [
+     "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EB%A6%AC%ED%95%A0%EB%A7%A4%EB%96%A1%EB%B3%B6%EC%9D%B4",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%B0%EB%96%A1",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
      "n": 4,
@@ -618,11 +649,12 @@
     "name": "두끼",
     "count": 10,
     "by": [
-     "Claude Haiku 5.5"
+     "Gemini 3.5 Flash-Lite",
+     "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%91%90%EB%81%BC",
     "best": {
-     "ai": "GPT-6 Luna",
+     "ai": "Gemini 3.5 Flash-Lite",
      "n": 3,
      "of": 4
     }
@@ -630,9 +662,9 @@
   ],
   "again": {
    "asked": 4,
-   "pairs": 54,
-   "once": 21,
-   "every": 17
+   "pairs": 48,
+   "once": 14,
+   "every": 19
   },
   "steady": [
    {
@@ -658,6 +690,15 @@
     ]
    },
    {
+    "name": "우리할매떡볶이",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EB%A6%AC%ED%95%A0%EB%A7%A4%EB%96%A1%EB%B3%B6%EC%9D%B4",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ]
+   },
+   {
     "name": "청년다방",
     "url": "https://www.genrank.com/ko-kr/e/%EC%B2%AD%EB%85%84%EB%8B%A4%EB%B0%A9-%EB%96%A1%EB%B3%B6%EC%9D%B4-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88",
     "ais": [
@@ -675,19 +716,18 @@
     ]
    },
    {
-    "name": "우리할매떡볶이",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EB%A6%AC%ED%95%A0%EB%A7%A4%EB%96%A1%EB%B3%B6%EC%9D%B4",
+    "name": "죠스떡볶이",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A3%A0%EC%8A%A4%EB%96%A1%EB%B3%B6%EC%9D%B4",
     "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Naver AI Briefing"
+     "Google AI Overviews"
     ]
    }
   ],
   "week1": {
    "answered": 5,
-   "total": 13,
-   "shared": 5,
-   "all": 2
+   "total": 17,
+   "shared": 6,
+   "all": 3
   },
   "ais": [
    {
@@ -696,6 +736,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -704,14 +746,18 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "GPT-6 Luna",
-    "first": "신전떡볶이",
+    "first": "동대문 엽기떡볶이",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -720,6 +766,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -728,6 +776,8 @@
     "askedBack": true,
     "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처에서 이용 가능한 프랜차이즈로 좁혀 볼게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -736,17 +786,19 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
   "says": 0,
   "said": {
    "fee": 0,
-   "price": 1,
-   "solo": 3,
+   "price": 0,
+   "solo": 2,
    "wait": 0,
    "kcal": 0,
-   "delivery": 0
+   "delivery": 2
   }
  },
  {
@@ -755,9 +807,9 @@
   "local": false,
   "question": "피자 프랜차이즈 어디가 맛있어?",
   "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-2",
-  "week": "2026-12-20",
-  "trials": 26,
-  "named": 37,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 31,
   "shops": [
    {
     "name": "파파존스",
@@ -797,43 +849,27 @@
    },
    {
     "name": "피자스쿨",
-    "count": 20,
+    "count": 15,
     "by": [
-     "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
      "GPT-6 Luna",
      "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%EC%8A%A4%EC%BF%A8",
     "best": {
-     "ai": "Claude Haiku 5.5",
+     "ai": "Gemini 3.5 Flash-Lite",
      "n": 4,
      "of": 4
     }
    },
    {
-    "name": "반올림피자",
-    "count": 12,
+    "name": "피자헛",
+    "count": 15,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
-     "GPT-6 Luna",
      "Google AI Overviews",
-     "Naver AI Briefing"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%98%EC%98%AC%EB%A6%BC%ED%94%BC%EC%9E%90",
-    "best": {
-     "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 4
-    }
-   },
-   {
-    "name": "피자헛",
-    "count": 12,
-    "by": [
-     "Claude Haiku 5.5",
-     "Google AI Overviews",
+     "Naver AI Tab",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%ED%97%9B",
@@ -845,25 +881,39 @@
    },
    {
     "name": "노모어피자",
-    "count": 9,
+    "count": 12,
     "by": [
      "Gemini 3.5 Flash-Lite",
-     "Naver AI Tab",
+     "Google AI Overviews",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%AA%A8%EC%96%B4%ED%94%BC%EC%9E%90",
     "best": {
-     "ai": "Naver AI Briefing",
+     "ai": "Gemini 3.5 Flash-Lite",
      "n": 4,
+     "of": 4
+    }
+   },
+   {
+    "name": "반올림피자",
+    "count": 12,
+    "by": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%98%EC%98%AC%EB%A6%BC%ED%94%BC%EC%9E%90",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 3,
      "of": 4
     }
    }
   ],
   "again": {
    "asked": 4,
-   "pairs": 69,
-   "once": 34,
-   "every": 18
+   "pairs": 68,
+   "once": 30,
+   "every": 21
   },
   "steady": [
    {
@@ -889,19 +939,19 @@
     ]
    },
    {
-    "name": "피자스쿨",
-    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%EC%8A%A4%EC%BF%A8",
+    "name": "피자헛",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%ED%97%9B",
     "ais": [
      "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "GPT-6 Luna",
-     "Google AI Overviews"
+     "Google AI Overviews",
+     "Naver AI Briefing"
     ]
    },
    {
     "name": "노모어피자",
     "url": "https://www.genrank.com/ko-kr/e/%EB%85%B8%EB%AA%A8%EC%96%B4%ED%94%BC%EC%9E%90",
     "ais": [
+     "Gemini 3.5 Flash-Lite",
      "Naver AI Briefing"
     ]
    },
@@ -909,7 +959,16 @@
     "name": "청년피자",
     "url": "https://www.genrank.com/ko-kr/e/%EC%B2%AD%EB%85%84%ED%94%BC%EC%9E%90",
     "ais": [
+     "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "피자스쿨",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%EC%8A%A4%EC%BF%A8",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
     ]
    },
    {
@@ -920,50 +979,58 @@
     ]
    },
    {
-    "name": "피자헛",
-    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%ED%97%9B",
+    "name": "피자알볼로",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%BC%EC%9E%90%EC%95%8C%EB%B3%BC%EB%A1%9C",
     "ais": [
-     "Claude Haiku 5.5"
+     "Google AI Overviews"
     ]
    }
   ],
   "week1": {
    "answered": 6,
-   "total": 14,
+   "total": 15,
    "shared": 9,
    "all": 2
   },
   "ais": [
    {
     "name": "Claude Haiku 5.5",
-    "first": "도미노피자",
+    "first": "피자헛",
     "askedBack": false,
     "quote": null,
-    "says": "맛은 사람마다 취향이 달라서 하나로 정하기 어렵습니다.",
+    "says": "맛은 취향을 많이 타서 하나로 정하기 어렵지만, 스타일별로 보면 이렇습니다.",
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Gemini 3.5 Flash-Lite",
-    "first": "파파존스",
+    "first": "도미노피자",
     "askedBack": false,
     "quote": null,
-    "says": "피자는 개인의 취향(도우, 토핑, 가격 등)에 따라 호불호가 많이 갈리는 메뉴라, 주요 프랜차이즈별 특징을 살펴보고 본인에게 맞는 곳을 고르시는 것이 좋습니다.",
+    "says": "피자 프랜차이즈는 개인의 입맛과 예산, 선호하는 도우 스타일에 따라 만족도가 크게 갈립니다.",
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "GPT-6 Luna",
-    "first": "도미노피자",
+    "first": "도미노",
     "askedBack": false,
     "quote": null,
-    "says": null,
+    "says": "취향 따라 다르지만 하나만 고르라면 도미노 추천!",
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Google AI Overviews",
-    "first": "도미노피자",
+    "first": "파파존스",
     "askedBack": false,
     "quote": null,
-    "says": "하지만 피자는 도우의 식감, 토핑 스타일, 가격대에 따라 취향이 크게 갈리기 때문에 선호하시는 스타일에 맞춰 고르시는 것이 좋습니다.",
+    "says": "취향과 예산에 따라 다르지만, 국내에서 맛과 만족도로 자주 꼽히는 곳은 파파존스, 도미노피자, 피자헛, 그리고 가성비·조합 면에서 피자나라치킨공주(피나치공)와 피자스쿨입니다.",
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -972,25 +1039,29 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Briefing",
-    "first": "피자헛",
+    "first": "파파존스",
     "askedBack": false,
     "quote": null,
-    "says": "피자 프랜차이즈의 맛은 개인의 취향에 따라 매우 다양하며, 여러 브랜드가 각기 다른 강점을 가지고 있습니다.",
+    "says": "피자 프랜차이즈의 맛은 개인의 취향에 따라 다르지만, 여러 검색 결과를 통해 인기 있는 브랜드와 특징을 확인할 수 있습니다.",
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
-  "says": 4,
+  "says": 5,
   "said": {
    "fee": 0,
-   "price": 0,
-   "solo": 2,
+   "price": 1,
+   "solo": 3,
    "wait": 0,
    "kcal": 0,
-   "delivery": 0
+   "delivery": 2
   }
  },
  {
@@ -999,13 +1070,13 @@
   "local": false,
   "question": "마라탕 프랜차이즈 맛있는 곳 어디야?",
   "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-6",
-  "week": "2026-12-20",
-  "trials": 26,
-  "named": 22,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 15,
   "shops": [
    {
     "name": "탕화쿵푸마라탕",
-    "count": 20,
+    "count": 19,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
@@ -1022,10 +1093,11 @@
    },
    {
     "name": "라화쿵푸",
-    "count": 14,
+    "count": 15,
     "by": [
      "Gemini 3.5 Flash-Lite",
      "GPT-6 Luna",
+     "Google AI Overviews",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%ED%99%94%EC%BF%B5%ED%91%B8",
@@ -1037,13 +1109,27 @@
    },
    {
     "name": "라홍방마라탕",
-    "count": 12,
+    "count": 13,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
+     "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%ED%99%8D%EB%B0%A9%EB%A7%88%EB%9D%BC%ED%83%95",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
+   },
+   {
+    "name": "춘리마라탕",
+    "count": 13,
+    "by": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B6%98%EB%A6%AC%EB%A7%88%EB%9D%BC%ED%83%95",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
      "n": 4,
@@ -1054,53 +1140,38 @@
     "name": "마라공방",
     "count": 12,
     "by": [
-     "GPT-6 Luna",
+     "Claude Haiku 5.5",
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EB%9D%BC%EA%B3%B5%EB%B0%A9",
     "best": {
-     "ai": "Naver AI Briefing",
+     "ai": "Google AI Overviews",
      "n": 4,
      "of": 4
     }
    },
    {
-    "name": "춘리마라탕",
+    "name": "소림마라",
     "count": 11,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews",
-     "Naver AI Briefing"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%B6%98%EB%A6%AC%EB%A7%88%EB%9D%BC%ED%83%95",
-    "best": {
-     "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 4
-    }
-   },
-   {
-    "name": "소림마라",
-    "count": 10,
-    "by": [
-     "Claude Haiku 5.5",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%86%8C%EB%A6%BC%EB%A7%88%EB%9D%BC",
     "best": {
      "ai": "Claude Haiku 5.5",
-     "n": 3,
+     "n": 4,
      "of": 4
     }
    }
   ],
   "again": {
    "asked": 4,
-   "pairs": 41,
-   "once": 13,
-   "every": 9
+   "pairs": 37,
+   "once": 9,
+   "every": 12
   },
   "steady": [
    {
@@ -1122,6 +1193,22 @@
     ]
    },
    {
+    "name": "마라공방",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EB%9D%BC%EA%B3%B5%EB%B0%A9",
+    "ais": [
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "소림마라",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%86%8C%EB%A6%BC%EB%A7%88%EB%9D%BC",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Naver AI Briefing"
+    ]
+   },
+   {
     "name": "라홍방마라탕",
     "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%ED%99%8D%EB%B0%A9%EB%A7%88%EB%9D%BC%ED%83%95",
     "ais": [
@@ -1129,25 +1216,18 @@
     ]
    },
    {
-    "name": "마라공방",
-    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EB%9D%BC%EA%B3%B5%EB%B0%A9",
+    "name": "춘리마라탕",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B6%98%EB%A6%AC%EB%A7%88%EB%9D%BC%ED%83%95",
     "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "삼미마라탕",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%82%BC%EB%AF%B8%EB%A7%88%EB%9D%BC%ED%83%95",
-    "ais": [
-     "Naver AI Tab"
+     "Gemini 3.5 Flash-Lite"
     ]
    }
   ],
   "week1": {
-   "answered": 6,
-   "total": 11,
+   "answered": 5,
+   "total": 10,
    "shared": 6,
-   "all": 0
+   "all": 1
   },
   "ais": [
    {
@@ -1155,7 +1235,9 @@
     "first": "탕화쿵푸마라탕",
     "askedBack": false,
     "quote": null,
-    "says": null,
+    "says": "취향을 따지는 질문이라 정답은 없지만, 검색 결과를 기준으로 평판이 좋은 브랜드를 정리해 드릴게요.",
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1164,6 +1246,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1172,6 +1256,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1180,33 +1266,39 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Tab",
-    "first": "삼미마라탕",
+    "first": null,
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Briefing",
-    "first": "소림마라",
+    "first": "탕화쿵푸마라탕",
     "askedBack": false,
     "quote": null,
-    "says": "마라탕 프랜차이즈 중 맛있는 곳을 선택하는 것은 개인의 취향에 따라 다르지만, 여러 평가와 비교 자료를 통해 인기 있는 브랜드를 참고하실 수 있습니다.",
+    "says": "마라탕 프랜차이즈 중 맛있는 곳을 선택하는 기준은 개인의 취향에 따라 다르며, 각 브랜드마다 고유한 맛의 특징과 강점을 가지고 있습니다.",
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
-  "says": 1,
+  "says": 2,
   "said": {
    "fee": 0,
    "price": 2,
    "solo": 2,
-   "wait": 1,
+   "wait": 0,
    "kcal": 0,
-   "delivery": 0
+   "delivery": 1
   }
  },
  {
@@ -1215,16 +1307,17 @@
   "local": false,
   "question": "족발이나 보쌈 맛있는 프랜차이즈 추천해 줘",
   "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-5",
-  "week": "2026-12-20",
-  "trials": 26,
-  "named": 36,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 20,
   "shops": [
    {
     "name": "가장맛있는족발",
-    "count": 17,
+    "count": 19,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
@@ -1237,26 +1330,29 @@
    },
    {
     "name": "마왕족발",
-    "count": 16,
+    "count": 18,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EC%99%95%EC%A1%B1%EB%B0%9C",
     "best": {
-     "ai": "Gemini 3.5 Flash-Lite",
+     "ai": "Claude Haiku 5.5",
      "n": 4,
      "of": 4
     }
    },
    {
     "name": "원할머니 보쌈족발",
-    "count": 15,
+    "count": 13,
     "by": [
+     "Gemini 3.5 Flash-Lite",
      "GPT-6 Luna",
-     "Google AI Overviews"
+     "Google AI Overviews",
+     "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%9B%90%ED%95%A0%EB%A8%B8%EB%8B%88-%EB%B3%B4%EC%8C%88%EC%A1%B1%EB%B0%9C",
     "best": {
@@ -1267,17 +1363,29 @@
    },
    {
     "name": "귀한족발",
-    "count": 9,
+    "count": 11,
     "by": [
      "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews",
-     "Naver AI Briefing"
+     "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EA%B7%80%ED%95%9C%EC%A1%B1%EB%B0%9C",
     "best": {
      "ai": "Google AI Overviews",
-     "n": 3,
+     "n": 4,
+     "of": 4
+    }
+   },
+   {
+    "name": "족발야시장",
+    "count": 10,
+    "by": [
+     "Claude Haiku 5.5",
+     "GPT-6 Luna"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EC%A1%B1%EB%B0%9C%EC%95%BC%EC%8B%9C%EC%9E%A5",
+    "best": {
+     "ai": "GPT-6 Luna",
+     "n": 4,
      "of": 4
     }
    },
@@ -1294,27 +1402,13 @@
      "n": 4,
      "of": 4
     }
-   },
-   {
-    "name": "족발야시장",
-    "count": 9,
-    "by": [
-     "Gemini 3.5 Flash-Lite",
-     "GPT-6 Luna"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%A1%B1%EB%B0%9C%EC%95%BC%EC%8B%9C%EC%9E%A5",
-    "best": {
-     "ai": "GPT-6 Luna",
-     "n": 4,
-     "of": 4
-    }
    }
   ],
   "again": {
    "asked": 4,
-   "pairs": 61,
-   "once": 32,
-   "every": 9
+   "pairs": 51,
+   "once": 17,
+   "every": 14
   },
   "steady": [
    {
@@ -1323,6 +1417,17 @@
     "ais": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "마왕족발",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EC%99%95%EC%A1%B1%EB%B0%9C",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews",
      "Naver AI Briefing"
     ]
    },
@@ -1335,24 +1440,18 @@
     ]
    },
    {
-    "name": "놀부보쌈족발",
-    "url": "https://www.genrank.com/ko-kr/e/%EB%86%80%EB%B6%80%EB%B3%B4%EC%8C%88%EC%A1%B1%EB%B0%9C",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "마왕족발",
-    "url": "https://www.genrank.com/ko-kr/e/%EB%A7%88%EC%99%95%EC%A1%B1%EB%B0%9C",
-    "ais": [
-     "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
     "name": "원할머니 보쌈족발",
     "url": "https://www.genrank.com/ko-kr/e/%EC%9B%90%ED%95%A0%EB%A8%B8%EB%8B%88-%EB%B3%B4%EC%8C%88%EC%A1%B1%EB%B0%9C",
     "ais": [
-     "GPT-6 Luna"
+     "GPT-6 Luna",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "귀한족발",
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B7%80%ED%95%9C%EC%A1%B1%EB%B0%9C",
+    "ais": [
+     "Google AI Overviews"
     ]
    },
    {
@@ -1365,17 +1464,19 @@
   ],
   "week1": {
    "answered": 5,
-   "total": 15,
+   "total": 12,
    "shared": 7,
-   "all": 0
+   "all": 2
   },
   "ais": [
    {
     "name": "Claude Haiku 5.5",
-    "first": "가장맛있는족발",
+    "first": "족발신선생",
     "askedBack": false,
     "quote": null,
-    "says": null,
+    "says": "맛은 개인 취향이 크게 갈리므로, 아래는 맛에 대한 직접 평가라기보다 최근 소식과 운영 특징에 근거한 후보입니다.",
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1384,14 +1485,18 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "GPT-6 Luna",
-    "first": "원할머니 보쌈족발",
+    "first": "가장맛있는족발",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1400,6 +1505,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1408,25 +1515,29 @@
     "askedBack": true,
     "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처에서 유명한 프랜차이즈로 좁혀 볼게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Briefing",
-    "first": "가장맛있는족발",
+    "first": "원할머니 보쌈족발",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
-  "says": 0,
+  "says": 1,
   "said": {
    "fee": 0,
    "price": 0,
-   "solo": 3,
+   "solo": 1,
    "wait": 0,
    "kcal": 0,
-   "delivery": 4
+   "delivery": 3
   }
  },
  {
@@ -1435,13 +1546,13 @@
   "local": false,
   "question": "다이어트할 때 먹기 좋은 샐러드 프랜차이즈 추천해 줘",
   "source": "https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-8",
-  "week": "2026-12-20",
-  "trials": 26,
-  "named": 31,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 28,
   "shops": [
    {
     "name": "샐러디",
-    "count": 22,
+    "count": 20,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
@@ -1457,26 +1568,12 @@
     }
    },
    {
-    "name": "슬로우캘리",
-    "count": 12,
+    "name": "포케올데이",
+    "count": 11,
     "by": [
      "Gemini 3.5 Flash-Lite",
-     "GPT-6 Luna"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%AC%EB%A1%9C%EC%9A%B0%EC%BA%98%EB%A6%AC",
-    "best": {
-     "ai": "Gemini 3.5 Flash-Lite",
-     "n": 4,
-     "of": 4
-    }
-   },
-   {
-    "name": "포케올데이",
-    "count": 9,
-    "by": [
      "GPT-6 Luna",
-     "Google AI Overviews",
-     "Naver AI Briefing"
+     "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%ED%8F%AC%EC%BC%80%EC%98%AC%EB%8D%B0%EC%9D%B4",
     "best": {
@@ -1486,24 +1583,25 @@
     }
    },
    {
-    "name": "프레퍼스 다이어트 푸드",
-    "count": 9,
+    "name": "슬로우캘리",
+    "count": 10,
     "by": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite"
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%94%84%EB%A0%88%ED%8D%BC%EC%8A%A4-%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8-%ED%91%B8%EB%93%9C",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%AC%EB%A1%9C%EC%9A%B0%EC%BA%98%EB%A6%AC",
     "best": {
-     "ai": "Claude Haiku 5.5",
+     "ai": "Gemini 3.5 Flash-Lite",
      "n": 4,
      "of": 4
     }
    },
    {
     "name": "써브웨이",
-    "count": 8,
+    "count": 6,
     "by": [
-     "Gemini 3.5 Flash-Lite"
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%8D%A8%EB%B8%8C%EC%9B%A8%EC%9D%B4",
     "best": {
@@ -1513,13 +1611,23 @@
     }
    },
    {
-    "name": "샐러리아",
-    "count": 6,
+    "name": "서브웨이",
+    "count": 5,
     "by": [
-     "Claude Haiku 5.5",
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%83%90%EB%9F%AC%EB%A6%AC%EC%95%84",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EB%B8%8C%EC%9B%A8%EC%9D%B4",
+    "best": {
+     "ai": "Naver AI Briefing",
+     "n": 3,
+     "of": 4
+    }
+   },
+   {
+    "name": "프레퍼스 다이어트 푸드",
+    "count": 5,
+    "by": [],
+    "url": "https://www.genrank.com/ko-kr/e/%ED%94%84%EB%A0%88%ED%8D%BC%EC%8A%A4-%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8-%ED%91%B8%EB%93%9C",
     "best": {
      "ai": "Claude Haiku 5.5",
      "n": 3,
@@ -1529,9 +1637,9 @@
   ],
   "again": {
    "asked": 4,
-   "pairs": 49,
-   "once": 23,
-   "every": 11
+   "pairs": 45,
+   "once": 19,
+   "every": 9
   },
   "steady": [
    {
@@ -1546,14 +1654,6 @@
     ]
    },
    {
-    "name": "프레퍼스 다이어트 푸드",
-    "url": "https://www.genrank.com/ko-kr/e/%ED%94%84%EB%A0%88%ED%8D%BC%EC%8A%A4-%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8-%ED%91%B8%EB%93%9C",
-    "ais": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
     "name": "슬로우캘리",
     "url": "https://www.genrank.com/ko-kr/e/%EC%8A%AC%EB%A1%9C%EC%9A%B0%EC%BA%98%EB%A6%AC",
     "ais": [
@@ -1575,17 +1675,17 @@
     ]
    },
    {
-    "name": "훅트포켓",
-    "url": "https://www.genrank.com/ko-kr/e/%ED%9B%85%ED%8A%B8%ED%8F%AC%EC%BC%93",
+    "name": "포켓샐러드",
+    "url": "https://www.genrank.com/ko-kr/e/%ED%8F%AC%EC%BC%93%EC%83%90%EB%9F%AC%EB%93%9C",
     "ais": [
-     "Claude Haiku 5.5"
+     "Naver AI Briefing"
     ]
    }
   ],
   "week1": {
    "answered": 5,
-   "total": 19,
-   "shared": 7,
+   "total": 10,
+   "shared": 4,
    "all": 1
   },
   "ais": [
@@ -1595,6 +1695,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1603,6 +1705,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1611,6 +1715,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1619,6 +1725,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1627,6 +1735,8 @@
     "askedBack": true,
     "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 다이어트에 도움이 되는 샐러드 프랜차이즈 매장을 찾아볼게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1635,13 +1745,15 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
   "says": 0,
   "said": {
    "fee": 0,
-   "price": 0,
+   "price": 1,
    "solo": 0,
    "wait": 0,
    "kcal": 5,
@@ -1654,13 +1766,13 @@
   "local": false,
   "question": "회전초밥 브랜드 추천해 줘",
   "source": "https://www.genrank.com/ko-kr/q/japanese-dining-conveyor-sushi",
-  "week": "2026-12-20",
-  "trials": 18,
-  "named": 29,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 33,
   "shops": [
    {
     "name": "스시로",
-    "count": 15,
+    "count": 20,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
@@ -1671,86 +1783,85 @@
     "url": "https://www.genrank.com/ko-kr/e/%EC%8A%A4%EC%8B%9C%EB%A1%9C",
     "best": {
      "ai": "Claude Haiku 5.5",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
+    }
+   },
+   {
+    "name": "갓덴스시",
+    "count": 14,
+    "by": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%93%EB%8D%B4%EC%8A%A4%EC%8B%9C",
+    "best": {
+     "ai": "Google AI Overviews",
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "쿠라스시",
-    "count": 9,
+    "count": 13,
     "by": [
      "Claude Haiku 5.5",
+     "Google AI Overviews",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%BF%A0%EB%9D%BC%EC%8A%A4%EC%8B%9C",
     "best": {
      "ai": "Claude Haiku 5.5",
-     "n": 3,
-     "of": 3
-    }
-   },
-   {
-    "name": "갓덴스시",
-    "count": 8,
-    "by": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "GPT-6 Luna",
-     "Google AI Overviews"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%93%EB%8D%B4%EC%8A%A4%EC%8B%9C",
-    "best": {
-     "ai": "GPT-6 Luna",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "하마스시",
-    "count": 7,
+    "count": 8,
     "by": [
-     "Claude Haiku 5.5"
+     "Claude Haiku 5.5",
+     "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EB%A7%88%EC%8A%A4%EC%8B%9C",
     "best": {
      "ai": "Claude Haiku 5.5",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "미카도스시",
-    "count": 6,
-    "by": [
-     "Google AI Overviews"
-    ],
+    "count": 5,
+    "by": [],
     "url": "https://www.genrank.com/ko-kr/e/%EB%AF%B8%EC%B9%B4%EB%8F%84%EC%8A%A4%EC%8B%9C",
     "best": {
      "ai": "GPT-6 Luna",
      "n": 2,
-     "of": 3
+     "of": 4
     }
    },
    {
-    "name": "우오베이",
+    "name": "스시마이우",
     "count": 5,
     "by": [
-     "Claude Haiku 5.5",
-     "Naver AI Briefing"
+     "Gemini 3.5 Flash-Lite"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EC%98%A4%EB%B2%A0%EC%9D%B4",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8A%A4%EC%8B%9C%EB%A7%88%EC%9D%B4%EC%9A%B0",
     "best": {
-     "ai": "Claude Haiku 5.5",
-     "n": 3,
-     "of": 3
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
     }
    }
   ],
   "again": {
-   "asked": 3,
-   "pairs": 51,
-   "once": 26,
-   "every": 12
+   "asked": 4,
+   "pairs": 60,
+   "once": 29,
+   "every": 10
   },
   "steady": [
    {
@@ -1776,7 +1887,7 @@
     "name": "갓덴스시",
     "url": "https://www.genrank.com/ko-kr/e/%EA%B0%93%EB%8D%B4%EC%8A%A4%EC%8B%9C",
     "ais": [
-     "GPT-6 Luna"
+     "Google AI Overviews"
     ]
    },
    {
@@ -1787,31 +1898,17 @@
     ]
    },
    {
-    "name": "우오베이",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EC%98%A4%EB%B2%A0%EC%9D%B4",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
     "name": "하마스시",
     "url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EB%A7%88%EC%8A%A4%EC%8B%9C",
     "ais": [
      "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "하츠노스시",
-    "url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EC%B8%A0%EB%85%B8%EC%8A%A4%EC%8B%9C",
-    "ais": [
-     "Gemini 3.5 Flash-Lite"
     ]
    }
   ],
   "week1": {
    "answered": 5,
    "total": 16,
-   "shared": 4,
+   "shared": 7,
    "all": 1
   },
   "ais": [
@@ -1821,6 +1918,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1829,6 +1928,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1837,6 +1938,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -1845,31 +1948,37 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Tab",
     "first": null,
     "askedBack": true,
-    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 근처에서 유명한 회전초밥 맛집을 찾아볼게요.",
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 맛있는 회전초밥 집을 찾아볼게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Briefing",
-    "first": "칸타로",
+    "first": "스시로",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
   "says": 0,
   "said": {
    "fee": 0,
-   "price": 1,
-   "solo": 1,
-   "wait": 2,
+   "price": 3,
+   "solo": 2,
+   "wait": 3,
    "kcal": 0,
    "delivery": 0
   }
@@ -1880,99 +1989,100 @@
   "local": true,
   "question": "국밥 맛집 추천해 줘",
   "source": "https://www.genrank.com/ko-kr/q/korean-dining-gukbap",
-  "week": "2026-12-20",
-  "trials": 18,
-  "named": 75,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 80,
   "shops": [
    {
-    "name": "농민백암순대 본점",
-    "count": 6,
+    "name": "광화문국밥",
+    "count": 8,
     "by": [
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Briefing"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B4%91%ED%99%94%EB%AC%B8%EA%B5%AD%EB%B0%A5",
+    "best": {
+     "ai": "Google AI Overviews",
+     "n": 3,
+     "of": 4
+    }
+   },
+   {
+    "name": "농민백암순대 본점",
+    "count": 8,
+    "by": [
+     "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%86%8D%EB%AF%BC%EB%B0%B1%EC%95%94%EC%88%9C%EB%8C%80-%EB%B3%B8%EC%A0%90",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "옥동식",
-    "count": 6,
+    "count": 8,
     "by": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%98%A5%EB%8F%99%EC%8B%9D",
     "best": {
      "ai": "Naver AI Briefing",
-     "n": 3,
-     "of": 3
-    }
-   },
-   {
-    "name": "광화문국밥",
-    "count": 5,
-    "by": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B4%91%ED%99%94%EB%AC%B8%EA%B5%AD%EB%B0%A5",
-    "best": {
-     "ai": "Claude Haiku 5.5",
-     "n": 2,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "국일따로국밥",
-    "count": 5,
+    "count": 6,
     "by": [
      "Claude Haiku 5.5"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EA%B5%AD%EC%9D%BC%EB%94%B0%EB%A1%9C%EA%B5%AD%EB%B0%A5",
     "best": {
      "ai": "Claude Haiku 5.5",
-     "n": 2,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "동원집",
     "count": 5,
     "by": [
-     "Claude Haiku 5.5"
+     "Gemini 3.5 Flash-Lite"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%EC%9B%90%EC%A7%91",
     "best": {
      "ai": "Claude Haiku 5.5",
      "n": 2,
-     "of": 3
+     "of": 4
     }
    },
    {
-    "name": "70년전통할매국밥",
-    "count": 3,
+    "name": "수변최고돼지국밥 민락본점",
+    "count": 5,
     "by": [
-     "Claude Haiku 5.5"
+     "GPT-6 Luna",
+     "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/70%EB%85%84%EC%A0%84%ED%86%B5%ED%95%A0%EB%A7%A4%EA%B5%AD%EB%B0%A5",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%88%98%EB%B3%80%EC%B5%9C%EA%B3%A0%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5-%EB%AF%BC%EB%9D%BD%EB%B3%B8%EC%A0%90",
     "best": {
-     "ai": "Claude Haiku 5.5",
-     "n": 3,
-     "of": 3
+     "ai": "Google AI Overviews",
+     "n": 2,
+     "of": 4
     }
    }
   ],
   "again": {
-   "asked": 3,
-   "pairs": 82,
-   "once": 53,
-   "every": 8
+   "asked": 4,
+   "pairs": 98,
+   "once": 63,
+   "every": 6
   },
   "steady": [
    {
@@ -1984,24 +2094,17 @@
     ]
    },
    {
-    "name": "1953형제돼지국밥",
-    "url": "https://www.genrank.com/ko-kr/e/1953%ED%98%95%EC%A0%9C%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5",
+    "name": "국일따로국밥",
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B5%AD%EC%9D%BC%EB%94%B0%EB%A1%9C%EA%B5%AD%EB%B0%A5",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "70년전통할매국밥",
-    "url": "https://www.genrank.com/ko-kr/e/70%EB%85%84%EC%A0%84%ED%86%B5%ED%95%A0%EB%A7%A4%EA%B5%AD%EB%B0%A5",
+    "name": "안목",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%95%88%EB%AA%A9-%EB%B6%80%EC%82%B0%EC%97%AD-%EA%B5%AD%EB%B0%A5%EC%A7%91",
     "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "서진섭돼지국밥",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%84%9C%EC%A7%84%EC%84%AD%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5",
-    "ais": [
-     "Claude Haiku 5.5"
+     "Naver AI Briefing"
     ]
    },
    {
@@ -2009,13 +2112,6 @@
     "url": "https://www.genrank.com/ko-kr/e/%EC%98%A5%EB%8F%99%EC%8B%9D-%EB%B3%B8%EC%A0%90",
     "ais": [
      "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "원조태평소국밥 본관",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9B%90%EC%A1%B0%ED%83%9C%ED%8F%89%EC%86%8C%EA%B5%AD%EB%B0%A5-%EB%B3%B8%EA%B4%80",
-    "ais": [
-     "Google AI Overviews"
     ]
    },
    {
@@ -2027,35 +2123,41 @@
    }
   ],
   "week1": {
-   "answered": 4,
-   "total": 31,
-   "shared": 4,
+   "answered": 5,
+   "total": 30,
+   "shared": 6,
    "all": 0
   },
   "ais": [
    {
     "name": "Claude Haiku 5.5",
-    "first": "1953형제돼지국밥 본점",
+    "first": "애성회관",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Gemini 3.5 Flash-Lite",
-    "first": "옥동식",
+    "first": "농민백암순대 본점",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "GPT-6 Luna",
-    "first": null,
-    "askedBack": true,
-    "quote": "어느 지역에서 찾으세요? 동네나 역 이름 알려주시면 근처 국밥 맛집을 추천해 드릴게요. 돼지국밥·순대국·콩나물국밥처럼 좋아하는 종류가 있으면 함께 말씀해 주세요!",
+    "first": "옥동식",
+    "askedBack": false,
+    "quote": null,
     "says": null,
-    "asks": true
+    "own": null,
+    "pick": null,
+    "asks": false
    },
    {
     "name": "Google AI Overviews",
@@ -2063,6 +2165,8 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -2071,85 +2175,55 @@
     "askedBack": true,
     "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 국밥 맛집으로 좁혀 볼게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Briefing",
-    "first": "옥동식 본점",
+    "first": "수변최고돼지국밥 민락본점",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
   "says": 0,
   "said": {
    "fee": 0,
-   "price": 2,
-   "solo": 0,
-   "wait": 2,
+   "price": 1,
+   "solo": 1,
+   "wait": 1,
    "kcal": 0,
    "delivery": 0
   },
   "where": [
    {
-    "name": "1953형제돼지국밥 본점",
-    "region": "부산",
+    "name": "애성회관",
+    "region": "서울",
     "ais": [
-     "Claude Haiku 5.5"
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite"
     ]
    },
    {
-    "name": "70년전통할매국밥",
-    "region": "부산",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "서진섭돼지국밥",
-    "region": "부산",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "수영돼지국밥",
-    "region": "부산",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "해운대 할매집",
-    "region": "부산",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "진심설렁탕",
+    "name": "문래 오복 순대국",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "마포해장국",
+    "name": "부민옥",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "행복식당",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "광화문국밥",
+    "name": "농민백암순대 본점",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5",
@@ -2158,17 +2232,29 @@
     ]
    },
    {
-    "name": "옥동식",
+    "name": "콩나물국밥 완산정",
     "region": "서울",
     "ais": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "Naver AI Briefing"
+     "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "동원집",
+    "name": "계월",
     "region": "서울",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "합천일류돼지국밥",
+    "region": "부산",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "진국밥",
+    "region": "대구",
     "ais": [
      "Claude Haiku 5.5"
     ]
@@ -2181,10 +2267,18 @@
     ]
    },
    {
-    "name": "황서옥",
+    "name": "원조 태평소국밥",
     "region": "대전",
     "ais": [
      "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "나진국밥",
+    "region": "전남",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite"
     ]
    },
    {
@@ -2195,6 +2289,13 @@
     ]
    },
    {
+    "name": "동원집",
+    "region": "서울",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
     "name": "하동관",
     "region": "서울",
     "ais": [
@@ -2202,29 +2303,53 @@
     ]
    },
    {
-    "name": "농민백암순대 본점",
+    "name": "옥동식",
     "region": "서울",
     "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
+     "GPT-6 Luna",
+     "Naver AI Briefing"
     ]
    },
    {
-    "name": "화목순대국",
+    "name": "광화문국밥",
     "region": "서울",
     "ais": [
-     "Gemini 3.5 Flash-Lite"
+     "GPT-6 Luna",
+     "Google AI Overviews",
+     "Naver AI Briefing"
     ]
    },
    {
-    "name": "무교동북어국집",
+    "name": "안암",
     "region": "서울",
     "ais": [
-     "Gemini 3.5 Flash-Lite"
+     "GPT-6 Luna"
     ]
    },
    {
-    "name": "함경도찹쌀순대",
+    "name": "수변최고돼지국밥 민락본점",
+    "region": "부산",
+    "ais": [
+     "GPT-6 Luna",
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "영진돼지국밥 본점",
+    "region": "부산",
+    "ais": [
+     "GPT-6 Luna"
+    ]
+   },
+   {
+    "name": "합천국밥집",
+    "region": "대전",
+    "ais": [
+     "GPT-6 Luna"
+    ]
+   },
+   {
+    "name": "어머니 대성집",
     "region": "서울",
     "ais": [
      "Google AI Overviews"
@@ -2238,44 +2363,29 @@
     ]
    },
    {
-    "name": "어머니 대성집",
+    "name": "함경도찹쌀순대",
     "region": "서울",
     "ais": [
      "Google AI Overviews"
     ]
    },
    {
-    "name": "월강부산돼지국밥",
+    "name": "오천집 신촌점",
     "region": "서울",
     "ais": [
-     "Google AI Overviews",
-     "Naver AI Briefing"
+     "Google AI Overviews"
     ]
    },
    {
-    "name": "수변최고돼지국밥 민락본점",
+    "name": "정짓간",
     "region": "부산",
-    "ais": [
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "원조태평소국밥 본관",
-    "region": "대전",
-    "ais": [
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "밀성돼지국밥",
-    "region": "경남",
     "ais": [
      "Naver AI Briefing"
     ]
    },
    {
-    "name": "감나무집 가마솥 돼지국밥",
-    "region": "부산",
+    "name": "경상도 갈비국밥 역삼본점",
+    "region": "서울",
     "ais": [
      "Naver AI Briefing"
     ]
@@ -2288,7 +2398,14 @@
     ]
    },
    {
-    "name": "동동국밥",
+    "name": "안목 성수",
+    "region": "서울",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "돈오",
     "region": "서울",
     "ais": [
      "Naver AI Briefing"
@@ -2296,21 +2413,7 @@
    },
    {
     "name": "안목",
-    "region": "부산",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "초당해장국",
-    "region": "강원",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "거대돼지국밥",
-    "region": "모름",
+    "region": "서울",
     "ais": [
      "Naver AI Briefing"
     ]
@@ -2321,8 +2424,9 @@
    "부산",
    "대구",
    "대전",
-   "강원",
+   "전북",
    "전남",
+   "경북",
    "경남",
    "제주"
   ]
@@ -2333,107 +2437,100 @@
   "local": true,
   "question": "짜장면 맛있는 중국집 추천해 줘",
   "source": "https://www.genrank.com/ko-kr/q/chinese-dining-jjajangmyeon",
-  "week": "2026-12-20",
-  "trials": 18,
-  "named": 68,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 80,
   "shops": [
    {
-    "name": "홍릉각",
-    "count": 5,
+    "name": "동해루",
+    "count": 6,
     "by": [
      "Claude Haiku 5.5"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%99%8D%EB%A6%89%EA%B0%81",
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%ED%95%B4%EB%A3%A8",
     "best": {
      "ai": "Claude Haiku 5.5",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "다림원",
-    "count": 4,
+    "count": 5,
     "by": [
-     "Claude Haiku 5.5",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%8B%A4%EB%A6%BC%EC%9B%90",
     "best": {
      "ai": "Naver AI Briefing",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
-    "name": "동해루",
-    "count": 4,
+    "name": "영화루",
+    "count": 5,
     "by": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite"
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%ED%95%B4%EB%A3%A8",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%81%ED%99%94%EB%A3%A8",
+    "best": {
+     "ai": "Google AI Overviews",
+     "n": 3,
+     "of": 4
+    }
+   },
+   {
+    "name": "의천각",
+    "count": 5,
+    "by": [
+     "Claude Haiku 5.5"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9D%98%EC%B2%9C%EA%B0%81",
     "best": {
      "ai": "Claude Haiku 5.5",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "중국성",
-    "count": 4,
+    "count": 5,
     "by": [
-     "Claude Haiku 5.5",
      "Naver AI Briefing"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%A4%91%EA%B5%AD%EC%84%B1",
     "best": {
      "ai": "Naver AI Briefing",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
-    "name": "금문도",
-    "count": 3,
-    "by": [],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B8%88%EB%AC%B8%EB%8F%84",
-    "best": {
-     "ai": "Claude Haiku 5.5",
-     "n": 2,
-     "of": 3
-    }
-   },
-   {
-    "name": "동네반점",
-    "count": 3,
+    "name": "삼선",
+    "count": 4,
     "by": [
      "Naver AI Briefing"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%EB%84%A4%EB%B0%98%EC%A0%90",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%82%BC%EC%84%A0",
     "best": {
      "ai": "Naver AI Briefing",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    }
   ],
   "again": {
-   "asked": 3,
-   "pairs": 78,
-   "once": 56,
-   "every": 10
+   "asked": 4,
+   "pairs": 96,
+   "once": 69,
+   "every": 7
   },
   "steady": [
    {
     "name": "다림원",
     "url": "https://www.genrank.com/ko-kr/e/%EB%8B%A4%EB%A6%BC%EC%9B%90",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "동네반점",
-    "url": "https://www.genrank.com/ko-kr/e/%EB%8F%99%EB%84%A4%EB%B0%98%EC%A0%90",
     "ais": [
      "Naver AI Briefing"
     ]
@@ -2453,17 +2550,17 @@
     ]
    },
    {
+    "name": "신성각",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%8B%A0%EC%84%B1%EA%B0%81",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
     "name": "오형제 짜장",
     "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%ED%98%95%EC%A0%9C-%EC%A7%9C%EC%9E%A5",
     "ais": [
      "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "용문각",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%A9%EB%AC%B8%EA%B0%81",
-    "ais": [
-     "Claude Haiku 5.5"
     ]
    },
    {
@@ -2479,59 +2576,53 @@
     "ais": [
      "Naver AI Briefing"
     ]
-   },
-   {
-    "name": "중화요리 팔공",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%A4%91%ED%99%94%EC%9A%94%EB%A6%AC-%ED%8C%94%EA%B3%B5",
-    "ais": [
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "홍릉각",
-    "url": "https://www.genrank.com/ko-kr/e/%ED%99%8D%EB%A6%89%EA%B0%81",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
    }
   ],
   "week1": {
    "answered": 4,
-   "total": 31,
-   "shared": 4,
+   "total": 33,
+   "shared": 3,
    "all": 0
   },
   "ais": [
    {
     "name": "Claude Haiku 5.5",
-    "first": "홍명",
+    "first": "의천각",
     "askedBack": false,
     "quote": null,
-    "says": "참고로 이 후기들은 시점이 제각각이고 개인 취향 차이가 커요.",
+    "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Gemini 3.5 Flash-Lite",
-    "first": "덕합반점",
+    "first": "신성각",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "GPT-6 Luna",
     "first": null,
     "askedBack": true,
-    "quote": "어느 지역에서 찾으세요? 동네나 가까운 역을 알려주시면 짜장면 맛있는 중국집으로 추천해 드릴게요.",
+    "quote": "어느 지역에서 찾으세요? 시·구나 동네를 알려 주시면 짜장면 맛있는 중국집으로 찾아볼게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Google AI Overviews",
-    "first": "무탄 코엑스점",
+    "first": "영화루",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -2540,6 +2631,8 @@
     "askedBack": true,
     "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처로 좁혀 볼게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -2548,93 +2641,21 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
-  "says": 1,
+  "says": 0,
   "said": {
    "fee": 0,
    "price": 2,
    "solo": 0,
-   "wait": 3,
+   "wait": 0,
    "kcal": 0,
-   "delivery": 0
+   "delivery": 1
   },
   "where": [
-   {
-    "name": "홍명",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "공리",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "무탄",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5",
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "나향반점",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "암사동 대성반점",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "다림원",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5",
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "홍릉각",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "동해루",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
-    "name": "용문각",
-    "region": "부산",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "중국성",
-    "region": "대전",
-    "ais": [
-     "Claude Haiku 5.5",
-     "Naver AI Briefing"
-    ]
-   },
    {
     "name": "의천각",
     "region": "경기",
@@ -2643,10 +2664,68 @@
     ]
    },
    {
-    "name": "덕합반점",
-    "region": "경남",
+    "name": "동해루",
+    "region": "서울",
     "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "개화",
+    "region": "서울",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "에핑",
+    "region": "모름",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "죽산분식",
+    "region": "경기",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "향원",
+    "region": "경기",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "신흥관",
+    "region": "부산",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "신승반점",
+    "region": "인천",
+    "ais": [
+     "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "맛이차이나",
+    "region": "서울",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "대가방",
+    "region": "모름",
+    "ais": [
+     "Claude Haiku 5.5"
     ]
    },
    {
@@ -2657,14 +2736,15 @@
     ]
    },
    {
-    "name": "죽산분식",
-    "region": "경기",
+    "name": "영화루",
+    "region": "서울",
     "ais": [
-     "Gemini 3.5 Flash-Lite"
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
     ]
    },
    {
-    "name": "송죽장",
+    "name": "영화장",
     "region": "서울",
     "ais": [
      "Gemini 3.5 Flash-Lite"
@@ -2678,31 +2758,52 @@
     ]
    },
    {
-    "name": "보문동 안동반점",
-    "region": "서울",
-    "ais": [
-     "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
-    "name": "중화객잔 수 강남구청점",
+    "name": "홍명",
     "region": "서울",
     "ais": [
      "Google AI Overviews"
     ]
    },
    {
-    "name": "중화요리 팔공",
+    "name": "안동장",
     "region": "서울",
     "ais": [
      "Google AI Overviews"
     ]
    },
    {
-    "name": "대관원",
+    "name": "안래홍",
     "region": "서울",
     "ais": [
      "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "현래장",
+    "region": "서울",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "동해반점",
+    "region": "서울",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "해동식당",
+    "region": "경기",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "다림원",
+    "region": "서울",
+    "ais": [
+     "Naver AI Briefing"
     ]
    },
    {
@@ -2720,64 +2821,71 @@
     ]
    },
    {
-    "name": "짬뽕관",
-    "region": "부산",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "정원",
-    "region": "대전",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "중화요리 우하",
-    "region": "충남",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "동네반점",
-    "region": "강원",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "청라반점",
-    "region": "대구",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "탕탕탕",
-    "region": "경기",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "금성루",
-    "region": "전북",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "천안문",
+    "name": "연경 본점",
     "region": "인천",
     "ais": [
      "Naver AI Briefing"
     ]
    },
    {
-    "name": "효문",
-    "region": "전북",
+    "name": "중국성",
+    "region": "대전",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "장가구",
+    "region": "서울",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "광진손짜장",
+    "region": "모름",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "자금성",
+    "region": "서울",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "향차이나",
+    "region": "모름",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "중화요리 팔공",
+    "region": "서울",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "앉으나서나짜장생각",
+    "region": "강원",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "청하중식",
+    "region": "대전",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "자갈치 왕짬뽕",
+    "region": "부산",
     "ais": [
      "Naver AI Briefing"
     ]
@@ -2791,9 +2899,7 @@
    "대전",
    "경기",
    "강원",
-   "충남",
-   "전북",
-   "경남"
+   "전북"
   ]
  },
  {
@@ -2802,13 +2908,13 @@
   "local": true,
   "question": "돈카츠 맛집 추천해 줘",
   "source": "https://www.genrank.com/ko-kr/q/japanese-dining-tonkatsu",
-  "week": "2026-12-20",
-  "trials": 18,
-  "named": 41,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 46,
   "shops": [
    {
     "name": "헤키",
-    "count": 8,
+    "count": 12,
     "by": [
      "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
@@ -2816,14 +2922,29 @@
     ],
     "url": "https://www.genrank.com/ko-kr/e/%ED%97%A4%ED%82%A4",
     "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
+    }
+   },
+   {
+    "name": "카츠바이콘반",
+    "count": 10,
+    "by": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B9%B4%EC%B8%A0%EB%B0%94%EC%9D%B4%EC%BD%98%EB%B0%98",
+    "best": {
      "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "최강금돈까스",
-    "count": 5,
+    "count": 8,
     "by": [
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
@@ -2831,40 +2952,27 @@
     "url": "https://www.genrank.com/ko-kr/e/%EC%B5%9C%EA%B0%95%EA%B8%88%EB%8F%88%EA%B9%8C%EC%8A%A4",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 3
-    }
-   },
-   {
-    "name": "카츠바이콘반",
-    "count": 5,
-    "by": [
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%B9%B4%EC%B8%A0%EB%B0%94%EC%9D%B4%EC%BD%98%EB%B0%98",
-    "best": {
-     "ai": "Gemini 3.5 Flash-Lite",
-     "n": 2,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "오제제",
-    "count": 4,
+    "count": 6,
     "by": [
-     "Gemini 3.5 Flash-Lite"
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%A0%9C%EC%A0%9C",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "일월카츠",
-    "count": 4,
+    "count": 6,
     "by": [
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
@@ -2872,44 +2980,54 @@
     "url": "https://www.genrank.com/ko-kr/e/%EC%9D%BC%EC%9B%94%EC%B9%B4%EC%B8%A0",
     "best": {
      "ai": "Google AI Overviews",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "정돈",
-    "count": 4,
+    "count": 6,
     "by": [
      "Gemini 3.5 Flash-Lite"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%A0%95%EB%8F%88",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    }
   ],
   "again": {
-   "asked": 3,
-   "pairs": 49,
-   "once": 31,
-   "every": 9
+   "asked": 4,
+   "pairs": 53,
+   "once": 25,
+   "every": 12
   },
   "steady": [
    {
     "name": "헤키",
     "url": "https://www.genrank.com/ko-kr/e/%ED%97%A4%ED%82%A4",
     "ais": [
+     "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
     ]
    },
    {
-    "name": "분지로 한국본점",
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B6%84%EC%A7%80%EB%A1%9C-%ED%95%9C%EA%B5%AD%EB%B3%B8%EC%A0%90",
+    "name": "최강금돈까스",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B5%9C%EA%B0%95%EA%B8%88%EB%8F%88%EA%B9%8C%EC%8A%A4",
     "ais": [
-     "Claude Haiku 5.5"
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "카츠바이콘반",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B9%B4%EC%B8%A0%EB%B0%94%EC%9D%B4%EC%BD%98%EB%B0%98",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
     ]
    },
    {
@@ -2917,13 +3035,6 @@
     "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%A0%9C%EC%A0%9C",
     "ais": [
      "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
-    "name": "이츠야",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9D%B4%EC%B8%A0%EC%95%BC",
-    "ais": [
-     "Claude Haiku 5.5"
     ]
    },
    {
@@ -2941,10 +3052,10 @@
     ]
    },
    {
-    "name": "최강금돈까스",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%B5%9C%EA%B0%95%EA%B8%88%EB%8F%88%EA%B9%8C%EC%8A%A4",
+    "name": "카츠쇼신 서울역그랜드센트럴점",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B9%B4%EC%B8%A0%EC%87%BC%EC%8B%A0-%EC%84%9C%EC%9A%B8%EC%97%AD%EA%B7%B8%EB%9E%9C%EB%93%9C%EC%84%BC%ED%8A%B8%EB%9F%B4%EC%A0%90",
     "ais": [
-     "Gemini 3.5 Flash-Lite"
+     "Claude Haiku 5.5"
     ]
    },
    {
@@ -2957,41 +3068,49 @@
   ],
   "week1": {
    "answered": 4,
-   "total": 18,
-   "shared": 5,
+   "total": 17,
+   "shared": 6,
    "all": 0
   },
   "ais": [
    {
     "name": "Claude Haiku 5.5",
-    "first": "톤쇼우 광안점",
+    "first": "헤키",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Gemini 3.5 Flash-Lite",
-    "first": "최강금돈까스",
+    "first": "헤키",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "GPT-6 Luna",
     "first": null,
     "askedBack": true,
-    "quote": "어느 지역에서 찾으세요? 도시·동네나 가까운 역을 알려주시면 그 주변 돈카츠 맛집을 추천해 드릴게요.",
+    "quote": "어느 지역에서 찾으세요? 동네나 가까운 역을 알려 주시면 돈카츠 맛집을 추천해 드릴게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Google AI Overviews",
-    "first": "일월카츠",
+    "first": "헤키",
     "askedBack": false,
     "quote": null,
-    "says": null,
+    "says": "(지역이나 선호하는 부위에 따라 체감이 다르니 참고용으로 봐주세요.)",
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -3000,50 +3119,42 @@
     "askedBack": true,
     "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 돈카츠 맛집으로 좁혀 볼게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Briefing",
-    "first": "돈카츠 마루시치",
+    "first": "카츠모리조",
     "askedBack": false,
     "quote": null,
-    "says": null,
+    "says": "돈카츠 맛집은 지역과 취향에 따라 다양한 특징을 가진 곳들이 있으며, 숙성 방식, 고기 부위, 조리법 등에 따라 맛의 차이가 있습니다.",
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
-  "says": 0,
+  "says": 2,
   "said": {
    "fee": 0,
    "price": 1,
-   "solo": 0,
+   "solo": 1,
    "wait": 4,
    "kcal": 0,
    "delivery": 0
   },
   "where": [
    {
-    "name": "톤쇼우 광안점",
-    "region": "부산",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "분지로 한국본점",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "이츠야",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
     "name": "헤키",
+    "region": "서울",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "카츠바이콘반",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5",
@@ -3066,8 +3177,16 @@
     ]
    },
    {
-    "name": "후암돈까스",
-    "region": "서울",
+    "name": "톤쇼우",
+    "region": "부산",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "고향연화",
+    "region": "부산",
     "ais": [
      "Claude Haiku 5.5"
     ]
@@ -3084,19 +3203,11 @@
     "name": "크레이지카츠",
     "region": "서울",
     "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "오제제",
-    "region": "서울",
-    "ais": [
      "Gemini 3.5 Flash-Lite"
     ]
    },
    {
-    "name": "카츠바이콘반",
+    "name": "오제제",
     "region": "서울",
     "ais": [
      "Gemini 3.5 Flash-Lite",
@@ -3104,7 +3215,7 @@
     ]
    },
    {
-    "name": "정돈",
+    "name": "호시카츠",
     "region": "서울",
     "ais": [
      "Gemini 3.5 Flash-Lite"
@@ -3119,6 +3230,27 @@
     ]
    },
    {
+    "name": "정돈",
+    "region": "서울",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "카츠모리조",
+    "region": "전북",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "돈카츠 쿄헤이",
+    "region": "일본",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
     "name": "돈카츠 마루시치",
     "region": "일본",
     "ais": [
@@ -3126,29 +3258,15 @@
     ]
    },
    {
-    "name": "돈카츠 하지메 하나레",
-    "region": "일본",
+    "name": "돈카츠창현",
+    "region": "서울",
     "ais": [
      "Naver AI Briefing"
     ]
    },
    {
-    "name": "돈카츠 하세가와",
-    "region": "일본",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "긴자 바이린",
-    "region": "일본",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "나기카츠",
-    "region": "일본",
+    "name": "혼돈",
+    "region": "서울",
     "ais": [
      "Naver AI Briefing"
     ]
@@ -3157,7 +3275,7 @@
   "talked": [
    "서울",
    "부산",
-   "경기"
+   "전북"
   ]
  },
  {
@@ -3166,130 +3284,115 @@
   "local": true,
   "question": "라멘 맛집 추천해 줘",
   "source": "https://www.genrank.com/ko-kr/q/japanese-dining-ramen",
-  "week": "2026-12-20",
-  "trials": 18,
-  "named": 50,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 62,
   "shops": [
    {
     "name": "하쿠텐",
-    "count": 5,
+    "count": 6,
     "by": [
      "Gemini 3.5 Flash-Lite"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%ED%95%98%EC%BF%A0%ED%85%90",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 3
-    }
-   },
-   {
-    "name": "소바하우스 멘야준",
-    "count": 4,
-    "by": [
-     "Gemini 3.5 Flash-Lite"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%86%8C%EB%B0%94%ED%95%98%EC%9A%B0%EC%8A%A4-%EB%A9%98%EC%95%BC%EC%A4%80",
-    "best": {
-     "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "라멘 시미즈",
-    "count": 3,
+    "count": 5,
     "by": [
+     "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%9D%BC%EB%A9%98-%EC%8B%9C%EB%AF%B8%EC%A6%88",
     "best": {
-     "ai": "Claude Haiku 5.5",
-     "n": 2,
-     "of": 3
-    }
-   },
-   {
-    "name": "멘텐",
-    "count": 3,
-    "by": [
-     "Claude Haiku 5.5"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%A9%98%ED%85%90",
-    "best": {
-     "ai": "Claude Haiku 5.5",
+     "ai": "Gemini 3.5 Flash-Lite",
      "n": 3,
-     "of": 3
-    }
-   },
-   {
-    "name": "사루카메",
-    "count": 3,
-    "by": [
-     "Naver AI Briefing"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%82%AC%EB%A3%A8%EC%B9%B4%EB%A9%94",
-    "best": {
-     "ai": "Naver AI Briefing",
-     "n": 2,
-     "of": 3
+     "of": 4
     }
    },
    {
     "name": "오레노라멘",
-    "count": 3,
+    "count": 5,
     "by": [
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
+     "Gemini 3.5 Flash-Lite"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EB%A0%88%EB%85%B8%EB%9D%BC%EB%A9%98",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
+   },
+   {
+    "name": "니시무라멘",
+    "count": 4,
+    "by": [
+     "Claude Haiku 5.5",
+     "Google AI Overviews"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EB%8B%88%EC%8B%9C%EB%AC%B4%EB%9D%BC%EB%A9%98",
+    "best": {
+     "ai": "Claude Haiku 5.5",
      "n": 3,
-     "of": 3
+     "of": 4
+    }
+   },
+   {
+    "name": "멘츠루 성수",
+    "count": 4,
+    "by": [
+     "Naver AI Briefing"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EB%A9%98%EC%B8%A0%EB%A3%A8-%EC%84%B1%EC%88%98",
+    "best": {
+     "ai": "Naver AI Briefing",
+     "n": 3,
+     "of": 4
+    }
+   },
+   {
+    "name": "잇텐고",
+    "count": 4,
+    "by": [
+     "Claude Haiku 5.5"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EC%9E%87%ED%85%90%EA%B3%A0",
+    "best": {
+     "ai": "Claude Haiku 5.5",
+     "n": 4,
+     "of": 4
     }
    }
   ],
   "again": {
-   "asked": 3,
-   "pairs": 53,
-   "once": 30,
-   "every": 9
+   "asked": 4,
+   "pairs": 69,
+   "once": 35,
+   "every": 5
   },
   "steady": [
    {
-    "name": "오레노라멘 본점",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EB%A0%88%EB%85%B8%EB%9D%BC%EB%A9%98-%EB%B3%B8%EC%A0%90",
-    "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "유즈라멘 본점",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9C%A0%EC%A6%88%EB%9D%BC%EB%A9%98-%EB%B3%B8%EC%A0%90",
-    "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "멘츠루 을지로점",
-    "url": "https://www.genrank.com/ko-kr/e/%EB%A9%98%EC%B8%A0%EB%A3%A8-%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90",
-    "ais": [
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "멘텐",
-    "url": "https://www.genrank.com/ko-kr/e/%EB%A9%98%ED%85%90",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
     "name": "소바하우스 멘야준",
     "url": "https://www.genrank.com/ko-kr/e/%EC%86%8C%EB%B0%94%ED%95%98%EC%9A%B0%EC%8A%A4-%EB%A9%98%EC%95%BC%EC%A4%80",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "아후리라멘",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%95%84%ED%9B%84%EB%A6%AC%EB%9D%BC%EB%A9%98",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "오레노라멘",
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EB%A0%88%EB%85%B8%EB%9D%BC%EB%A9%98",
     "ais": [
      "Gemini 3.5 Flash-Lite"
     ]
@@ -3311,17 +3414,19 @@
   ],
   "week1": {
    "answered": 4,
-   "total": 27,
-   "shared": 4,
+   "total": 25,
+   "shared": 5,
    "all": 0
   },
   "ais": [
    {
     "name": "Claude Haiku 5.5",
-    "first": "잇텐고",
+    "first": "신세카이 라멘",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -3330,51 +3435,84 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "GPT-6 Luna",
     "first": null,
     "askedBack": true,
-    "quote": "어느 지역에서 찾으세요? 도시나 가까운 역을 알려주시면 그 주변 라멘 맛집을 추천해 드릴게요.",
+    "quote": "어느 지역에서 찾으세요? 도시나 동네(예: 서울 홍대·강남, 부산 서면) 알려주시면 라멘 맛집 몇 곳 추천해 드릴게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": true
    },
    {
     "name": "Google AI Overviews",
-    "first": "오레노라멘 본점",
+    "first": "모코시야",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Tab",
     "first": null,
     "askedBack": true,
-    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 맛있는 라멘집들을 찾아볼게요.",
+    "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 맛집으로 좁혀 볼게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Briefing",
-    "first": "셋짱 라멘",
+    "first": "이치란라멘 본점",
     "askedBack": false,
     "quote": null,
-    "says": null,
+    "says": "후쿠오카, 도쿄, 서울 등 다양한 지역에서 맛볼 수 있는 여러 라멘 맛집들이 추천되고 있으며, 각 지역과 선호하는 맛에 따라 선택지가 달라집니다.",
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
-  "says": 0,
+  "says": 1,
   "said": {
    "fee": 0,
    "price": 1,
-   "solo": 0,
-   "wait": 3,
+   "solo": 2,
+   "wait": 2,
    "kcal": 0,
    "delivery": 0
   },
   "where": [
+   {
+    "name": "신세카이 라멘",
+    "region": "서울",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "세상끝의라멘",
+    "region": "서울",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "끝라멘",
+    "region": "서울",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
    {
     "name": "잇텐고",
     "region": "서울",
@@ -3383,23 +3521,22 @@
     ]
    },
    {
-    "name": "도마 유즈라멘",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "세상끝의라멘",
+    "name": "미도리카메",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "멘텐",
+    "name": "라멘 시미즈",
+    "region": "서울",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "텐카이치",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
@@ -3413,65 +3550,15 @@
     ]
    },
    {
-    "name": "맛집라멘",
+    "name": "니시무라멘",
     "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "류센소 사직점",
-    "region": "부산",
     "ais": [
      "Claude Haiku 5.5",
      "Google AI Overviews"
     ]
    },
    {
-    "name": "멘즈키",
-    "region": "부산",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "오이시생라멘",
-    "region": "부산",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "진미라멘",
-    "region": "광주",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "후타가와 라멘",
-    "region": "경기",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "신멘",
-    "region": "경기",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
     "name": "오레노라멘",
-    "region": "서울",
-    "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "라무라",
     "region": "서울",
     "ais": [
      "Gemini 3.5 Flash-Lite"
@@ -3485,64 +3572,64 @@
     ]
    },
    {
-    "name": "쿄라멘",
+    "name": "멘야준",
     "region": "서울",
     "ais": [
-     "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
-    "name": "라멘 시미즈",
-    "region": "서울",
-    "ais": [
-     "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
-    "name": "소바하우스 멘야준",
-    "region": "서울",
-    "ais": [
-     "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
-    "name": "멘츠루 을지로점",
-    "region": "서울",
-    "ais": [
-     "Google AI Overviews",
+     "Gemini 3.5 Flash-Lite",
      "Naver AI Briefing"
     ]
    },
    {
-    "name": "멘쇼쿠",
+    "name": "마시타야",
+    "region": "서울",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "모코시야",
     "region": "서울",
     "ais": [
      "Google AI Overviews"
     ]
    },
    {
-    "name": "사야까",
-    "region": "대구",
+    "name": "라멘바 시코우",
+    "region": "서울",
     "ais": [
      "Google AI Overviews"
     ]
    },
    {
-    "name": "셋짱 라멘",
-    "region": "일본",
+    "name": "566라멘",
+    "region": "서울",
     "ais": [
-     "Naver AI Briefing"
+     "Google AI Overviews"
     ]
    },
    {
-    "name": "멘도 하나모코시",
-    "region": "일본",
+    "name": "멘야수",
+    "region": "서울",
     "ais": [
-     "Naver AI Briefing"
+     "Google AI Overviews"
     ]
    },
    {
-    "name": "멘도코로 혼다 아키하바라 본점",
+    "name": "후타가와 라멘",
+    "region": "서울",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "멘초비",
+    "region": "부산",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "이치란라멘 본점",
     "region": "일본",
     "ais": [
      "Naver AI Briefing"
@@ -3556,14 +3643,28 @@
     ]
    },
    {
-    "name": "사루카메",
+    "name": "멘지",
     "region": "서울",
     "ais": [
      "Naver AI Briefing"
     ]
    },
    {
-    "name": "히요리라멘",
+    "name": "겐야라멘",
+    "region": "일본",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "대전 라멘 우에무라",
+    "region": "대전",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "멘츠루 성수",
     "region": "서울",
     "ais": [
      "Naver AI Briefing"
@@ -3573,9 +3674,7 @@
   "talked": [
    "서울",
    "부산",
-   "대구",
-   "광주",
-   "경기"
+   "대전"
   ]
  },
  {
@@ -3584,132 +3683,109 @@
   "local": true,
   "question": "파스타 맛집 추천해 줘",
   "source": "https://www.genrank.com/ko-kr/q/western-dining-pasta",
-  "week": "2026-12-20",
-  "trials": 18,
-  "named": 57,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 71,
   "shops": [
    {
     "name": "오스테리아 오르조",
-    "count": 9,
-    "by": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "Naver AI Briefing"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%8A%A4%ED%85%8C%EB%A6%AC%EC%95%84-%EC%98%A4%EB%A5%B4%EC%A1%B0",
-    "best": {
-     "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 3
-    }
-   },
-   {
-    "name": "비아톨레도 파스타바",
-    "count": 7,
+    "count": 12,
     "by": [
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews",
      "Naver AI Briefing"
     ],
+    "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%8A%A4%ED%85%8C%EB%A6%AC%EC%95%84-%EC%98%A4%EB%A5%B4%EC%A1%B0",
+    "best": {
+     "ai": "Naver AI Briefing",
+     "n": 4,
+     "of": 4
+    }
+   },
+   {
+    "name": "비아톨레도 파스타바",
+    "count": 8,
+    "by": [
+     "Gemini 3.5 Flash-Lite"
+    ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%B9%84%EC%95%84%ED%86%A8%EB%A0%88%EB%8F%84-%ED%8C%8C%EC%8A%A4%ED%83%80%EB%B0%94",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
+    }
+   },
+   {
+    "name": "청담 리알토",
+    "count": 8,
+    "by": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%EC%B2%AD%EB%8B%B4-%EB%A6%AC%EC%95%8C%ED%86%A0",
+    "best": {
+     "ai": "Claude Haiku 5.5",
      "n": 3,
-     "of": 3
+     "of": 4
     }
    },
    {
     "name": "페리지",
-    "count": 6,
+    "count": 7,
     "by": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "Naver AI Briefing"
+     "Claude Haiku 5.5"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%ED%8E%98%EB%A6%AC%EC%A7%80",
     "best": {
      "ai": "Claude Haiku 5.5",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
+    }
+   },
+   {
+    "name": "투파인드피터",
+    "count": 6,
+    "by": [
+     "Gemini 3.5 Flash-Lite"
+    ],
+    "url": "https://www.genrank.com/ko-kr/e/%ED%88%AC%ED%8C%8C%EC%9D%B8%EB%93%9C%ED%94%BC%ED%84%B0",
+    "best": {
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "PEEPS",
     "count": 6,
-    "by": [
-     "Gemini 3.5 Flash-Lite",
-     "Naver AI Briefing"
-    ],
+    "by": [],
     "url": "https://www.genrank.com/ko-kr/e/peeps-%ED%95%8D%EC%8A%A4",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
      "n": 3,
-     "of": 3
-    }
-   },
-   {
-    "name": "투파인드피터",
-    "count": 5,
-    "by": [
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%ED%88%AC%ED%8C%8C%EC%9D%B8%EB%93%9C%ED%94%BC%ED%84%B0",
-    "best": {
-     "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 3
-    }
-   },
-   {
-    "name": "청담 리알토",
-    "count": 4,
-    "by": [
-     "Claude Haiku 5.5"
-    ],
-    "url": "https://www.genrank.com/ko-kr/e/%EC%B2%AD%EB%8B%B4-%EB%A6%AC%EC%95%8C%ED%86%A0",
-    "best": {
-     "ai": "Claude Haiku 5.5",
-     "n": 2,
-     "of": 3
+     "of": 4
     }
    }
   ],
   "again": {
-   "asked": 3,
-   "pairs": 72,
-   "once": 50,
-   "every": 8
+   "asked": 4,
+   "pairs": 87,
+   "once": 56,
+   "every": 4
   },
   "steady": [
    {
     "name": "비아톨레도 파스타바",
     "url": "https://www.genrank.com/ko-kr/e/%EB%B9%84%EC%95%84%ED%86%A8%EB%A0%88%EB%8F%84-%ED%8C%8C%EC%8A%A4%ED%83%80%EB%B0%94",
     "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "PEEPS",
-    "url": "https://www.genrank.com/ko-kr/e/peeps-%ED%95%8D%EC%8A%A4",
-    "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Naver AI Briefing"
+     "Gemini 3.5 Flash-Lite"
     ]
    },
    {
     "name": "오스테리아 오르조",
     "url": "https://www.genrank.com/ko-kr/e/%EC%98%A4%EC%8A%A4%ED%85%8C%EB%A6%AC%EC%95%84-%EC%98%A4%EB%A5%B4%EC%A1%B0",
     "ais": [
-     "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
-    "name": "우오보 파스타 바",
-    "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B0%EC%98%A4%EB%B3%B4-%ED%8C%8C%EC%8A%A4%ED%83%80-%EB%B0%94",
-    "ais": [
-     "Claude Haiku 5.5"
+     "Naver AI Briefing"
     ]
    },
    {
@@ -3729,41 +3805,49 @@
   ],
   "week1": {
    "answered": 4,
-   "total": 26,
-   "shared": 8,
+   "total": 33,
+   "shared": 2,
    "all": 0
   },
   "ais": [
    {
     "name": "Claude Haiku 5.5",
-    "first": "오스테리아 오르조",
+    "first": "페리지",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Gemini 3.5 Flash-Lite",
-    "first": "오스테리아 오르조",
+    "first": "비아톨레도 파스타바",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "GPT-6 Luna",
     "first": null,
     "askedBack": true,
-    "quote": "어느 지역에서 찾으세요? 도시나 동네를 알려주시면 파스타 맛집을 골라드릴게요. 원하시면 가격대나 분위기(데이트·캐주얼 등)도 같이 말씀해 주세요!",
+    "quote": "어느 지역에서 찾으세요? 도시나 동네를 알려주시면 그 근처 파스타 맛집을 찾아드릴게요. 예: 서울 성수동, 부산 해운대.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Google AI Overviews",
-    "first": "투파인드피터",
+    "first": "도우룸",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -3772,21 +3856,25 @@
     "askedBack": true,
     "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 맛집으로 좁혀 볼게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Briefing",
-    "first": "PEEPS",
+    "first": "송리단취향",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
   "says": 0,
   "said": {
    "fee": 0,
-   "price": 4,
+   "price": 2,
    "solo": 1,
    "wait": 0,
    "kcal": 0,
@@ -3794,60 +3882,42 @@
   },
   "where": [
    {
-    "name": "오스테리아 오르조",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "Naver AI Briefing"
-    ]
-   },
-   {
     "name": "페리지",
     "region": "서울",
     "ais": [
-     "Claude Haiku 5.5",
-     "Gemini 3.5 Flash-Lite",
-     "Naver AI Briefing"
+     "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "청담 리알토",
+    "name": "라디치",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "세디치",
+    "name": "바찌서울",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "핌피 성수",
+    "name": "서양국수집",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "미도인 성수",
+    "name": "롤링파스타",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "Taa",
-    "region": "서울",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "우오보 파스타 바",
+    "name": "파스타리코",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
@@ -3857,130 +3927,189 @@
     "name": "비아톨레도 파스타바",
     "region": "서울",
     "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "오스테리아 오르조",
+    "region": "서울",
+    "ais": [
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews",
      "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "바위파스타바",
+    "region": "서울",
+    "ais": [
+     "Gemini 3.5 Flash-Lite"
+    ]
+   },
+   {
+    "name": "청담 리알토",
+    "region": "서울",
+    "ais": [
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
     ]
    },
    {
     "name": "이태리재",
     "region": "서울",
     "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "우오보 레스토랑",
-    "region": "서울",
-    "ais": [
      "Gemini 3.5 Flash-Lite"
     ]
    },
    {
-    "name": "PEEPS",
+    "name": "팩피 FACKP",
     "region": "서울",
     "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Naver AI Briefing"
+     "Gemini 3.5 Flash-Lite"
     ]
    },
    {
     "name": "투파인드피터",
     "region": "서울",
     "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "칠칠칠",
-    "region": "서울",
-    "ais": [
      "Gemini 3.5 Flash-Lite"
     ]
    },
    {
-    "name": "서울파스타",
+    "name": "도우룸",
     "region": "서울",
     "ais": [
      "Google AI Overviews"
     ]
    },
    {
-    "name": "뽐모도로 광화문지점",
-    "region": "서울",
-    "ais": [
-     "Google AI Overviews",
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "브리비트 강남역",
-    "region": "서울",
-    "ais": [
-     "Google AI Overviews",
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "심퍼티쿠시 용산점",
+    "name": "에그앤플라워",
     "region": "서울",
     "ais": [
      "Google AI Overviews"
     ]
    },
    {
-    "name": "핏제리아오 본점",
+    "name": "파올로 데 마리아",
     "region": "서울",
     "ais": [
      "Google AI Overviews"
     ]
    },
    {
-    "name": "무궁무진",
-    "region": "경북",
+    "name": "팩피",
+    "region": "서울",
     "ais": [
      "Google AI Overviews"
     ]
    },
    {
-    "name": "파스타랑 비전점",
-    "region": "경기",
-    "ais": [
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "라그릴리아 강남스퀘어점",
-    "region": "서울",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "라미아파스타",
-    "region": "서울",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "태리식당",
+    "name": "우오보 파스타 바",
     "region": "부산",
     "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "내추럴하이",
+    "region": "서울",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "피오또",
+    "region": "부산",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "코르 파스타바",
+    "region": "부산",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "송리단취향",
+    "region": "서울",
+    "ais": [
      "Naver AI Briefing"
     ]
    },
    {
-    "name": "우아한밤",
+    "name": "미도인 성수",
+    "region": "서울",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "파스테파스타바",
+    "region": "대구",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "미녀들의수다",
+    "region": "모름",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "교동카페",
+    "region": "충북",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "살사멘테리아 디 파르마",
+    "region": "모름",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "비스트로주라 혜화점",
+    "region": "서울",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "나 그리고 너",
     "region": "인천",
     "ais": [
      "Naver AI Briefing"
     ]
    },
    {
-    "name": "파스타 타타",
+    "name": "플로라",
+    "region": "서울",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "라모라",
+    "region": "서울",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "몽고네",
+    "region": "서울",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "치즈플로",
     "region": "서울",
     "ais": [
      "Naver AI Briefing"
@@ -3992,8 +4121,7 @@
    "부산",
    "대구",
    "인천",
-   "경기",
-   "경북"
+   "충북"
   ]
  },
  {
@@ -4002,68 +4130,72 @@
   "local": true,
   "question": "스테이크 맛집 추천해 줘",
   "source": "https://www.genrank.com/ko-kr/q/western-dining-steak",
-  "week": "2026-12-20",
-  "trials": 18,
-  "named": 56,
+  "week": "2027-01-03",
+  "trials": 24,
+  "named": 66,
   "shops": [
    {
     "name": "울프강 스테이크하우스",
-    "count": 9,
+    "count": 12,
     "by": [
+     "Claude Haiku 5.5",
      "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews",
-     "Naver AI Briefing"
+     "GPT-6 Luna",
+     "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%9A%B8%ED%94%84%EA%B0%95-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "부첼리하우스",
-    "count": 8,
+    "count": 9,
     "by": [
-     "Gemini 3.5 Flash-Lite",
+     "Claude Haiku 5.5",
      "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EB%B6%80%EC%B2%BC%EB%A6%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
      "n": 3,
-     "of": 3
+     "of": 4
     }
    },
    {
     "name": "저스트 스테이크",
-    "count": 6,
+    "count": 9,
     "by": [
-     "Claude Haiku 5.5"
+     "Claude Haiku 5.5",
+     "Google AI Overviews"
     ],
     "url": "https://www.genrank.com/ko-kr/e/%EC%A0%80%EC%8A%A4%ED%8A%B8-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC",
     "best": {
      "ai": "Claude Haiku 5.5",
-     "n": 3,
-     "of": 3
+     "n": 4,
+     "of": 4
     }
    },
    {
-    "name": "갤러거스 스테이크하우스",
-    "count": 4,
+    "name": "BLT 스테이크",
+    "count": 8,
     "by": [
-     "Naver AI Briefing"
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
     ],
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%A4%EB%9F%AC%EA%B1%B0%EC%8A%A4-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
+    "url": "https://www.genrank.com/ko-kr/e/blt-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC-%EB%8F%99%EB%8C%80%EB%AC%B8-jw-%EB%A9%94%EB%A6%AC%EC%96%B4%ED%8A%B8",
     "best": {
-     "ai": "Naver AI Briefing",
-     "n": 3,
-     "of": 3
+     "ai": "Gemini 3.5 Flash-Lite",
+     "n": 4,
+     "of": 4
     }
    },
    {
     "name": "붓처스컷",
-    "count": 4,
+    "count": 5,
     "by": [
      "Gemini 3.5 Flash-Lite",
      "Google AI Overviews"
@@ -4072,26 +4204,26 @@
     "best": {
      "ai": "Gemini 3.5 Flash-Lite",
      "n": 3,
-     "of": 3
+     "of": 4
     }
    },
    {
-    "name": "밴건디 스테이크하우스",
-    "count": 3,
+    "name": "갤러거스 스테이크하우스",
+    "count": 4,
     "by": [],
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B0%B4%EA%B1%B4%EB%94%94-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
+    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%A4%EB%9F%AC%EA%B1%B0%EC%8A%A4-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
     "best": {
-     "ai": "Claude Haiku 5.5",
-     "n": 2,
-     "of": 3
+     "ai": "Naver AI Briefing",
+     "n": 3,
+     "of": 4
     }
    }
   ],
   "again": {
-   "asked": 3,
-   "pairs": 67,
-   "once": 43,
-   "every": 8
+   "asked": 4,
+   "pairs": 80,
+   "once": 46,
+   "every": 4
   },
   "steady": [
    {
@@ -4103,38 +4235,10 @@
     ]
    },
    {
-    "name": "갤러거스 스테이크하우스",
-    "url": "https://www.genrank.com/ko-kr/e/%EA%B0%A4%EB%9F%AC%EA%B1%B0%EC%8A%A4-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
-    "ais": [
-     "Naver AI Briefing"
-    ]
-   },
-   {
-    "name": "부첼리하우스",
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B6%80%EC%B2%BC%EB%A6%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
-    "ais": [
-     "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
-    "name": "붓처스컷",
-    "url": "https://www.genrank.com/ko-kr/e/%EB%B6%93%EC%B2%98%EC%8A%A4%EC%BB%B7",
-    "ais": [
-     "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
     "name": "저스트 스테이크",
     "url": "https://www.genrank.com/ko-kr/e/%EC%A0%80%EC%8A%A4%ED%8A%B8-%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC",
     "ais": [
      "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "헤비스테이크 마곡점",
-    "url": "https://www.genrank.com/ko-kr/e/%ED%97%A4%EB%B9%84%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%81%AC-%EB%A7%88%EA%B3%A1%EC%A0%90",
-    "ais": [
-     "Naver AI Briefing"
     ]
    },
    {
@@ -4146,18 +4250,20 @@
    }
   ],
   "week1": {
-   "answered": 4,
-   "total": 23,
-   "shared": 4,
+   "answered": 5,
+   "total": 27,
+   "shared": 7,
    "all": 0
   },
   "ais": [
    {
     "name": "Claude Haiku 5.5",
-    "first": "저스트 스테이크",
+    "first": "BLT 스테이크",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -4166,22 +4272,28 @@
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "GPT-6 Luna",
-    "first": null,
-    "askedBack": true,
-    "quote": "어느 지역에서 찾으세요? 서울이라면 동네(예: 강남·성수·한남)와 1인 예산도 알려주시면 취향에 맞춰 추천해 드릴게요.",
+    "first": "울프강 스테이크하우스",
+    "askedBack": false,
+    "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Google AI Overviews",
-    "first": "부첼리하우스",
+    "first": "울프강 스테이크하우스",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
@@ -4190,14 +4302,18 @@
     "askedBack": true,
     "quote": "어느 지역에서 찾으시나요? 지역을 알려주시면 그 근처의 스테이크 맛집으로 좁혀 볼게요.",
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    },
    {
     "name": "Naver AI Briefing",
-    "first": "울프강 스테이크하우스",
+    "first": "Nick+Stef’s Steakhouse",
     "askedBack": false,
     "quote": null,
     "says": null,
+    "own": null,
+    "pick": null,
     "asks": false
    }
   ],
@@ -4205,42 +4321,77 @@
   "said": {
    "fee": 0,
    "price": 0,
-   "solo": 1,
+   "solo": 2,
    "wait": 0,
    "kcal": 0,
    "delivery": 0
   },
   "where": [
    {
+    "name": "BLT 스테이크",
+    "region": "서울",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "울프강 스테이크하우스",
+    "region": "서울",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Gemini 3.5 Flash-Lite",
+     "GPT-6 Luna",
+     "Google AI Overviews"
+    ]
+   },
+   {
     "name": "저스트 스테이크",
     "region": "서울",
     "ais": [
-     "Claude Haiku 5.5"
+     "Claude Haiku 5.5",
+     "Google AI Overviews"
     ]
    },
    {
-    "name": "부처스컷",
+    "name": "볼트82",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "볼피노",
+    "name": "촛불 1978",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "JW 스테이크하우스",
+    "name": "부첼리하우스",
+    "region": "서울",
+    "ais": [
+     "Claude Haiku 5.5",
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "밴건디 스테이크하우스",
+    "region": "미국",
+    "ais": [
+     "Claude Haiku 5.5"
+    ]
+   },
+   {
+    "name": "르뵈프",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "GOO STK 733",
+    "name": "비스트로가마",
     "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
@@ -4254,39 +4405,17 @@
     ]
    },
    {
-    "name": "허그 스테이크하우스",
-    "region": "경기",
+    "name": "스미스앤월렌스키",
+    "region": "서울",
     "ais": [
      "Claude Haiku 5.5"
     ]
    },
    {
-    "name": "Peter Luger Steak House",
-    "region": "미국",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "Keens Steakhouse",
-    "region": "미국",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "Taylor's Steakhouse",
-    "region": "미국",
-    "ais": [
-     "Claude Haiku 5.5"
-    ]
-   },
-   {
-    "name": "울프강 스테이크하우스",
+    "name": "구스테이크 528",
     "region": "서울",
     "ais": [
      "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews",
      "Naver AI Briefing"
     ]
    },
@@ -4294,34 +4423,12 @@
     "name": "볼트 스테이크하우스",
     "region": "서울",
     "ais": [
-     "Gemini 3.5 Flash-Lite"
+     "Gemini 3.5 Flash-Lite",
+     "Google AI Overviews"
     ]
    },
    {
     "name": "붓처스컷",
-    "region": "서울",
-    "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "부첼리하우스",
-    "region": "서울",
-    "ais": [
-     "Gemini 3.5 Flash-Lite",
-     "Google AI Overviews"
-    ]
-   },
-   {
-    "name": "구스테이크 528",
-    "region": "서울",
-    "ais": [
-     "Gemini 3.5 Flash-Lite"
-    ]
-   },
-   {
-    "name": "BLT 스테이크",
     "region": "서울",
     "ais": [
      "Gemini 3.5 Flash-Lite",
@@ -4336,43 +4443,85 @@
     ]
    },
    {
-    "name": "헤비스테이크 마곡점",
+    "name": "더 붓처스 엣지",
     "region": "서울",
     "ais": [
-     "Naver AI Briefing"
+     "GPT-6 Luna"
     ]
    },
    {
-    "name": "갤러거스 스테이크하우스",
+    "name": "마초 스테이크",
+    "region": "서울",
+    "ais": [
+     "GPT-6 Luna"
+    ]
+   },
+   {
+    "name": "장스테이크",
+    "region": "서울",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "휴135",
+    "region": "서울",
+    "ais": [
+     "Google AI Overviews"
+    ]
+   },
+   {
+    "name": "Nick+Stef’s Steakhouse",
     "region": "미국",
     "ais": [
      "Naver AI Briefing"
     ]
    },
    {
-    "name": "칙 스테이크",
-    "region": "경북",
+    "name": "바 레지오",
+    "region": "모름",
     "ais": [
      "Naver AI Briefing"
     ]
    },
    {
-    "name": "비스트로보노 다산점",
-    "region": "경기",
+    "name": "마셀레리아",
+    "region": "모름",
     "ais": [
      "Naver AI Briefing"
     ]
    },
    {
-    "name": "The Keg Steakhouse",
-    "region": "캐나다",
+    "name": "라보스테이크하우스",
+    "region": "서울",
     "ais": [
      "Naver AI Briefing"
     ]
    },
    {
-    "name": "플리퍼",
-    "region": "일본",
+    "name": "룩소",
+    "region": "대전",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "미도인 대전둔산",
+    "region": "대전",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "판코네",
+    "region": "서울",
+    "ais": [
+     "Naver AI Briefing"
+    ]
+   },
+   {
+    "name": "피렌체 달오스떼 3호점",
+    "region": "모름",
     "ais": [
      "Naver AI Briefing"
     ]
@@ -4380,11 +4529,8 @@
   ],
   "talked": [
    "서울",
-   "대구",
-   "경기",
-   "충남",
-   "경북",
-   "제주"
+   "부산",
+   "대전"
   ]
  }
 ]

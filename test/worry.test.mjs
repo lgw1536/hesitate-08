@@ -36,11 +36,11 @@ test('배달 이야기를 꺼낸 답을 센다. 레일로 자리까지 배달하
   for (const t of ['전용 레일을 통해 초밥이 내 자리 바로 앞까지 배달되는 시스템', '배떡 (배달떡볶이)', '빠른 배송']) assert.equal(n(t), 0, t);
 });
 
-test('저장해 둔 자료: 12월 20일 주의 답 84개 가운데 배달비나 최소 주문을 말한 답은 없다', () => {
+test('저장해 둔 자료: 1월 3일 주의 답 84개 가운데 배달비나 최소 주문을 말한 답은 없다', () => {
   const w = worries(snapshot), n = Object.fromEntries(w.list.map(x => [x.key, x.count]));
   assert.equal(w.answers, 84);
-  assert.equal(w.delivery, 7); // 배달 이야기를 꺼낸 답도 배달비는 말하지 않았다
-  assert.deepEqual(n, { fee: 0, kcal: 5, solo: 13, price: 14, wait: 15 });
+  assert.equal(w.delivery, 13); // 배달 이야기를 꺼낸 답도 배달비는 말하지 않았다
+  assert.deepEqual(n, { fee: 0, kcal: 5, solo: 17, price: 14, wait: 10 });
   assert.equal(w.list.find(x => x.key === 'kcal').only, '샐러드');
 });
 

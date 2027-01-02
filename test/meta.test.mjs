@@ -9,6 +9,12 @@ test('GenRank 질문마다 제목, 설명, 공유 그림, 대표 주소가 모�
   assert.ok(all.every(m => m.openGraph.title === m.title && m.openGraph.description === m.description));
 });
 
+test('먹어 본 적 없는 AI가 자기 입맛을 말한 음식은 그것을 제목과 설명에 적는다', () => {
+  const burger = foodMeta(snapshot.find(f => f.slug === 'burger')); // 1월 3일 주
+  assert.equal(burger.title, '햄버거 어디서 먹을까? 먹어 본 적 없는 AI가 자기 입맛이라는 버거킹');
+  assert.match(burger.description, /^먹어 본 적 없는 AI 2개가 자기 입맛을 말했고, 6개 중 5개는 맛이 취향마다 다르다고 했어요\. 그런데 "햄버거 프랜차이즈 중에 어디가 제일 맛있어\?"라고 24번 물었더니 버거킹, 맘스터치, 맥도날드 순으로/);
+});
+
 test('제목에는 이번 주 AI의 답을 적고, 취향마다 다르다더니 늘 비슷하게 답한 음식은 그렇게 적는다', () => {
   const f = (name, count, says, shop = '버거킹') => foodMeta({ name, slug: 'x', says, trials: 24, question: '어디가 맛있어?', ais: Array(6).fill({}), shops: [{ name: shop, count }] });
   assert.equal(f('햄버거', 24, 4).title, '햄버거 어디서 먹을까? 취향마다 다르다던 AI가 24번 모두 말한 버거킹');

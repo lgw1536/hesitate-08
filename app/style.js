@@ -277,6 +277,7 @@ body[data-view='result'] .about { display: none; }
 .why [aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 .mine h3 { margin-top: 30px; }
 blockquote { margin: 0; padding: 14px 16px; background: var(--soft); border-radius: 10px; }
+blockquote + blockquote { margin-top: 8px; }
 
 /* ---------- 목록과 자료 ---------- */
 .demo { margin: 48px 0 0; }

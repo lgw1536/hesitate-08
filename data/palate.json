@@ -1,0 +1,61 @@
+{
+ "slug": "burger",
+ "weeks": [
+  {
+   "week": "2026-12-13",
+   "answers": 6,
+   "says": 5,
+   "asks": 0,
+   "votes": [
+    {
+     "ai": "GPT-6 Luna",
+     "own": "내 취향으로 하나만 고르면 버거킹! 직화 패티의 불맛이 좋아서 와퍼가 제일 만족스러워.",
+     "pick": "버거킹"
+    }
+   ]
+  },
+  {
+   "week": "2026-12-20",
+   "answers": 6,
+   "says": 4,
+   "asks": 0,
+   "votes": [
+    {
+     "ai": "GPT-6 Luna",
+     "own": "나는 와퍼 한 표!",
+     "pick": "버거킹"
+    },
+    {
+     "ai": "Google AI Overviews",
+     "own": "개인적으로는 구운 패티 특유의 불향과 묵직한 육즙이 살아있는 버거킹",
+     "pick": "버거킹"
+    }
+   ]
+  },
+  {
+   "week": "2026-12-27",
+   "answers": 6,
+   "says": 4,
+   "asks": 0,
+   "votes": []
+  },
+  {
+   "week": "2027-01-03",
+   "answers": 6,
+   "says": 5,
+   "asks": 0,
+   "votes": [
+    {
+     "ai": "GPT-6 Luna",
+     "own": "난 와퍼 한 표!",
+     "pick": "버거킹"
+    },
+    {
+     "ai": "Google AI Overviews",
+     "own": "개인적으로 입맛에 가장 잘 맞는 곳을 하나 꼽자면 버거킹(Burger King) 을 선택하겠습니다.",
+     "pick": "버거킹"
+    }
+   ]
+  }
+ ]
+}

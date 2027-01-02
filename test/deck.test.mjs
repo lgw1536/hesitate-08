@@ -85,10 +85,10 @@ test('AI도 말과 답을 견준다. 취향마다 다르다더니 늘 비슷하�
   const say = (name, count, says) => ({ ...food(name, count), says, ais: [1, 2, 3, 4, 5, 6] });
   const r = twoFaced([say('치킨', 24, 0), say('마라탕', 19, 1), say('피자', 22, 4), say('라멘', 7, 0), say('햄버거', 24, 4), say('돈가스', 11, 1)]);
   assert.deepEqual([names(r.caught), names(r.loose), names(r.rest)], [['햄버거', '피자', '마라탕'], ['돈가스', '라멘'], ['치킨']]);
-  const real = twoFaced(snapshot); // 12월 20일 주
-  assert.deepEqual(real.caught.map(f => [f.name, f.says]), [['햄버거', 4], ['피자', 4], ['마라탕', 1]]);
-  assert.deepEqual([real.caught[0].shops[0].name, real.caught[0].shops[0].count, real.caught[0].trials], ['버거킹', 26, 26]);
-  assert.deepEqual(real.loose.filter(f => f.says).map(f => [f.name, f.says]), [['짜장면', 1]]);
-  assert.ok(real.caught.every(f => hasty(f) === f.says)); // 그렇게 말한 답은 모두 취향을 묻기 전에 가게부터 댔다
-  assert.deepEqual(snapshot.flatMap(f => f.ais.filter(a => a.asks).map(a => [f.name, a.name, a.says])), [['국밥', 'GPT-6 Luna', null], ['라멘', 'GPT-6 Luna', null]]); // 취향부터 물은 답은 그런 말을 하지 않았다
+  const real = twoFaced(snapshot); // 1월 3일 주
+  assert.deepEqual(real.caught.map(f => [f.name, f.says]), [['햄버거', 5], ['피자', 5], ['마라탕', 2], ['족발', 1]]);
+  assert.deepEqual([real.caught[0].shops[0].name, real.caught[0].shops[0].count, real.caught[0].trials], ['버거킹', 24, 24]);
+  assert.deepEqual(real.loose.filter(f => f.says).map(f => [f.name, f.says]), [['돈가스', 2], ['라멘', 1]]);
+  assert.ok(snapshot.every(f => hasty(f) === f.says)); // 그렇게 말한 답은 모두 취향을 묻기 전에 가게부터 댔다
+  assert.deepEqual(snapshot.flatMap(f => f.ais.filter(a => a.asks).map(a => [f.name, a.name, a.says])), [['라멘', 'GPT-6 Luna', null]]); // 취향부터 물은 답은 그런 말을 하지 않았다
 });
