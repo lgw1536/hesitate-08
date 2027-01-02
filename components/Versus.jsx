@@ -37,7 +37,8 @@ export function TieBreak({ foods, food, names }) {
 export const Record = ({ cards, ...more }) => <Trace {...record(cards, more)} />;
 
 // 내가 본 음식의 기록지와 거기서 읽히는 것. 손가락 말을 듣기 싫으면 AI 말을 들을 수도 있다: 내가 본 음식 가운데 AI가 가장 흔들리지 않은 것
-export function WithAi({ foods, friend, cards, hit, slow, best, go, choose }) {
+// offered: 결과 맨 위 버튼에 이미 있는 음식. 같은 버튼을 두 번 두지 않는다.
+export function WithAi({ foods, friend, cards, hit, slow, best, offered, go, choose }) {
   const { both, me } = alike(foods, cards), list = xs => xs.map(x => x.n).join(', '), f = aiPick(foods, cards), came = x => `${times(x)} ${iga(x.shops[0].name)}`;
   const liar = twoFaced(foods).caught.find(x => cards.some(c => c.n === x.name)); // 취향마다 다르다더니 늘 비슷하게 답한 음식이 이번에 나왔으면 AI도 들켰다고 알린다
   return (
@@ -47,7 +48,7 @@ export function WithAi({ foods, friend, cards, hit, slow, best, go, choose }) {
       {!friend && <p>AI에게는 음식마다 가게를 여러 번 물었어요. 답이 자꾸 바뀐 음식일수록 오른쪽 바늘이 크게 튀어요.{both.length > 0 && me.length > 0 && <> {list(me)} 앞에서는 나만 {me.length === 1 ? `${sec(me[0].t)} ` : ''}멈췄어요.</>}</p>}
       {liar && <p><b>{liar.name}에서는 AI도 들켰어요.</b> 맛은 취향마다 다르다더니 {came(liar)} 나왔어요. <Source href={liar.source}>GenRank {liar.name} 질문, {weekText(liar.week)}</Source></p>}
       {f && <p><b>AI 말을 들으면 {yeyo(f.name)}.</b> {f === liar ? '이번에 본 음식 가운데 답이 가장 덜 바뀌었어요.' : `${came(f)} 나와서 답이 가장 덜 흔들렸어요.`}{f.name === best && ' 내 손가락과 같은 답이에요.'} {f !== liar && <Source href={f.source}>GenRank {f.name} 질문, {weekText(f.week)}</Source>}</p>}
-      {f && f.name !== best && <div className="stack"><button className="btn" onClick={() => choose(f.name)}>AI 말대로 {ro(f.name)} {go}</button></div>}
+      {f && !offered.includes(f.name) && <div className="stack"><button className="btn" onClick={() => choose(f.name)}>AI 말대로 {ro(f.name)} {go}</button></div>}
     </>
   );
 }

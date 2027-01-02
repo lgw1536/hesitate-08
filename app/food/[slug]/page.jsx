@@ -5,9 +5,9 @@ import Notice from '../../../components/Notice.jsx';
 import Source from '../../../components/Source.jsx';
 import { getFoods } from '../../../lib/genrank.js';
 import { FOODS, findFood } from '../../../lib/foods.js';
-import { lied, unsure } from '../../../lib/deck.js';
+import { hasty, lied, unsure } from '../../../lib/deck.js';
 import { mapOf } from '../../../lib/region.js';
-import { byHesitation, changed } from '../../../lib/summarize.js';
+import { brandKey, byHesitation, changed } from '../../../lib/summarize.js';
 import { stick, un } from '../../../lib/korean.js';
 import { nearby } from '../../../lib/share.js';
 import { foodMeta } from '../../../lib/meta.js';
@@ -28,16 +28,17 @@ export default async function Food({ params }) {
   const { slug } = await params, { foods, live, notice } = await getFoods(), f = foods.find(x => x.slug === slug);
   if (!f) notFound();
   const top = f.shops[0], back = f.ais.filter(a => a.askedBack), rank = byHesitation(foods).findIndex(x => x.slug === slug) + 1;
+  const firsts = f.ais.filter(a => a.first && brandKey(a.first) === brandKey(top.name)).length; // 많이 나온 것과 맨 먼저 꼽은 것은 다르다
   const spots = Object.entries(f.local ? mapOf([f]).count : {}).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
   return (
     <main className="wrap">
       <Notice text={notice} />
       <nav className="nav"><Link href="/">망설임 0.8초</Link><Link href="/foods">다른 음식</Link></nav>
       <h1>{f.name}, {lied(f) ? 'AI는 말과 답이\u00a0달랐어요' : back.length ? stick(`AI ${back.length}개는`) + ' 되물었어요' : rank > 9 ? 'AI는 바로\u00a0골랐어요' : 'AI는 조금\u00a0망설였어요'}</h1>
-      <p>최근 4주 동안 AI {f.ais.length}개에 &ldquo;{f.question}&rdquo;라고 {f.trials}번 물었어요. {top.count === f.trials ? <><b>{un(top.name)}</b> 한 번도 빠지지 않고 나왔어요.</> : <>가장 많이 나온 <b>{top.name}</b>도 {f.trials}번 중 {top.count}번이에요.</>}{f.named > 20 && ` 이름은 모두 ${f.named}개가 나왔어요.`}</p>
+      <p>최근 4주 동안 AI {f.ais.length}개에 &ldquo;{f.question}&rdquo;라고 {f.trials}번 물었어요. {top.count === f.trials ? <><b>{un(top.name)}</b> 한 번도 빠지지 않고 나왔어요.</> : <>가장 많이 나온 <b>{top.name}</b>도 {f.trials}번 중 {top.count}번이에요.</>} {firsts ? `이번 주에 맨 먼저 댄 AI는 ${firsts}개예요.` : `${unsure(f) ? '' : '그런데 '}이번 주에 맨 먼저 댄 AI는 없어요.`}{f.named > 20 && ` 이름은 모두 ${f.named}개가 나왔어요.`}</p>
       <Dots n={top.count} of={f.trials} />
       <p><Source href={f.source}>출처: GenRank.com, {f.question}</Source></p>
-      {f.says > 0 && <p><b>AI {f.ais.length}개 중 {f.says}개는 맛이 취향마다 다르다고 말했어요.</b> {unsure(f) ? '정말 물을 때마다 답이 바뀐 음식이에요.' : '그래 놓고 답은 늘 비슷했어요.'} 한 말은 아래에 그대로 옮겼어요.</p>}
+      {f.says > 0 && <p><b>AI {f.ais.length}개 중 {f.says}개는 맛이 취향마다 다르다고 말했어요.</b> {unsure(f) ? '정말 물을 때마다 답이 바뀐 음식이에요.' : `그래 놓고 ${hasty(f) === f.says ? '내 취향을 묻기도 전에 가게부터 댔고, ' : ''}답은 늘 비슷했어요.`} 한 말은 아래에 그대로 옮겼어요.</p>}
       <p>음식 {foods.length}가지 중 AI가 {rank}번째로 못 고르는 음식이에요. 이번 주에 나온 가게 {f.week1.total}곳 중 <b>{f.week1.total - f.week1.shared}곳은 AI 하나만 말했어요.</b></p>
       <p>이번 주 답 {f.ais.length}개 중 배달비나 최소 주문을 말한 답은 {f.said.fee}개, 한 끼 값을 적은 답은 {f.said.price}개, 줄을 서는지 말한 답은 {f.said.wait}개예요. 걸리는 것은 따로 물어봐야 해요.</p>
       <div className="stack">

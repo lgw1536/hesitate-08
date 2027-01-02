@@ -21,7 +21,8 @@ export default function Result({ foods, names, res, pick, choose, why, tell, top
   const answering = reply && !food, chosen = !food && foods.find(f => f.name === pick);
   const { regret: x, sure: y, second: z } = r;
   const more = r.caught.filter(q => q.n !== both?.n && (both || q !== x)); // 별로라고 했지만 끌린 것이 더 있으면 함께 고를 수 있게 한다
-  const rest = [...more, ...r.likes.filter(q => ![both?.n, x?.n, y?.n, both || x ? null : z?.n].includes(q.n)).sort((a, b) => (b === r.unsure) - (a === r.unsure))]; // 멈칫한 것을 앞에
+  const offered = [both?.n, x?.n, y?.n, both || x ? null : z?.n]; // 맨 위 버튼에 놓은 것
+  const rest = [...more, ...r.likes.filter(q => !offered.includes(q.n)).sort((a, b) => (b === r.unsure) - (a === r.unsure))]; // 멈칫한 것을 앞에
   const tie = !both && !x && r.close ? steadier([y.n, z.n], { foods, food }) : null; // 손가락으로 못 가리면 AI가 덜 흔들린 쪽
   const [first, next] = tie && tie === z.n ? [z, y] : [y, z];
   const go = answering ? '답할래요' : '정할래요';
@@ -80,7 +81,7 @@ export default function Result({ foods, names, res, pick, choose, why, tell, top
       {!pick && rest.length > 0 && <div><h2 className="sub">끌린 다른 {food ? '가게' : '음식'}</h2><div className="chips">{rest.map(q => <button className="chip" key={q.n} onClick={() => choose(q.n)}>{q.n}</button>)}</div></div>}
       {!pick && (food
         ? <><h2 className="stop">{food.name} 가게 앞에서 나와 AI</h2><Record {...{ foods, food, cards }} hit={x?.n} slow={r.line} /></>
-        : <WithAi {...{ foods, friend, cards, go, choose }} hit={(both || x)?.n} slow={r.line} best={(x || y)?.n} />)}
+        : <WithAi {...{ foods, friend, cards, offered, go, choose }} hit={(both || x)?.n} slow={r.line} best={(x || y)?.n} />)}
       {food && <ShopVsAi food={food} name={pick || (x || first || r.all[0]).n} />}
       {pick && !answering && <p>내일 다시 오면 잘 골랐는지 물어볼게요.</p>}
       <div className="stack"><button className="btn" onClick={again}>{food ? '음식부터 다시 하기' : friend ? '같은 음식으로 다시 하기' : '다른 음식으로 다시 하기'}</button><button className="btn plain" onClick={home}>처음으로</button></div>

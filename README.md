@@ -26,24 +26,24 @@
 
 마음이 반반일수록 고르는 데 오래 걸립니다([Konovalov와 Krajbich, 2019](https://dlab.sauder.ubc.ca/sjdm/journal/18/181101/jdm181101.html)). 글로 묻는 설문이나 챗봇은 이 시간을 볼 수 없습니다.
 
-## 새로 찾은 사실: AI도 '취향마다 다르다'더니 24번 모두 버거킹
+## 새로 찾은 사실: AI도 '취향마다 다르다'더니 버거킹은 24번 개근
 
-사람의 말과 손을 견주듯 **AI의 말과 답을 견줬습니다.** [GenRank.com](https://www.genrank.com)의 답 원문에서 맛이 취향마다 다르다고 말했는지 읽고([`lib/excuse.js`](lib/excuse.js)), 같은 질문을 24번 했을 때 정말 답이 달랐는지 셌습니다(2026년 12월 27일 주).
+사람의 말과 손을 견주듯 **AI의 말과 답을 견줬습니다.** [GenRank.com](https://www.genrank.com)의 답 원문에서 맛이 취향마다 다르다고 말했는지, 그러면 내 취향부터 물었는지 읽고([`lib/excuse.js`](lib/excuse.js)), 정말 답이 다른지 셌습니다. 2026년 12월 27일 주이고, 24번은 AI 6개에게 4주 동안 물은 횟수입니다.
 
-| 음식 | AI의 말: 취향마다 다르다 | AI의 답: 24번 물었을 때 |
-|---|---|---|
-| [햄버거](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3) | 6개 중 **4개** | **24번 모두 버거킹**이 나옴 |
-| [피자](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-2) | 6개 중 **4개** | 24번 중 **22번 파파존스**가 나옴 |
-| 돈가스, 파스타, 스테이크 | 18개 중 **0개** | 가장 많이 나온 가게도 24번 중 11번 |
-| 국밥, 라멘, 짜장면 | 18개 중 **0개** | 가장 많이 나온 가게도 24번 중 6~7번 |
+| 음식 | AI의 말: 취향마다 다르다 | 그러고 한 일 | AI의 답: 24번 물었을 때 |
+|---|---|---|---|
+| [햄버거](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3) | 6개 중 **4개** | 4개 모두 가게부터 댐 | **24번 모두 버거킹**이 나옴 |
+| [피자](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-2) | 6개 중 **4개** | 4개 모두 가게부터 댐 | 24번 중 **22번 파파존스**가 나옴 |
+| 돈가스, 파스타, 스테이크 | 18개 중 **0개** | | 가장 많이 나온 가게도 24번 중 11번 |
+| 국밥, 라멘, 짜장면 | 18개 중 **0개** | | 가장 많이 나온 가게도 24번 중 6~7번 |
 
-- **말과 답이 거꾸로입니다.** "어디가 맛있어?"라고 물은 햄버거와 피자는 취향 탓을 하면서 답이 늘 비슷했습니다. "추천해 줘"라고 물은 여섯 가지는 답이 자꾸 바뀌는데도 그런 말이 없었습니다.
-- Claude Haiku 5.5는 "취향 차이가 커서 정답은 없지만"이라고 하고 맨 먼저 버거킹을 댔습니다.
-- **12월 20일 주에도** 햄버거와 피자는 6개 중 4개씩 그렇게 말했습니다. 두 주의 답 168개 중 그렇게 말한 답은 18개이고, 17개가 답이 잘 안 바뀌는 음식에서 나왔습니다.
+- **취향마다 다르다면서 내 취향부터 묻지는 않았습니다.** 두 주(12월 20일, 27일) 답 168개 중 그렇게 말한 18개가 모두 가게부터 댔고, 10개는 끝에 가서야 취향을 물었습니다. 취향부터 물은 답은 5개인데, 그런 말을 하지 않았습니다.
+- **말과 답이 거꾸로입니다.** 18개 중 17개가 답이 잘 안 바뀌는 음식에서 나왔습니다.
+- Claude Haiku 5.5는 "취향 차이가 커서 정답은 없지만"이라더니 맨 먼저 버거킹을 댔습니다.
 
-AI가 안 한 말이나 가게가 나온 횟수만 세어서는 안 보이고, 답 원문과 4주 치 횟수를 겹쳐야 보입니다. **그래서 이 앱은 AI의 말이 아니라 여러 번 물은 답으로 다음 버튼을 정합니다.** 아래 그림은 [첫 화면](https://hesitate-08.vercel.app/#ai)에 있고, 숫자마다 GenRank 링크가 달려 있습니다.
+AI가 안 한 말이나 가게가 나온 횟수만 세어서는 안 보이고, 답 원문과 4주 치 횟수를 겹쳐야 보입니다. **그래서 이 앱은 순서가 반대입니다. 가게를 대기 전에 내 손이 멈추는 음식부터 찾습니다.** 아래 그림은 [첫 화면](https://hesitate-08.vercel.app/#ai)에 있고, 숫자마다 GenRank 링크가 달려 있습니다.
 
-<img src="docs/ai.png" width="300" alt="왼쪽은 AI의 말, 오른쪽은 AI의 답. 햄버거와 피자는 왼쪽 바늘만 크게 튀고, 나머지 여섯은 오른쪽 바늘만 크게 튄다">
+<img src="docs/ai.png" width="300" alt="왼쪽은 AI의 말, 오른쪽은 AI의 답. 햄버거와 피자는 왼쪽 바늘만, 나머지 여섯은 오른쪽 바늘만 크게 튄다">
 
 ## 결과를 보고 바로 하는 일
 
@@ -58,11 +58,11 @@ AI가 안 한 말이나 가게가 나온 횟수만 세어서는 안 보이고, �
 
 | 주소 | 제목(12월 27일 주) |
 |---|---|
-| [/food/burger](https://hesitate-08.vercel.app/food/burger) | 햄버거 어디서 먹을까? 취향마다 다르다던 AI는 24번 모두 버거킹 |
+| [/food/burger](https://hesitate-08.vercel.app/food/burger) | 햄버거 어디서 먹을까? 취향마다 다르다던 AI가 24번 모두 말한 버거킹 |
 | [/food/ramen](https://hesitate-08.vercel.app/food/ramen) | 라멘 어디서 먹을까? AI도 24번 중 7번만 같은 답 |
 | 친구가 여는 [/ask](https://hesitate-08.vercel.app/ask) | 아무거나 금지: 8개만 눌러서 답해 주세요 |
 
-[/](https://hesitate-08.vercel.app), [/foods](https://hesitate-08.vercel.app/foods), [/map](https://hesitate-08.vercel.app/map)도 저마다 다릅니다.
+[/foods](https://hesitate-08.vercel.app/foods)와 [/map](https://hesitate-08.vercel.app/map)도 저마다 다릅니다.
 
 ## 휴대폰을 한 손에 들고 쓰는 화면
 
@@ -114,7 +114,7 @@ GET https://www.genrank.com/api/v2/questions/results?language=ko&slugs=japanese-
 | `responses.entities` (답마다 나온 가게와 순서) | 내가 고른 가게를 말한 AI와 맨 먼저 말한 AI |
 | `question.text`, `week_start` | 음식별 페이지의 질문, 자료 옆에 적는 측정 주 |
 
-- **링크:** 숫자가 곧 링크입니다([`components/Pen.jsx`](components/Pen.jsx)). 12월 27일 주 첫 화면의 HTML에서 옮긴 한 줄입니다.
+- **링크:** 숫자가 곧 그 숫자가 나온 GenRank 질문으로 가는 일반 링크입니다([`components/Pen.jsx`](components/Pen.jsx)). `nofollow`는 없고, 첫 화면 HTML에만 스무 개가 넘습니다. 그 가운데 한 줄입니다(12월 27일 주).
   `<a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3" target="_blank" rel="noopener" aria-label="24번 중 24번 버거킹, GenRank에서 보기"><b>24번 모두</b> <br/>버거킹</a>`
 - **갱신:** 6시간에 한 번 읽어 저장해 두고, 매주 새 자료가 나오면 숫자와 측정 주가 함께 바뀝니다. 6시간마다 모든 주소를 열어 지난주 자료가 남지 않게 합니다(`.github/workflows/visit.yml`).
 - **키:** 서버에서만 읽습니다. 저장소와 브라우저에는 없습니다.
