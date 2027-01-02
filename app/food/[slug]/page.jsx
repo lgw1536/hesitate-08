@@ -5,12 +5,12 @@ import Notice from '../../../components/Notice.jsx';
 import Source from '../../../components/Source.jsx';
 import { getFoods } from '../../../lib/genrank.js';
 import { FOODS, findFood } from '../../../lib/foods.js';
-import { unsure } from '../../../lib/deck.js';
+import { lied, unsure } from '../../../lib/deck.js';
 import { mapOf } from '../../../lib/region.js';
 import { byHesitation, changed } from '../../../lib/summarize.js';
 import { stick, un } from '../../../lib/korean.js';
 import { nearby } from '../../../lib/share.js';
-import { meta } from '../../../lib/meta.js';
+import { foodMeta } from '../../../lib/meta.js';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -19,10 +19,7 @@ export const generateStaticParams = () => FOODS.map(f => ({ slug: f.slug }));
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   if (!findFood(slug)) return {};
-  const f = (await getFoods()).foods.find(x => x.slug === slug);
-  const title = `${f.name} 어디서 먹을까? AI 6개의 답과 내 망설임`;
-  const description = `"${f.question}"라고 AI에게 ${f.trials}번 물었더니 ${f.shops.slice(0, 3).map(s => s.name).join(', ')} 순으로 많이 나왔어요. 나는 ${f.name} 가게 앞에서 몇 초 망설이는지도 재 보세요.`;
-  return meta({ path: `/food/${slug}`, image: slug, alt: `${f.name} 아래에 별로와 좋아 두 칸, 그 사이에서 크게 튄 선`, title, description });
+  return foodMeta((await getFoods()).foods.find(x => x.slug === slug));
 }
 
 const Dots = ({ n, of }) => <div className="dots" style={{ '--n': of }} role="img" aria-label={`${of}번 중 ${n}번`}>{Array.from({ length: of }, (_, k) => <i key={k} className={k < n ? 'on' : ''} />)}</div>;
@@ -36,7 +33,7 @@ export default async function Food({ params }) {
     <main className="wrap">
       <Notice text={notice} />
       <nav className="nav"><Link href="/">망설임 0.8초</Link><Link href="/foods">다른 음식</Link></nav>
-      <h1>{f.name}, {f.says && !unsure(f) ? 'AI는 말과 답이\u00a0달랐어요' : back.length ? stick(`AI ${back.length}개는`) + ' 되물었어요' : rank > 9 ? 'AI는 바로\u00a0골랐어요' : 'AI는 조금\u00a0망설였어요'}</h1>
+      <h1>{f.name}, {lied(f) ? 'AI는 말과 답이\u00a0달랐어요' : back.length ? stick(`AI ${back.length}개는`) + ' 되물었어요' : rank > 9 ? 'AI는 바로\u00a0골랐어요' : 'AI는 조금\u00a0망설였어요'}</h1>
       <p>최근 4주 동안 AI {f.ais.length}개에 &ldquo;{f.question}&rdquo;라고 {f.trials}번 물었어요. {top.count === f.trials ? <><b>{un(top.name)}</b> 한 번도 빠지지 않고 나왔어요.</> : <>가장 많이 나온 <b>{top.name}</b>도 {f.trials}번 중 {top.count}번이에요.</>}{f.named > 20 && ` 이름은 모두 ${f.named}개가 나왔어요.`}</p>
       <Dots n={top.count} of={f.trials} />
       <p><Source href={f.source}>출처: GenRank.com, {f.question}</Source></p>

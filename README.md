@@ -32,16 +32,16 @@
 
 | 음식 | AI의 말: 취향마다 다르다 | AI의 답: 24번 물었을 때 |
 |---|---|---|
-| [햄버거](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3) | 6개 중 **4개** | **24번 모두 버거킹** |
-| [피자](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-2) | 6개 중 **4개** | 24번 중 **22번 파파존스** |
+| [햄버거](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3) | 6개 중 **4개** | **24번 모두 버거킹**이 나옴 |
+| [피자](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-2) | 6개 중 **4개** | 24번 중 **22번 파파존스**가 나옴 |
 | 돈가스, 파스타, 스테이크 | 18개 중 **0개** | 가장 많이 나온 가게도 24번 중 11번 |
 | 국밥, 라멘, 짜장면 | 18개 중 **0개** | 가장 많이 나온 가게도 24번 중 6~7번 |
 
 - **말과 답이 거꾸로입니다.** "어디가 맛있어?"라고 물은 햄버거와 피자는 취향 탓을 하면서 답이 늘 비슷했습니다. "추천해 줘"라고 물은 여섯 가지는 답이 자꾸 바뀌는데도 그런 말이 없었습니다.
 - Claude Haiku 5.5는 "취향 차이가 커서 정답은 없지만"이라고 하고 맨 먼저 버거킹을 댔습니다.
-- **12월 20일 주도 같았습니다.** 두 주의 답 168개 중 그렇게 말한 답은 18개이고, 17개가 답이 잘 안 바뀌는 음식에서 나왔습니다.
+- **12월 20일 주에도** 햄버거와 피자는 6개 중 4개씩 그렇게 말했습니다. 두 주의 답 168개 중 그렇게 말한 답은 18개이고, 17개가 답이 잘 안 바뀌는 음식에서 나왔습니다.
 
-답 원문과 4주 치 횟수를 겹쳐야 보이는 사실이라 순위표에는 없습니다. **그래서 이 앱은 AI의 말이 아니라 여러 번 물은 답으로 다음 버튼을 정합니다.** 아래 그림은 [첫 화면](https://hesitate-08.vercel.app/#ai)에 있고, 숫자마다 GenRank 링크가 달려 있습니다.
+AI가 안 한 말이나 가게가 나온 횟수만 세어서는 안 보이고, 답 원문과 4주 치 횟수를 겹쳐야 보입니다. **그래서 이 앱은 AI의 말이 아니라 여러 번 물은 답으로 다음 버튼을 정합니다.** 아래 그림은 [첫 화면](https://hesitate-08.vercel.app/#ai)에 있고, 숫자마다 GenRank 링크가 달려 있습니다.
 
 <img src="docs/ai.png" width="300" alt="왼쪽은 AI의 말, 오른쪽은 AI의 답. 햄버거와 피자는 왼쪽 바늘만 크게 튀고, 나머지 여섯은 오른쪽 바늘만 크게 튄다">
 
@@ -52,17 +52,25 @@
 3. **어디로 갈지는 GenRank 자료로 정합니다.** 라멘은 24번 물어도 가장 많이 나온 하쿠텐이 [7번](https://www.genrank.com/ko-kr/q/japanese-dining-ramen)뿐이라 근처 지도 버튼이 맨 앞에 나옵니다. 24번 모두 같은 가게가 나온 [치킨](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general)은 가게 고르기 버튼이 맨 앞에 나옵니다.
 4. 다음 날 다시 열면 "어제 고른 라멘, 잘 골랐나요?"라고 묻고, 그 음식은 다시 묻지 않습니다.
 
-## 주소마다 제목, 설명, 공유 그림이 다릅니다
+## GenRank 질문마다 주소가 있고, 주소마다 제목과 공유 그림이 다릅니다
 
-[/](https://hesitate-08.vercel.app), 친구가 여는 [/ask](https://hesitate-08.vercel.app/ask), [/foods](https://hesitate-08.vercel.app/foods), [/map](https://hesitate-08.vercel.app/map), 그리고 음식 14가지마다 [/food/ramen](https://hesitate-08.vercel.app/food/ramen)처럼 하나씩 있습니다([`lib/meta.js`](lib/meta.js)). 모두 검색에 열려 있습니다.
+음식 14가지 질문마다 주소가 하나씩 있습니다. 제목과 설명에는 이번 주 AI의 답이 들어가고, 공유 그림(og:image)도 [/og/burger.png](https://hesitate-08.vercel.app/og/burger.png)처럼 주소마다 한 장씩입니다([`lib/meta.js`](lib/meta.js)). 모두 검색에 열려 있습니다.
+
+| 주소 | 제목 |
+|---|---|
+| [/food/burger](https://hesitate-08.vercel.app/food/burger) | 햄버거 어디서 먹을까? 취향마다 다르다던 AI는 24번 모두 버거킹 |
+| [/food/ramen](https://hesitate-08.vercel.app/food/ramen) | 라멘 어디서 먹을까? AI도 24번 중 7번만 같은 답 |
+| 친구가 여는 [/ask](https://hesitate-08.vercel.app/ask) | 아무거나 금지: 8개만 눌러서 답해 주세요 |
+
+[/](https://hesitate-08.vercel.app), [/foods](https://hesitate-08.vercel.app/foods), [/map](https://hesitate-08.vercel.app/map)도 저마다 다릅니다.
 
 ## 휴대폰을 한 손에 들고 쓰는 화면
 
 | 정한 것 | 값([`app/style.js`](app/style.js)) | 이 서비스에서 그렇게 정한 까닭 |
 |---|---|---|
 | 정보의 순서 | 고르는 동안 음식 이름 하나와 두 칸만 | 눈이 다른 데로 가면 그 시간까지 망설임으로 잰다 |
-| 여백 | 아래쪽은 가장자리까지 두 칸, 이름 둘레는 비움 | 한 손에 들고 엄지가 어디에 닿아도 눌린다 |
-| 글꼴 | 음식 이름은 간판처럼 굵은 Black Han Sans, 문장은 IBM Plex Sans KR | 읽는 시간이 짧아야 망설인 시간이 정확하다 |
+| 여백 | 아래쪽은 가장자리까지 두 칸(높이 `min(36dvh, 280px)`), 이름 둘레는 비움 | 한 손에 들고 엄지가 어디에 닿아도 눌린다 |
+| 글꼴 | 음식 이름은 간판처럼 굵은 Black Han Sans(`clamp(44px, 15vw, 116px)`), 문장은 IBM Plex Sans KR | 읽는 시간이 짧아야 망설인 시간이 정확하다 |
 | 색 | 주황 바탕, 짙은 갈색 글자, 흰색 | 흰색은 눌러야 할 것과 들킨 것에만 쓴다 |
 
 **배포된 화면에서 잰 여백과 색**(390 x 844, px)입니다. 올릴 때마다 [`scripts/phone.mjs`](scripts/phone.mjs)가 휴대폰 다섯 크기로 한 판을 끝까지 누르며 다시 잽니다.
@@ -71,21 +79,14 @@
 |---|---|---|---|---|---|---|
 | 제목 | 28~82 | 28 | 20 | 49 | `#1d0f08` / `#ff8038` | 7.5:1 |
 | 한 줄 설명 | 98~158 | 16 | 20 | 23 | `#1d0f08` / `#ff8038` | 7.5:1 |
-| 첫 물음 | 331~413 | 117 | 71 | 74 | `#1d0f08` / `#ff8038` | 7.5:1 |
+| 첫 물음 | 331~413 | 112 | 71 | 74 | `#1d0f08` / `#ff8038` | 7.5:1 |
 | `별로` 칸 | 594~844 | 181 | 0 | 31 | `#1d0f08` / `#ffa36d` | 9.5:1 |
 | `좋아` 칸 | 594~844 | 181 | 195 | 31 | `#1d0f08` / `#ffffff` | 18.7:1 |
 | 망설인 시간 띠 | 102~186 | 20 | 0 | 52 | `#1d0f08` / `#ffffff` | 18.7:1 |
 | 정하기 버튼 | 304~356 | 22 | 20 | 17 | `#1d0f08` / `#ffffff` | 18.7:1 |
 | 기록지 | 640~1105 | 18 | 0 | 20 | `#1d0f08` / `#ffa36d` | 9.5:1 |
 
-360 x 640에서도 두 칸과 정하기 버튼이 스크롤 없이 보입니다. 가장 낮은 버튼 48px, 가장 작은 글자 13px, 글꼴이 늦게 와도 밀림 없음(CLS 0.00). 그라데이션, 그림자, 유리 상자, 한쪽에 색 띠를 두른 카드, 이모지를 넣으면 시험이 실패합니다(`test/design.test.mjs`).
-
-```css
-.first { display: flex; flex-direction: column; min-height: calc(100svh - 28px); } /* 첫 물음과 두 칸이 한 화면에 꼭 찬다 */
-.word { font-family: var(--big); font-size: clamp(44px, 15vw, 116px); line-height: 1.1; }
-.ans { display: grid; grid-template-columns: 1fr 1fr; }
-.ans button { min-height: min(36dvh, 280px); padding-bottom: env(safe-area-inset-bottom); }
-```
+360 x 640에서도 두 칸과 정하기 버튼이 스크롤 없이 보입니다. 가장 낮은 버튼 48px, 가장 작은 글자 13px입니다. 세워 들면 글꼴이 늦게 와도 밀리지 않습니다(CLS 0.000). 그라데이션, 그림자, 유리 상자, 한쪽에 색 띠를 두른 카드, 이모지를 넣으면 시험이 실패합니다(`test/design.test.mjs`).
 
 ## 실행
 
@@ -114,7 +115,7 @@ GET https://www.genrank.com/api/v2/questions/results?language=ko&slugs=japanese-
 | `question.text`, `week_start` | 음식별 페이지의 질문, 자료 옆에 적는 측정 주 |
 
 - **링크:** 숫자가 곧 링크입니다([`components/Pen.jsx`](components/Pen.jsx)). 첫 화면의 HTML에서 옮긴 한 줄입니다.
-  `<a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3" target="_blank" rel="noopener"><b>24번 모두</b><br/>버거킹</a>`
+  `<a href="https://www.genrank.com/ko-kr/q/restaurant-brands-best-general-3" target="_blank" rel="noopener" aria-label="24번 중 24번 버거킹, GenRank에서 보기"><b>24번 모두</b> <br/>버거킹</a>`
 - **갱신:** 6시간에 한 번 읽어 저장해 두고, 매주 새 자료가 나오면 숫자와 측정 주가 함께 바뀝니다. 6시간마다 모든 주소를 열어 지난주 자료가 남지 않게 합니다(`.github/workflows/visit.yml`).
 - **키:** 서버에서만 읽습니다. 저장소와 브라우저에는 없습니다.
 - **늦거나 틀렸을 때:** 12초 넘게 늦거나, 하루 횟수를 넘겼거나, 비었으면 화면 맨 위에 까닭을 적고 저장해 둔 자료를 씁니다. "GenRank의 답이 늦어져서, 저장해 둔 2026년 12월 20일 주 자료를 보여 드려요."
